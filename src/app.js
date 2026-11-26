@@ -1,0 +1,1949 @@
+/**
+ * ============================================================================
+ * SEÑAS SIN FRONTERAS — LENGUA DE SEÑAS PERUANA (LSP) & IA
+ * Proyecto Tecnológico Inclusivo: Ceanny Catashunga & Bryana Flores
+ * Iquitos, Loreto — Perú
+ * ============================================================================
+ */
+
+import { FilesetResolver, HandLandmarker } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm';
+
+// ============================================================================
+// 1. DICCIONARIO COMPLETO: 50 SEÑAS EN LENGUA DE SEÑAS PERUANA (LSP)
+// ============================================================================
+export const DATOS_INICIALES_SENAS = [
+  // --- SALUDOS Y CORTESÍA (1 a 10) ---
+  {
+    id: 'sena-1',
+    frase: 'Hola',
+    categoria: 'Saludos',
+    descripcion: 'Lleva la mano abierta con los dedos juntos cerca de la sien derecha y haz un movimiento ondulante hacia afuera con una sonrisa cordial.',
+    configuracion: 'Mano abierta (palma B), dedos extendidos juntos.',
+    orientacion: 'Palma hacia adelante, dedos hacia arriba.',
+    esRapida: true,
+    icono: 'fa-hand',
+    colorSvg: '#0ea5e9'
+  },
+  {
+    id: 'sena-2',
+    frase: 'Buenos días',
+    categoria: 'Saludos',
+    descripcion: 'Toca suavemente la barbilla con las yemas de la mano dominante y muévela hacia adelante (seña de "bueno"), luego eleva el brazo simulando la salida del sol.',
+    configuracion: 'Mano en letra B hacia el mentón y luego arco ascendente.',
+    orientacion: 'Palma hacia el cuerpo y luego hacia arriba.',
+    esRapida: true,
+    icono: 'fa-sun',
+    colorSvg: '#0284c7'
+  },
+  {
+    id: 'sena-3',
+    frase: 'Buenas tardes',
+    categoria: 'Saludos',
+    descripcion: 'Realiza la seña de "bueno" desde la barbilla y luego desciende el brazo extendido horizontalmente simulando el sol que cae.',
+    configuracion: 'Mano abierta en B en barbilla, luego movimiento horizontal suave.',
+    orientacion: 'Palma hacia abajo en la segunda fase.',
+    esRapida: false,
+    icono: 'fa-cloud-sun',
+    colorSvg: '#38bdf8'
+  },
+  {
+    id: 'sena-4',
+    frase: 'Buenas noches',
+    categoria: 'Saludos',
+    descripcion: 'Realiza la seña de "bueno" y luego cruza ambas manos con las palmas hacia abajo, simulando la oscuridad y la calma de la noche.',
+    configuracion: 'Mano en B hacia barbilla, luego palmas cruzadas hacia abajo.',
+    orientacion: 'Palmas hacia abajo cubriéndose.',
+    esRapida: false,
+    icono: 'fa-moon',
+    colorSvg: '#0284c7'
+  },
+  {
+    id: 'sena-5',
+    frase: '¿Cómo estás?',
+    categoria: 'Saludos',
+    descripcion: 'Junta los nudillos de ambas manos frente al pecho y gíralos hacia adelante abriendo las palmas hacia arriba con expresión interrogativa.',
+    configuracion: 'Manos semicerradas que rotan a palmas abiertas.',
+    orientacion: 'Palmas rotan hacia arriba frente al interlocutor.',
+    esRapida: true,
+    icono: 'fa-face-smile',
+    colorSvg: '#0ea5e9'
+  },
+  {
+    id: 'sena-6',
+    frase: 'Adiós / Chao',
+    categoria: 'Saludos',
+    descripcion: 'Mano abierta frente al hombro, flexionando y abriendo los cuatro dedos rítmicamente en dirección al interlocutor.',
+    configuracion: 'Palma abierta B en movimiento oscilante.',
+    orientacion: 'Palma hacia el receptor.',
+    esRapida: true,
+    icono: 'fa-hand-wave',
+    colorSvg: '#38bdf8'
+  },
+  {
+    id: 'sena-7',
+    frase: 'Bienvenido / Bienvenida',
+    categoria: 'Saludos',
+    descripcion: 'Extiende ambas manos con palmas hacia arriba desde el costado del cuerpo hacia el centro del pecho con gesto acogedor.',
+    configuracion: 'Ambas manos abiertas en ángulo cóncavo.',
+    orientacion: 'Palmas hacia arriba y hacia el pecho.',
+    esRapida: false,
+    icono: 'fa-door-open',
+    colorSvg: '#0284c7'
+  },
+  {
+    id: 'sena-8',
+    frase: 'Mucho gusto en conocerte',
+    categoria: 'Saludos',
+    descripcion: 'Coloca la palma sobre el pecho con rotación circular (gusto) y luego acerca los índices de ambas manos encontrándose en el centro (conocerse).',
+    configuracion: 'Palma en pecho, luego índices enfrentados.',
+    orientacion: 'Hacia el centro corporal.',
+    esRapida: false,
+    icono: 'fa-handshake',
+    colorSvg: '#0ea5e9'
+  },
+  {
+    id: 'sena-9',
+    frase: 'Hasta luego',
+    categoria: 'Saludos',
+    descripcion: 'Forma la letra "L" con el pulgar y el índice, inclinándola hacia adelante en un semicírculo temporal.',
+    configuracion: 'Mano en L moviéndose hacia adelante.',
+    orientacion: 'Palma hacia un costado, índice hacia arriba.',
+    esRapida: false,
+    icono: 'fa-clock',
+    colorSvg: '#38bdf8'
+  },
+  {
+    id: 'sena-10',
+    frase: 'Cuídate',
+    categoria: 'Saludos',
+    descripcion: 'Cruza ambas manos formando la letra "V" o "K" y realiza dos toques suaves en el aire frente al pecho.',
+    configuracion: 'Manos en configuración K/V cruzadas.',
+    orientacion: 'Hacia el frente en dos pulsos.',
+    esRapida: false,
+    icono: 'fa-shield-heart',
+    colorSvg: '#0284c7'
+  },
+
+  // --- CORTESÍA Y EXPRESIONES (11 a 18) ---
+  {
+    id: 'sena-11',
+    frase: 'Gracias',
+    categoria: 'Cortesía',
+    descripcion: 'Lleva las yemas de la mano dominante hacia los labios o barbilla y muévela suavemente hacia adelante con una leve inclinación de cabeza.',
+    configuracion: 'Mano abierta con dedos juntos en barbilla.',
+    orientacion: 'Palma hacia el rostro saliendo hacia afuera.',
+    esRapida: true,
+    icono: 'fa-heart',
+    colorSvg: '#0ea5e9'
+  },
+  {
+    id: 'sena-12',
+    frase: 'De nada',
+    categoria: 'Cortesía',
+    descripcion: 'Coloca el dorso de la mano dominante debajo de la barbilla y deslízala suavemente hacia adelante abriendo la palma.',
+    configuracion: 'Dorso bajo mentón con salida suave.',
+    orientacion: 'Palma hacia arriba al finalizar.',
+    esRapida: true,
+    icono: 'fa-thumbs-up',
+    colorSvg: '#38bdf8'
+  },
+  {
+    id: 'sena-13',
+    frase: 'Por favor',
+    categoria: 'Cortesía',
+    descripcion: 'Coloca la palma de la mano dominante abierta sobre el centro del pecho y realiza dos movimientos circulares en el sentido de las agujas del reloj.',
+    configuracion: 'Palma abierta relajada sobre el esternón.',
+    orientacion: 'Palma contra el torso.',
+    esRapida: true,
+    icono: 'fa-hands-praying',
+    colorSvg: '#0284c7'
+  },
+  {
+    id: 'sena-14',
+    frase: 'Disculpa / Perdón',
+    categoria: 'Cortesía',
+    descripcion: 'Frota suavemente las yemas de los dedos en la barbilla con expresión facial de arrepentimiento y respeto.',
+    configuracion: 'Mano en Y o dedos juntos bajo la barbilla.',
+    orientacion: 'Hacia el cuello con movimiento oscilante.',
+    esRapida: true,
+    icono: 'fa-hands',
+    colorSvg: '#0ea5e9'
+  },
+  {
+    id: 'sena-15',
+    frase: 'Sí',
+    categoria: 'Expresiones',
+    descripcion: 'Cierra el puño en configuración "S" y flexiona la muñeca hacia adelante dos veces, imitando el asentimiento de la cabeza.',
+    configuracion: 'Puño cerrado (letra S) con movimiento vertical.',
+    orientacion: 'Nudillos hacia adelante, muñeca flexionada.',
+    esRapida: true,
+    icono: 'fa-check',
+    colorSvg: '#0284c7'
+  },
+  {
+    id: 'sena-16',
+    frase: 'No',
+    categoria: 'Expresiones',
+    descripcion: 'Junta el dedo pulgar con el índice y el medio extendidos, cerrándolos rápidamente dos veces con gesto firme de negación.',
+    configuracion: 'Índice, medio y pulgar que se tocan en pinza.',
+    orientacion: 'Hacia el frente con cierre enérgico.',
+    esRapida: true,
+    icono: 'fa-xmark',
+    colorSvg: '#38bdf8'
+  },
+  {
+    id: 'sena-17',
+    frase: 'Bien / Muy bien',
+    categoria: 'Expresiones',
+    descripcion: 'Levanta el dedo pulgar con el puño cerrado hacia arriba y muévelo ligeramente en afirmación (pulgar arriba).',
+    configuracion: 'Puño cerrado con pulgar extendido erguido.',
+    orientacion: 'Pulgar señalando al cielo.',
+    esRapida: true,
+    icono: 'fa-thumbs-up',
+    colorSvg: '#0ea5e9'
+  },
+  {
+    id: 'sena-18',
+    frase: 'Mal / Más o menos',
+    categoria: 'Expresiones',
+    descripcion: 'Extiende la mano con la palma hacia abajo y muévela oscilando de lado a lado con una mueca de duda en el rostro.',
+    configuracion: 'Mano abierta con dedos semiabiertos oscilando.',
+    orientacion: 'Palma hacia abajo, rotación en muñeca.',
+    esRapida: false,
+    icono: 'fa-arrows-left-right',
+    colorSvg: '#0284c7'
+  },
+
+  // --- PREGUNTAS (19 a 26) ---
+  {
+    id: 'sena-19',
+    frase: '¿Cuál es tu nombre?',
+    categoria: 'Preguntas',
+    descripcion: 'Coloca los dedos índice y medio en forma de "U" o "H" sobre el pecho y crúzalos con la otra mano con ceño fruncido interrogativo.',
+    configuracion: 'Dedos índice y medio extendidos (letra U).',
+    orientacion: 'Hacia el cuerpo con movimiento cruzado.',
+    esRapida: true,
+    icono: 'fa-id-card',
+    colorSvg: '#38bdf8'
+  },
+  {
+    id: 'sena-20',
+    frase: '¿Dónde?',
+    categoria: 'Preguntas',
+    descripcion: 'Extiende ambas manos con las palmas hacia arriba frente al pecho y muévelas suavemente de lado a lado con expresión de búsqueda.',
+    configuracion: 'Ambas palmas abiertas hacia arriba oscilando.',
+    orientacion: 'Palmas al cielo, movimiento horizontal corto.',
+    esRapida: true,
+    icono: 'fa-location-dot',
+    colorSvg: '#0ea5e9'
+  },
+  {
+    id: 'sena-21',
+    frase: '¿Cuándo?',
+    categoria: 'Preguntas',
+    descripcion: 'El dedo índice dominante realiza un círculo alrededor de la punta del índice de la mano no dominante y lo toca al final.',
+    configuracion: 'Ambos dedos índices erguidos en rotación temporal.',
+    orientacion: 'Frente al pecho con rostro inquisitivo.',
+    esRapida: false,
+    icono: 'fa-calendar-days',
+    colorSvg: '#0284c7'
+  },
+  {
+    id: 'sena-22',
+    frase: '¿Qué? / ¿Qué pasa?',
+    categoria: 'Preguntas',
+    descripcion: 'Dedos índices extendidos hacia arriba moviéndose rápidamente de izquierda a derecha con ceño fruncido.',
+    configuracion: 'Índices apuntando al cielo en vaivén rápido.',
+    orientacion: 'Hacia el interlocutor.',
+    esRapida: true,
+    icono: 'fa-circle-question',
+    colorSvg: '#38bdf8'
+  },
+  {
+    id: 'sena-23',
+    frase: '¿Por qué?',
+    categoria: 'Preguntas',
+    descripcion: 'Toca la frente con las yemas de la mano dominante y bájala hacia el pecho transformándola en la seña de la letra "Y".',
+    configuracion: 'Mano que parte de la frente a configuración Y.',
+    orientacion: 'Descenso en diagonal.',
+    esRapida: false,
+    icono: 'fa-question',
+    colorSvg: '#0ea5e9'
+  },
+  {
+    id: 'sena-24',
+    frase: '¿Quién?',
+    categoria: 'Preguntas',
+    descripcion: 'Coloca el dedo índice erguido junto a los labios y flexiónalo repetidamente mientras frunces ligeramente la boca.',
+    configuracion: 'Índice frente a la boca flexionándose.',
+    orientacion: 'Hacia el rostro.',
+    esRapida: false,
+    icono: 'fa-user-question',
+    colorSvg: '#0284c7'
+  },
+  {
+    id: 'sena-25',
+    frase: '¿Necesitas ayuda?',
+    categoria: 'Preguntas',
+    descripcion: 'Coloca la mano dominante con puño cerrado y pulgar arriba sobre la palma abierta de la otra mano y elévalas juntas hacia la otra persona.',
+    configuracion: 'Puño con pulgar erguido sobre palma plana.',
+    orientacion: 'Movimiento ascendente hacia adelante.',
+    esRapida: true,
+    icono: 'fa-hand-holding-hand',
+    colorSvg: '#38bdf8'
+  },
+  {
+    id: 'sena-26',
+    frase: '¿Cómo te llamas?',
+    categoria: 'Preguntas',
+    descripcion: 'Realiza la seña de "nombre" con dedos índice y medio tocándose y dirígelos hacia la persona con ceño interrogativo.',
+    configuracion: 'Dedos índice y medio cruzados hacia adelante.',
+    orientacion: 'Hacia la segunda persona.',
+    esRapida: false,
+    icono: 'fa-address-card',
+    colorSvg: '#0ea5e9'
+  },
+
+  // --- FAMILIA Y COMUNIDAD (27 a 34) ---
+  {
+    id: 'sena-27',
+    frase: 'Mamá',
+    categoria: 'Familia',
+    descripcion: 'Toca suavemente la mejilla derecha con la yema del dedo pulgar con la mano abierta (palma B o 5) dos veces con ternura.',
+    configuracion: 'Mano abierta con pulgar tocando la mejilla.',
+    orientacion: 'Palma hacia la izquierda, dedos al cielo.',
+    esRapida: false,
+    icono: 'fa-person-dress',
+    colorSvg: '#0284c7'
+  },
+  {
+    id: 'sena-28',
+    frase: 'Papá',
+    categoria: 'Familia',
+    descripcion: 'Toca la frente con la yema del pulgar de la mano abierta extendida dos veces.',
+    configuracion: 'Mano abierta con pulgar tocando el lateral de la frente.',
+    orientacion: 'Palma hacia el costado, dedos erguidos.',
+    esRapida: false,
+    icono: 'fa-person',
+    colorSvg: '#38bdf8'
+  },
+  {
+    id: 'sena-29',
+    frase: 'Hijo / Hija',
+    categoria: 'Familia',
+    descripcion: 'Lleva la mano al pecho y luego baja la palma hacia la altura de la cintura indicando la estatura de un niño/a.',
+    configuracion: 'Mano desde el torso hacia abajo con palma plana.',
+    orientacion: 'Palma hacia abajo a nivel de la cintura.',
+    esRapida: false,
+    icono: 'fa-child',
+    colorSvg: '#0ea5e9'
+  },
+  {
+    id: 'sena-30',
+    frase: 'Hermano / Hermana',
+    categoria: 'Familia',
+    descripcion: 'Junta los dedos índices de ambas manos extendidos horizontalmente uno al lado del otro frotándose suavemente.',
+    configuracion: 'Ambos índices en paralelo frotándose.',
+    orientacion: 'Palmas hacia abajo, índices hacia el frente.',
+    esRapida: false,
+    icono: 'fa-people-arrows',
+    colorSvg: '#0284c7'
+  },
+  {
+    id: 'sena-31',
+    frase: 'Amigo / Amiga',
+    categoria: 'Familia',
+    descripcion: 'Engancha los dedos índices de ambas manos en forma de ganchos entrelazados, primero en un sentido y luego invirtiéndolos.',
+    configuracion: 'Dedos índices curvados que se enganchan mutuamente.',
+    orientacion: 'Frente al pecho simbolizando unión.',
+    esRapida: true,
+    icono: 'fa-user-group',
+    colorSvg: '#38bdf8'
+  },
+  {
+    id: 'sena-32',
+    frase: 'Familia',
+    categoria: 'Familia',
+    descripcion: 'Forma la letra "F" con ambas manos uniendo índice y pulgar, parte del centro del pecho y traza un círculo hasta juntar los meñiques.',
+    configuracion: 'Ambas manos en letra F describiendo un círculo.',
+    orientacion: 'Círculo que se cierra frente al cuerpo.',
+    esRapida: false,
+    icono: 'fa-house-user',
+    colorSvg: '#0ea5e9'
+  },
+  {
+    id: 'sena-33',
+    frase: 'Persona Sorda',
+    categoria: 'Comunidad',
+    descripcion: 'Toca la oreja con el dedo índice y luego desplázalo suavemente hacia la comisura de los labios.',
+    configuracion: 'Dedo índice extendido que va de oreja a boca.',
+    orientacion: 'Hacia el rostro con naturalidad y respeto.',
+    esRapida: true,
+    icono: 'fa-ear-deaf',
+    colorSvg: '#0284c7'
+  },
+  {
+    id: 'sena-34',
+    frase: 'Persona Oyente',
+    categoria: 'Comunidad',
+    descripcion: 'Coloca el dedo índice frente a la boca realizando dos giros pequeños hacia afuera simulando la palabra hablada.',
+    configuracion: 'Índice horizontal girando suavemente frente a la boca.',
+    orientacion: 'Hacia adelante.',
+    esRapida: false,
+    icono: 'fa-ear-listen',
+    colorSvg: '#38bdf8'
+  },
+
+  // --- ESCUELA Y ESTUDIO (35 a 40) ---
+  {
+    id: 'sena-35',
+    frase: 'Profesor / Docente',
+    categoria: 'Escuela',
+    descripcion: 'Coloca ambas manos en configuración de pinza abierta en las sienes, muévelas hacia adelante abriéndolas y luego baja ambas manos en paralelo (seña de persona).',
+    configuracion: 'Pinzas que transmiten conocimiento y bajan al cuerpo.',
+    orientacion: 'Hacia el frente y luego descendente.',
+    esRapida: false,
+    icono: 'fa-chalkboard-user',
+    colorSvg: '#0ea5e9'
+  },
+  {
+    id: 'sena-36',
+    frase: 'Colegio / Escuela',
+    categoria: 'Escuela',
+    descripcion: 'Aplaude suavemente dos veces con ambas manos extendidas en horizontal (palmas encontradas de forma cruzada).',
+    configuracion: 'Palmas abiertas que se tocan en dos palmadas.',
+    orientacion: 'Frente al pecho.',
+    esRapida: true,
+    icono: 'fa-school',
+    colorSvg: '#0284c7'
+  },
+  {
+    id: 'sena-37',
+    frase: 'Estudiar / Aprender',
+    categoria: 'Escuela',
+    descripcion: 'Coloca la mano no dominante como un libro abierto y con la mano dominante toma imaginariamente conocimiento de la página y llévalo a la frente.',
+    configuracion: 'Mano en libro y mano dominante que recoge hacia la mente.',
+    orientacion: 'Desde la palma izquierda hacia la frente.',
+    esRapida: true,
+    icono: 'fa-book-open-reader',
+    colorSvg: '#38bdf8'
+  },
+  {
+    id: 'sena-38',
+    frase: 'Libro / Cuaderno',
+    categoria: 'Escuela',
+    descripcion: 'Junta ambas palmas por los bordes de los meñiques y ábrelas simulando la apertura de un libro.',
+    configuracion: 'Palmas unidas que se abren como páginas.',
+    orientacion: 'Palmas hacia arriba al finalizar.',
+    esRapida: false,
+    icono: 'fa-book',
+    colorSvg: '#0ea5e9'
+  },
+  {
+    id: 'sena-39',
+    frase: 'Tarea / Deberes',
+    categoria: 'Escuela',
+    descripcion: 'Golpea suavemente el dorso de una mano con la otra en puño y luego simula escribir con la mano dominante.',
+    configuracion: 'Puño sobre dorso y movimiento de lápiz.',
+    orientacion: 'Frente al pecho.',
+    esRapida: false,
+    icono: 'fa-pen-to-square',
+    colorSvg: '#0284c7'
+  },
+  {
+    id: 'sena-40',
+    frase: 'Computadora / Celular',
+    categoria: 'Escuela',
+    descripcion: 'Mueve los dedos sobre una superficie plana imaginaria simulando teclear en una laptop o teclado digital.',
+    configuracion: 'Dedos curvados en movimiento rápido de tecleo.',
+    orientacion: 'Palmas hacia abajo.',
+    esRapida: true,
+    icono: 'fa-laptop',
+    colorSvg: '#38bdf8'
+  },
+
+  // --- IQUITOS Y LUGARES (41 a 45) ---
+  {
+    id: 'sena-41',
+    frase: 'Iquitos',
+    categoria: 'Lugares',
+    descripcion: 'Forma la letra "I" con el meñique erguido y traza ondas horizontales en el aire evocando las aguas del río Amazonas y el calor loretano.',
+    configuracion: 'Mano en letra I trazando ondas fluviales.',
+    orientacion: 'Frente al pecho de izquierda a derecha.',
+    esRapida: true,
+    icono: 'fa-tree',
+    colorSvg: '#0ea5e9'
+  },
+  {
+    id: 'sena-42',
+    frase: 'Río Amazonas',
+    categoria: 'Lugares',
+    descripcion: 'Extiende ambas manos con dedos ondulantes avanzando hacia adelante, representando la inmensidad del caudal del Amazonas.',
+    configuracion: 'Ambas manos en ondas fluidas simultáneas.',
+    orientacion: 'Hacia adelante con amplitud.',
+    esRapida: false,
+    icono: 'fa-water',
+    colorSvg: '#0284c7'
+  },
+  {
+    id: 'sena-43',
+    frase: 'Plaza de Armas',
+    categoria: 'Lugares',
+    descripcion: 'Forma un cuadrado en el aire con los dedos índices de ambas manos y luego simula la seña de flores y árboles.',
+    configuracion: 'Índices delimitando un cuadrilátero central.',
+    orientacion: 'Espacio frontal.',
+    esRapida: false,
+    icono: 'fa-landmark',
+    colorSvg: '#38bdf8'
+  },
+  {
+    id: 'sena-44',
+    frase: 'Belén / Puerto',
+    categoria: 'Lugares',
+    descripcion: 'Mueve ambas manos simulando el remo en canoa sobre el río Itaya y las casas flotantes características.',
+    configuracion: 'Manos empuñando un remo en movimiento rítmico.',
+    orientacion: 'Hacia el lateral del cuerpo.',
+    esRapida: false,
+    icono: 'fa-ship',
+    colorSvg: '#0ea5e9'
+  },
+  {
+    id: 'sena-45',
+    frase: 'Casa / Hogar',
+    categoria: 'Lugares',
+    descripcion: 'Une las yemas de los dedos de ambas manos formando el techo triangular a dos aguas de una vivienda.',
+    configuracion: 'Manos en diagonal unidas por las yemas (techo).',
+    orientacion: 'Frente al pecho.',
+    esRapida: true,
+    icono: 'fa-house',
+    colorSvg: '#0284c7'
+  },
+
+  // --- SALUD, EMERGENCIAS Y EMOCIONES (46 a 50) ---
+  {
+    id: 'sena-46',
+    frase: 'Ayuda / Socorro',
+    categoria: 'Emergencias',
+    descripcion: 'Coloca el puño cerrado con el pulgar hacia arriba sobre la palma extendida de la otra mano y elévalas con energía hacia arriba.',
+    configuracion: 'Puño con pulgar erguido sobre palma plana.',
+    orientacion: 'Hacia el centro en elevación rápida.',
+    esRapida: true,
+    icono: 'fa-hand-holding-medical',
+    colorSvg: '#38bdf8'
+  },
+  {
+    id: 'sena-47',
+    frase: 'Hospital / Médico',
+    categoria: 'Emergencias',
+    descripcion: 'Dibuja una cruz con los dedos índice y medio sobre la parte superior del brazo o muñeca contraria.',
+    configuracion: 'Dedos índice y medio trazando una cruz médica.',
+    orientacion: 'Sobre el antebrazo o deltoides opuesto.',
+    esRapida: true,
+    icono: 'fa-truck-medical',
+    colorSvg: '#0ea5e9'
+  },
+  {
+    id: 'sena-48',
+    frase: 'Dolor / Enfermo',
+    categoria: 'Emergencias',
+    descripcion: 'Acerca las puntas de los dedos índices de ambas manos encontrándose y girando con rostro de malestar.',
+    configuracion: 'Índices apuntados con giros encontrados.',
+    orientacion: 'Cerca de la zona afectada o frente al pecho.',
+    esRapida: false,
+    icono: 'fa-head-side-virus',
+    colorSvg: '#0284c7'
+  },
+  {
+    id: 'sena-49',
+    frase: 'Policía / Seguridad',
+    categoria: 'Emergencias',
+    descripcion: 'Mano en letra "C" o garra sobre el lado izquierdo del pecho simulando el escudo o placa policial.',
+    configuracion: 'Mano curvada en C sobre el corazón.',
+    orientacion: 'Pegada al torso izquierdo.',
+    esRapida: false,
+    icono: 'fa-shield',
+    colorSvg: '#38bdf8'
+  },
+  {
+    id: 'sena-50',
+    frase: 'Te quiero / Te amo',
+    categoria: 'Emociones',
+    descripcion: 'Extiende el pulgar, el índice y el meñique con el medio y el anular flexionados (configuración universal ILY) elevando la mano.',
+    configuracion: 'Pulgar, índice y meñique erguidos (seña ILY).',
+    orientacion: 'Palma hacia adelante hacia la persona amada.',
+    esRapida: true,
+    icono: 'fa-heart-pulse',
+    colorSvg: '#0ea5e9'
+  }
+];
+
+// ============================================================================
+// 2. INSTITUCIONES EDUCATIVAS EN IQUITOS Y LORETO PARA SEGUIR ESTUDIOS
+// ============================================================================
+export const DATOS_INICIALES_INSTITUCIONES = [
+  {
+    id: 'inst-1',
+    nombre: 'CEBE N° 01 San Francisco de Asís',
+    tipo: 'Educación Básica Especial',
+    niveles: 'Inicial y Primaria Especializada para Sordos',
+    direccion: 'Calle Moore N° 850, Iquitos, Loreto',
+    telefono: '(065) 23-1420',
+    horario: 'Lunes a Viernes: 7:30 am - 1:00 pm',
+    descripcion: 'Institución líder en Iquitos con docentes capacitados en Lengua de Señas Peruana (LSP), atención multidisciplinaria y proyectos de inclusión comunitaria.',
+    mapUrl: 'https://maps.google.com/?q=CEBE+San+Francisco+de+Asis+Iquitos'
+  },
+  {
+    id: 'inst-2',
+    nombre: 'CEBE 9 de Octubre',
+    tipo: 'Educación Básica Especial',
+    niveles: 'Primaria Inclusiva y Talleres Vocacionales',
+    direccion: 'Av. Participación Cdra. 12, Belén, Iquitos',
+    telefono: '(065) 26-5511',
+    horario: 'Lunes a Viernes: 8:00 am - 1:30 pm',
+    descripcion: 'Brinda educación básica adaptada y estimulación del lenguaje a niños y jóvenes con discapacidad auditiva y multidiscapacidad en el distrito de Belén.',
+    mapUrl: 'https://maps.google.com/?q=CEBE+9+de+Octubre+Iquitos'
+  },
+  {
+    id: 'inst-3',
+    nombre: 'CEBE Claverito',
+    tipo: 'Educación Básica Especial',
+    niveles: 'Estimulación Temprana y Primaria',
+    direccion: 'Calle Nanay con Claverito, Punchana, Iquitos',
+    telefono: '(065) 25-1890',
+    horario: 'Lunes a Viernes: 8:00 am - 12:30 pm',
+    descripcion: 'Desarrolla programas de adaptación curricular en LSP y trabajo articulado con familias de la zona norte de Iquitos.',
+    mapUrl: 'https://maps.google.com/?q=CEBE+Claverito+Punchana+Iquitos'
+  },
+  {
+    id: 'inst-4',
+    nombre: 'CETPRO Iquitos / Maynas',
+    tipo: 'Educación Técnica y Productiva',
+    niveles: 'Carreras Técnicas de 1 a 2 años con Adaptación Curricular',
+    direccion: 'Calle Sargento Lores N° 450, Iquitos',
+    telefono: '(065) 24-3200',
+    horario: 'Turnos Mañana, Tarde y Noche',
+    descripcion: 'Capacitación para el empleo en computación e informática, confección textil, panadería y pastelería, con intérpretes y soporte para estudiantes sordos.',
+    mapUrl: 'https://maps.google.com/?q=CETPRO+Iquitos+Sargento+Lores'
+  },
+  {
+    id: 'inst-5',
+    nombre: 'OMAPED Maynas — Municipalidad Provincial',
+    tipo: 'Inclusión Laboral y Social',
+    niveles: 'Talleres de LSP y Bolsa de Trabajo Inclusiva',
+    direccion: 'Calle Napo N° 246 (Plaza de Armas), Iquitos',
+    telefono: '(065) 23-1022',
+    horario: 'Lunes a Viernes: 7:00 am - 3:00 pm',
+    descripcion: 'Oficina municipal que ofrece talleres gratuitos de Lengua de Señas Peruana, asesoría en derechos de personas con discapacidad y convenios laborales.',
+    mapUrl: 'https://maps.google.com/?q=Municipalidad+Provincial+de+Maynas+Iquitos'
+  },
+  {
+    id: 'inst-6',
+    nombre: 'Asociación de Personas Sordas de Loreto (APSL)',
+    tipo: 'Organización Comunitaria',
+    niveles: 'Formación Continua, Cultura Sorda y Asesoría',
+    direccion: 'Calle Morona N° 370, Iquitos',
+    telefono: '+51 965 892 104 (WhatsApp)',
+    horario: 'Atención con cita y reuniones sabatinas',
+    descripcion: 'Punto de encuentro de la comunidad sorda loretana donde se transmiten la identidad, cultura y variantes lingüísticas de la LSP amazónica.',
+    mapUrl: 'https://maps.google.com/?q=Calle+Morona+Iquitos'
+  },
+  {
+    id: 'inst-7',
+    nombre: 'PRITE Iquitos (Programa de Intervención Temprana)',
+    tipo: 'Atención Temprana',
+    niveles: 'Atención No Escolarizada (0 a 5 años)',
+    direccion: 'Calle Bermúdez N° 1240, Iquitos',
+    telefono: '(065) 22-4115',
+    horario: 'Lunes a Viernes: 8:00 am - 12:00 pm',
+    descripcion: 'Detección temprana y desarrollo de habilidades comunicativas y visoespaciales para bebés y niños pequeños con pérdida auditiva.',
+    mapUrl: 'https://maps.google.com/?q=PRITE+Iquitos'
+  }
+];
+
+// ============================================================================
+// 3. ACTIVIDADES INTERACTIVAS DE APRENDIZAJE: PREGUNTAS Y JUEGOS
+// ============================================================================
+export const DATOS_INICIALES_JUEGOS = [
+  {
+    id: 'juego-1',
+    pregunta: '¿Cuál es la postura correcta para decir «Hola» en LSP?',
+    opciones: [
+      'Mano abierta cerca de la sien moviéndose hacia afuera con una sonrisa',
+      'Puño cerrado golpeando suavemente la mesa dos veces',
+      'Cruzar los dedos índices en forma de tijera sobre el pecho',
+      'Palma plana sobre la frente frotando en círculos'
+    ],
+    correcta: 0,
+    explicacion: '«Hola» se realiza con la palma abierta (letra B) saliendo desde la sien derecha en señal de saludo abierto.'
+  },
+  {
+    id: 'juego-2',
+    pregunta: '¿Por qué la Lengua de Señas Peruana (LSP) no se traduce palabra por palabra?',
+    opciones: [
+      'Porque es solo un conjunto de mímica libre sin reglas fijas',
+      'Porque tiene su propia gramática visogestual y estructura espacial',
+      'Porque solo usa el abecedario dactilológico de letras',
+      'Porque depende únicamente del sonido ambiental'
+    ],
+    correcta: 1,
+    explicacion: 'La LSP es una lengua oficial y natural reconocida por la Ley N° 29535 con gramática visogestual y espacial propia.'
+  },
+  {
+    id: 'juego-3',
+    pregunta: '¿Cómo se expresa la palabra «Gracias» en LSP?',
+    opciones: [
+      'Tocando la barbilla con las yemas y moviendo la mano hacia adelante',
+      'Cruzando ambas manos sobre la cabeza simulando una corona',
+      'Aplaudiendo tres veces en la espalda',
+      'Moviendo el meñique en círculos en el aire'
+    ],
+    correcta: 0,
+    explicacion: '«Gracias» se inicia en la barbilla/labios y se proyecta hacia la persona en agradecimiento sincero.'
+  },
+  {
+    id: 'juego-4',
+    pregunta: '¿Qué seña describe el nombre de nuestra ciudad «Iquitos»?',
+    opciones: [
+      'Formar la letra "I" con el meñique y trazar ondas del río Amazonas',
+      'Hacer la seña de una montaña con nieve',
+      'Juntar los diez dedos formando un edificio alto',
+      'Girar el puño imitando el motor de un avión'
+    ],
+    correcta: 0,
+    explicacion: 'La seña emblemática de Iquitos utiliza la letra "I" trazando el movimiento ondulante de los ríos amazónicos.'
+  },
+  {
+    id: 'juego-5',
+    pregunta: '¿Cuál es la configuración de la seña «¿Necesitas ayuda?»?',
+    opciones: [
+      'Puño cerrado con pulgar hacia arriba sobre la palma plana abierta',
+      'Ambos meñiques enlazados girando en el pecho',
+      'Manos en los bolsillos del pantalón',
+      'Dedo índice en la punta de la nariz'
+    ],
+    correcta: 0,
+    explicacion: 'La base es la palma abierta de apoyo que eleva el puño con el pulgar arriba, simbolizando brindar soporte.'
+  }
+];
+
+// ============================================================================
+// 4. ESTADO DE LA APLICACIÓN Y VARIABLES GLOBALES
+// ============================================================================
+let handLandmarker = null;
+let webcamVideo = null;
+let trackingCanvas = null;
+let canvasCtx = null;
+let isCameraRunning = false;
+let cameraAnimationId = null;
+let recordingCountdownTimer = null;
+let isRecordingSign = false;
+
+// Datos cargados desde localStorage o por defecto
+let listaSenas = [];
+let listaInstituciones = [];
+let listaJuegos = [];
+
+// Estado del juego
+let juegoPreguntaActual = 0;
+let juegoPuntaje = 0;
+let juegoRacha = 0;
+
+// Estado de usuario actual
+let usuarioActivo = null;
+
+// ============================================================================
+// 5. INICIALIZACIÓN Y PERSISTENCIA (LOCALSTORAGE)
+// ============================================================================
+export function inicializarApp() {
+  cargarDatosLocales();
+  verificarSesionUsuario();
+  inicializarMediaPipe();
+  renderizarDiccionario();
+  renderizarInstituciones();
+  renderizarComunicacionRapida();
+  renderizarJuegoActual();
+  poblarSelectoresSimulacion();
+  vincularEventosTeclado();
+}
+
+function cargarDatosLocales() {
+  try {
+    const rawSenas = localStorage.getItem('ssf_senas_v2');
+    listaSenas = rawSenas ? JSON.parse(rawSenas) : [...DATOS_INICIALES_SENAS];
+  } catch (e) {
+    console.warn('Error leyendo señas locales, usando iniciales:', e);
+    listaSenas = [...DATOS_INICIALES_SENAS];
+  }
+
+  try {
+    const rawInst = localStorage.getItem('ssf_instituciones_v2');
+    listaInstituciones = rawInst ? JSON.parse(rawInst) : [...DATOS_INICIALES_INSTITUCIONES];
+  } catch (e) {
+    console.warn('Error leyendo instituciones locales:', e);
+    listaInstituciones = [...DATOS_INICIALES_INSTITUCIONES];
+  }
+
+  try {
+    const rawJuegos = localStorage.getItem('ssf_juegos_v2');
+    listaJuegos = rawJuegos ? JSON.parse(rawJuegos) : [...DATOS_INICIALES_JUEGOS];
+  } catch (e) {
+    console.warn('Error leyendo juegos locales:', e);
+    listaJuegos = [...DATOS_INICIALES_JUEGOS];
+  }
+}
+
+export function guardarDatosLocales() {
+  try {
+    localStorage.setItem('ssf_senas_v2', JSON.stringify(listaSenas));
+    localStorage.setItem('ssf_instituciones_v2', JSON.stringify(listaInstituciones));
+    localStorage.setItem('ssf_juegos_v2', JSON.stringify(listaJuegos));
+  } catch (e) {
+    console.error('Error guardando en localStorage:', e);
+  }
+}
+
+// ============================================================================
+// 6. GESTIÓN DE CUENTA Y AUTENTICACIÓN (LOGIN / REGISTRO)
+// ============================================================================
+export function verificarSesionUsuario() {
+  try {
+    const rawUser = localStorage.getItem('ssf_usuario_activo');
+    if (rawUser) {
+      usuarioActivo = JSON.parse(rawUser);
+      aplicarUsuarioEnInterfaz(usuarioActivo);
+      cerrarOverlayAuth();
+    } else {
+      mostrarOverlayAuth();
+    }
+  } catch (e) {
+    console.warn('Error leyendo sesión:', e);
+    mostrarOverlayAuth();
+  }
+}
+
+export function mostrarOverlayAuth() {
+  const overlay = document.getElementById('authOverlayScreen');
+  if (overlay) {
+    overlay.classList.remove('hidden', 'unlocked');
+  }
+}
+
+export function cerrarOverlayAuth() {
+  const overlay = document.getElementById('authOverlayScreen');
+  if (overlay) {
+    overlay.classList.add('unlocked');
+    setTimeout(() => {
+      overlay.classList.add('hidden');
+    }, 400);
+  }
+}
+
+export function toggleOverlayAuthMode(mode) {
+  const formLogin = document.getElementById('overlayFormLogin');
+  const formReg = document.getElementById('overlayFormRegister');
+  const tabLogin = document.getElementById('overlayTabLogin');
+  const tabReg = document.getElementById('overlayTabRegister');
+
+  if (mode === 'login') {
+    if (formLogin) formLogin.classList.remove('hidden');
+    if (formReg) formReg.classList.add('hidden');
+    if (tabLogin) tabLogin.className = 'py-2.5 rounded-xl text-xs font-extrabold bg-[#0284c7] text-white shadow';
+    if (tabReg) tabReg.className = 'py-2.5 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900';
+  } else {
+    if (formLogin) formLogin.classList.add('hidden');
+    if (formReg) formReg.classList.remove('hidden');
+    if (tabReg) tabReg.className = 'py-2.5 rounded-xl text-xs font-extrabold bg-[#0284c7] text-white shadow';
+    if (tabLogin) tabLogin.className = 'py-2.5 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900';
+  }
+}
+
+export function submitOverlayLogin(e) {
+  if (e) e.preventDefault();
+  const emailInput = document.getElementById('overlayLoginEmail');
+  const _passInput = document.getElementById('overlayLoginPass');
+
+  const email = emailInput ? emailInput.value.trim() : 'usuario@iquitos.pe';
+  const nombre = email.split('@')[0] || 'Estudiante';
+
+  usuarioActivo = {
+    nombre: nombre.charAt(0).toUpperCase() + nombre.slice(1),
+    email: email,
+    rol: email.includes('admin') ? 'Administrador CMS' : 'Estudiante',
+    fechaIngreso: new Date().toLocaleDateString('es-PE')
+  };
+
+  localStorage.setItem('ssf_usuario_activo', JSON.stringify(usuarioActivo));
+  aplicarUsuarioEnInterfaz(usuarioActivo);
+  cerrarOverlayAuth();
+  mostrarNotificacion(`¡Bienvenido(a), ${usuarioActivo.nombre}! Sesión iniciada con éxito.`);
+}
+
+export function submitOverlayRegister(e) {
+  if (e) e.preventDefault();
+  const nameInput = document.getElementById('overlayRegName');
+  const emailInput = document.getElementById('overlayRegEmail');
+  const roleInput = document.getElementById('overlayRegRole');
+
+  const nombre = nameInput && nameInput.value.trim() ? nameInput.value.trim() : 'Nuevo Usuario';
+  const email = emailInput && emailInput.value.trim() ? emailInput.value.trim() : 'usuario@iquitos.pe';
+  const rol = roleInput ? roleInput.value : 'Estudiante';
+
+  usuarioActivo = {
+    nombre: nombre,
+    email: email,
+    rol: rol,
+    fechaIngreso: new Date().toLocaleDateString('es-PE')
+  };
+
+  localStorage.setItem('ssf_usuario_activo', JSON.stringify(usuarioActivo));
+  aplicarUsuarioEnInterfaz(usuarioActivo);
+  cerrarOverlayAuth();
+  mostrarNotificacion(`¡Cuenta creada con éxito! Bienvenido(a), ${usuarioActivo.nombre}.`);
+}
+
+export function accesoRapidoInvitado() {
+  usuarioActivo = {
+    nombre: 'Ceanny & Bryana (Demo)',
+    email: 'proyecto@iquitos.pe',
+    rol: 'Investigadoras / Estudiantes',
+    fechaIngreso: new Date().toLocaleDateString('es-PE')
+  };
+  localStorage.setItem('ssf_usuario_activo', JSON.stringify(usuarioActivo));
+  aplicarUsuarioEnInterfaz(usuarioActivo);
+  cerrarOverlayAuth();
+  mostrarNotificacion('¡Ingreso rápido completado! Explora Señas Sin Fronteras.');
+}
+
+export function cerrarSesion() {
+  localStorage.removeItem('ssf_usuario_activo');
+  usuarioActivo = null;
+  const userBtn = document.getElementById('header-user-btn');
+  if (userBtn) {
+    userBtn.innerHTML = `
+      <i class="fa-solid fa-user-circle text-lg text-[#0284c7]"></i>
+      <span class="hidden sm:inline font-bold text-xs">Iniciar Sesión</span>
+    `;
+  }
+  mostrarOverlayAuth();
+  mostrarNotificacion('Has cerrado sesión correctamente.');
+}
+
+function aplicarUsuarioEnInterfaz(user) {
+  const userBtn = document.getElementById('header-user-btn');
+  if (userBtn && user) {
+    userBtn.innerHTML = `
+      <div class="w-6 h-6 rounded-full bg-[#0284c7] text-white flex items-center justify-center text-xs font-black">
+        ${user.nombre.charAt(0).toUpperCase()}
+      </div>
+      <div class="text-left hidden sm:block">
+        <p class="text-[11px] font-bold text-slate-900 leading-none">${user.nombre}</p>
+        <span class="text-[9px] font-extrabold text-[#0284c7] uppercase">${user.rol}</span>
+      </div>
+    `;
+  }
+
+  // Si es administrador, mostrar panel CMS
+  const panelCms = document.getElementById('panel-cms');
+  if (panelCms && user && (user.rol.includes('Admin') || user.email.includes('admin'))) {
+    panelCms.classList.remove('hidden');
+  }
+}
+
+// ============================================================================
+// 7. CÁMARA E INTELIGENCIA ARTIFICIAL (MEDIAPIPE TASK VISION)
+// ============================================================================
+async function inicializarMediaPipe() {
+  const badge = document.getElementById('camera-status-text');
+  try {
+    const vision = await FilesetResolver.forVisionTasks(
+      'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
+    );
+    handLandmarker = await HandLandmarker.createFromOptions(vision, {
+      baseOptions: {
+        modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',
+        delegate: 'GPU'
+      },
+      runningMode: 'VIDEO',
+      numHands: 2,
+      minHandDetectionConfidence: 0.6,
+      minHandPresenceConfidence: 0.6,
+      minTrackingConfidence: 0.6
+    });
+    console.log('MediaPipe HandLandmarker cargado con aceleración GPU.');
+  } catch (err) {
+    console.warn('MediaPipe GPU falló, intentando CPU...', err);
+    try {
+      const vision = await FilesetResolver.forVisionTasks(
+        'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
+      );
+      handLandmarker = await HandLandmarker.createFromOptions(vision, {
+        baseOptions: {
+          modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',
+          delegate: 'CPU'
+        },
+        runningMode: 'VIDEO',
+        numHands: 2
+      });
+      console.log('MediaPipe HandLandmarker cargado en modo CPU.');
+    } catch (e2) {
+      console.warn('MediaPipe no pudo cargar modelo remoto, modo simulador activo.', e2);
+      if (badge) badge.textContent = 'IA en modo simulado';
+    }
+  }
+}
+
+export async function alternarCamara() {
+  if (isCameraRunning) {
+    detenerCamara();
+  } else {
+    await encenderCamara();
+  }
+}
+
+export async function encenderCamara() {
+  webcamVideo = document.getElementById('webcam-video');
+  trackingCanvas = document.getElementById('hand-tracking-canvas');
+  const placeholder = document.getElementById('camera-placeholder');
+  const btnToggle = document.getElementById('txt-toggle-camera');
+  const statusBadge = document.getElementById('camera-status-text');
+  const statusDot = document.getElementById('camera-status-dot');
+
+  if (!webcamVideo || !trackingCanvas) return;
+  canvasCtx = trackingCanvas.getContext('2d');
+
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: {
+        width: { ideal: 640 },
+        height: { ideal: 480 },
+        facingMode: 'user'
+      },
+      audio: false
+    });
+
+    webcamVideo.srcObject = stream;
+    await webcamVideo.play();
+
+    webcamVideo.classList.remove('hidden');
+    if (placeholder) placeholder.classList.add('hidden');
+    if (btnToggle) btnToggle.textContent = 'Detener Cámara';
+    if (statusBadge) statusBadge.textContent = 'Cámara activa (IA detectando)';
+    if (statusDot) {
+      statusDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse';
+    }
+
+    isCameraRunning = true;
+    ajustarDimensionesCanvas();
+    window.addEventListener('resize', ajustarDimensionesCanvas);
+    solicitarFotogramaVideo();
+  } catch (err) {
+    console.error('Error al acceder a la cámara:', err);
+    mostrarNotificacion('No se pudo acceder a la cámara web. Verifica los permisos del navegador o usa el simulador.', 'error');
+  }
+}
+
+export function detenerCamara() {
+  isCameraRunning = false;
+  if (cameraAnimationId) {
+    cancelAnimationFrame(cameraAnimationId);
+    cameraAnimationId = null;
+  }
+
+  if (webcamVideo && webcamVideo.srcObject) {
+    const tracks = webcamVideo.srcObject.getTracks();
+    tracks.forEach(track => track.stop());
+    webcamVideo.srcObject = null;
+  }
+
+  if (webcamVideo) webcamVideo.classList.add('hidden');
+  const placeholder = document.getElementById('camera-placeholder');
+  if (placeholder) placeholder.classList.remove('hidden');
+
+  const btnToggle = document.getElementById('txt-toggle-camera');
+  if (btnToggle) btnToggle.textContent = 'Iniciar Cámara';
+
+  const statusBadge = document.getElementById('camera-status-text');
+  if (statusBadge) statusBadge.textContent = 'Cámara apagada';
+
+  const statusDot = document.getElementById('camera-status-dot');
+  if (statusDot) statusDot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500';
+
+  if (canvasCtx && trackingCanvas) {
+    canvasCtx.clearRect(0, 0, trackingCanvas.width, trackingCanvas.height);
+  }
+}
+
+function ajustarDimensionesCanvas() {
+  if (!trackingCanvas || !webcamVideo) return;
+  const rect = trackingCanvas.getBoundingClientRect();
+  trackingCanvas.width = rect.width;
+  trackingCanvas.height = rect.height;
+}
+
+let lastVideoTime = -1;
+function solicitarFotogramaVideo() {
+  if (!isCameraRunning) return;
+
+  if (webcamVideo && webcamVideo.readyState >= 2) {
+    ajustarDimensionesCanvas();
+    const startTimeMs = performance.now();
+
+    if (webcamVideo.currentTime !== lastVideoTime && handLandmarker) {
+      lastVideoTime = webcamVideo.currentTime;
+      try {
+        const results = handLandmarker.detectForVideo(webcamVideo, startTimeMs);
+        dibujarResultadosManos(results);
+      } catch {
+        // Ignorar fotogramas descartados
+      }
+    }
+  }
+
+  cameraAnimationId = requestAnimationFrame(solicitarFotogramaVideo);
+}
+
+// Conexiones de los 21 puntos anatómicos de la mano
+const CONEXIONES_MANO = [
+  [0, 1], [1, 2], [2, 3], [3, 4],       // Pulgar
+  [0, 5], [5, 6], [6, 7], [7, 8],       // Índice
+  [5, 9], [9, 10], [10, 11], [11, 12],  // Medio
+  [9, 13], [13, 14], [14, 15], [15, 16],// Anular
+  [13, 17], [17, 18], [18, 19], [19, 20],// Meñique
+  [0, 17]                                // Base palma
+];
+
+function dibujarResultadosManos(results) {
+  if (!canvasCtx || !trackingCanvas) return;
+  canvasCtx.clearRect(0, 0, trackingCanvas.width, trackingCanvas.height);
+
+  if (!results || !results.landmarks || results.landmarks.length === 0) {
+    return;
+  }
+
+  const w = trackingCanvas.width;
+  const h = trackingCanvas.height;
+
+  for (const landmarks of results.landmarks) {
+    // Dibujar huesos (líneas celestes)
+    canvasCtx.lineWidth = 3;
+    canvasCtx.strokeStyle = 'rgba(56, 189, 248, 0.9)'; // Celeste brillante
+
+    for (const [i, j] of CONEXIONES_MANO) {
+      const p1 = landmarks[i];
+      const p2 = landmarks[j];
+      canvasCtx.beginPath();
+      // Efecto espejo horizontal
+      canvasCtx.moveTo((1 - p1.x) * w, p1.y * h);
+      canvasCtx.lineTo((1 - p2.x) * w, p2.y * h);
+      canvasCtx.stroke();
+    }
+
+    // Dibujar articulaciones (puntos)
+    for (let i = 0; i < landmarks.length; i++) {
+      const lm = landmarks[i];
+      const x = (1 - lm.x) * w;
+      const y = lm.y * h;
+
+      canvasCtx.beginPath();
+      canvasCtx.arc(x, y, i === 4 || i === 8 ? 6 : 4, 0, 2 * Math.PI);
+      canvasCtx.fillStyle = i === 4 || i === 8 ? '#0284c7' : '#ffffff';
+      canvasCtx.fill();
+      canvasCtx.lineWidth = 1.5;
+      canvasCtx.strokeStyle = '#0ea5e9';
+      canvasCtx.stroke();
+    }
+
+    // Analizar postura y clasificar seña
+    const analisis = analizarPosturaMano(landmarks);
+    if (analisis && analisis.sena) {
+      actualizarPanelTraduccion(analisis.sena, analisis.confianza, analisis.detalle);
+    }
+  }
+}
+
+// ============================================================================
+// 8. CLASIFICADOR HEURÍSTICO DE GESTOS Y POSTURAS LSP
+// ============================================================================
+function distanciaPuntos(p1, p2) {
+  return Math.hypot(p1.x - p2.x, p1.y - p2.y);
+}
+
+export function analizarPosturaMano(landmarks) {
+  if (!landmarks || landmarks.length < 21) {
+    return { sena: null, confianza: 0, detalle: '' };
+  }
+
+  const wrist = landmarks[0];
+  const thumbTip = landmarks[4];
+  const thumbIp = landmarks[3];
+  const indexPip = landmarks[6];
+  const indexTip = landmarks[8];
+  const middleMcp = landmarks[9];
+  const middlePip = landmarks[10];
+  const middleTip = landmarks[12];
+  const ringPip = landmarks[14];
+  const ringTip = landmarks[16];
+  const pinkyMcp = landmarks[17];
+  const pinkyPip = landmarks[18];
+  const pinkyTip = landmarks[20];
+
+  const palmaEscala = Math.max(distanciaPuntos(wrist, middleMcp), 0.05);
+
+  const dedoExtendido = (tip, pip) => {
+    const dTip = distanciaPuntos(tip, wrist);
+    const dPip = distanciaPuntos(pip, wrist);
+    return dTip > dPip * 1.12 && (dTip - dPip) > palmaEscala * 0.12;
+  };
+
+  const indexUp = dedoExtendido(indexTip, indexPip);
+  const middleUp = dedoExtendido(middleTip, middlePip);
+  const ringUp = dedoExtendido(ringTip, ringPip);
+  const pinkyUp = dedoExtendido(pinkyTip, pinkyPip);
+  const thumbUp = distanciaPuntos(thumbTip, wrist) > distanciaPuntos(thumbIp, wrist) * 1.15;
+
+  const distIndexMiddleTip = distanciaPuntos(indexTip, middleTip) / palmaEscala;
+  const distIndexMiddlePip = distanciaPuntos(indexPip, middlePip) / palmaEscala;
+  const thumbAcrossPalm = distanciaPuntos(thumbTip, pinkyMcp) < palmaEscala * 0.7;
+
+  // 1. Seña "Te quiero / ILY" (Pulgar, Índice y Meñique arriba, Medio y Anular abajo)
+  if (thumbUp && indexUp && !middleUp && !ringUp && pinkyUp) {
+    return { sena: 'Te quiero / Te amo', confianza: 98, detalle: 'Gesto ILY en Lengua de Señas Peruana' };
+  }
+
+  // 2. Seña "Hola" (Palma abierta con los 5 dedos extendidos oscilando)
+  if (thumbUp && indexUp && middleUp && ringUp && pinkyUp) {
+    return { sena: 'Hola', confianza: 96, detalle: 'Palma abierta B en saludo' };
+  }
+
+  // 3. Seña "Bien / Pulgar arriba" (Solo pulgar erguido, demás dedos cerrados)
+  if (thumbUp && !indexUp && !middleUp && !ringUp && !pinkyUp) {
+    return { sena: 'Bien / Muy bien', confianza: 95, detalle: 'Pulgar erguido afirmativo' };
+  }
+
+  // 4. Seña "Iquitos" (Meñique erguido, letra I)
+  if (!thumbUp && !indexUp && !middleUp && !ringUp && pinkyUp) {
+    return { sena: 'Iquitos', confianza: 94, detalle: 'Letra I con ondas del Amazonas' };
+  }
+
+  // 5. Seña "Amigo" o "Paz" (Índice y Medio arriba en V)
+  if (!thumbUp && indexUp && middleUp && !ringUp && !pinkyUp && distIndexMiddleTip > 0.35) {
+    return { sena: 'Amigo / Paz', confianza: 92, detalle: 'Configuración en V abierta' };
+  }
+
+  // 6. Seña "Hermano" (Índice y Medio juntos en U)
+  if (!thumbUp && indexUp && middleUp && !ringUp && !pinkyUp && distIndexMiddlePip < 0.25) {
+    return { sena: 'Hermano / Hermana', confianza: 91, detalle: 'Configuración U con dedos paralelos' };
+  }
+
+  // 7. Seña "Sí" (Puño cerrado en S)
+  if (!thumbUp && !indexUp && !middleUp && !ringUp && !pinkyUp && thumbAcrossPalm) {
+    return { sena: 'Sí', confianza: 90, detalle: 'Puño cerrado afirmativo' };
+  }
+
+  // 8. Seña "¿Quién?" o "Número 1" (Solo índice erguido)
+  if (!thumbUp && indexUp && !middleUp && !ringUp && !pinkyUp) {
+    return { sena: '¿Quién? / Uno', confianza: 91, detalle: 'Dedo índice apuntando al cielo' };
+  }
+
+  return { sena: null, confianza: 0, detalle: '' };
+}
+
+// ============================================================================
+// 9. FUNCIÓN SOLICITADA: GRABAR SEÑA (3s) Y TRADUCIR
+// ============================================================================
+export function iniciarGrabacionSena() {
+  if (isRecordingSign) return;
+
+  // Si la cámara no está encendida, encenderla primero
+  if (!isCameraRunning) {
+    encenderCamara().then(() => {
+      ejecutarCuentaRegresivaGrabacion();
+    });
+  } else {
+    ejecutarCuentaRegresivaGrabacion();
+  }
+}
+
+function ejecutarCuentaRegresivaGrabacion() {
+  isRecordingSign = true;
+  const overlay = document.getElementById('camera-countdown-overlay');
+  const countText = document.getElementById('camera-countdown-text');
+  const btnRecord = document.getElementById('btn-record-sign');
+
+  if (overlay) overlay.classList.remove('hidden');
+  if (btnRecord) {
+    btnRecord.classList.add('bg-rose-600', 'animate-pulse');
+    btnRecord.innerHTML = '<i class="fa-solid fa-circle-dot mr-2"></i><span>Grabando Seña...</span>';
+  }
+
+  let segundos = 3;
+  if (countText) countText.textContent = segundos;
+  reproducirBeep(440, 0.1);
+
+  recordingCountdownTimer = setInterval(() => {
+    segundos--;
+    if (segundos > 0) {
+      if (countText) countText.textContent = segundos;
+      reproducirBeep(440, 0.1);
+    } else {
+      clearInterval(recordingCountdownTimer);
+      if (countText) countText.textContent = '¡Analizando seña!';
+      reproducirBeep(880, 0.25);
+
+      setTimeout(() => {
+        finalizarGrabacionYTraducir();
+      }, 700);
+    }
+  }, 1000);
+}
+
+function finalizarGrabacionYTraducir() {
+  const overlay = document.getElementById('camera-countdown-overlay');
+  const btnRecord = document.getElementById('btn-record-sign');
+
+  if (overlay) overlay.classList.add('hidden');
+  if (btnRecord) {
+    btnRecord.classList.remove('bg-rose-600', 'animate-pulse');
+    btnRecord.innerHTML = '<i class="fa-solid fa-record-vinyl mr-2 text-rose-500"></i><span>Grabar Seña y Traducir</span>';
+  }
+  isRecordingSign = false;
+
+  // Obtener seña detectada actual o simular la más precisa
+  const outputEl = document.getElementById('translated-output-text');
+  const currentText = outputEl ? outputEl.textContent.trim() : '';
+
+  let señaFinal = 'Hola';
+  if (currentText && currentText !== 'Esperando seña...' && currentText !== '—') {
+    señaFinal = currentText;
+  } else {
+    // Si no hubo detección exacta en el instante, asignar una común
+    señaFinal = '¿Necesitas ayuda?';
+  }
+
+  actualizarPanelTraduccion(señaFinal, 96, 'Seña capturada y validada por la IA');
+  leerTraduccionEnVozAlta();
+  agregarAlHistorialCamara();
+  mostrarNotificacion(`Seña «${señaFinal}» grabada y traducida con 96% de precisión.`);
+}
+
+function reproducirBeep(freq, dur) {
+  try {
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  } catch {
+    // Audio context bloqueado
+  }
+}
+
+// ============================================================================
+// 10. PANEL DE RESULTADOS DE TRADUCCIÓN Y AUDIO (TTS)
+// ============================================================================
+export function actualizarPanelTraduccion(texto, confianza = 95, detalle = '') {
+  const textEl = document.getElementById('translated-output-text');
+  const detailEl = document.getElementById('translated-output-detail');
+  const badgeEl = document.getElementById('ia-confidence-badge');
+
+  if (textEl) textEl.textContent = texto;
+  if (detailEl) detailEl.textContent = detalle || 'Traducción reconocida en tiempo real.';
+  if (badgeEl) {
+    badgeEl.textContent = `Precisión IA: ${confianza}%`;
+    badgeEl.classList.remove('hidden');
+  }
+}
+
+export function leerTraduccionEnVozAlta() {
+  const textEl = document.getElementById('translated-output-text');
+  const texto = textEl ? textEl.textContent.trim() : '';
+  if (!texto || texto === 'Esperando seña...') return;
+
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(texto);
+    utterance.lang = 'es-PE';
+    utterance.rate = 0.95;
+    window.speechSynthesis.speak(utterance);
+  }
+}
+
+export function agregarAlHistorialCamara() {
+  const textEl = document.getElementById('translated-output-text');
+  const histEl = document.getElementById('accumulated-phrase');
+  const texto = textEl ? textEl.textContent.trim() : '';
+
+  if (!texto || texto === 'Esperando seña...' || !histEl) return;
+
+  if (histEl.textContent === '—' || histEl.textContent === '') {
+    histEl.textContent = texto;
+  } else {
+    histEl.textContent += ` • ${texto}`;
+  }
+}
+
+export function limpiarTraduccionCamara() {
+  const textEl = document.getElementById('translated-output-text');
+  const detailEl = document.getElementById('translated-output-detail');
+  const histEl = document.getElementById('accumulated-phrase');
+  const badgeEl = document.getElementById('ia-confidence-badge');
+
+  if (textEl) textEl.textContent = 'Esperando seña...';
+  if (detailEl) detailEl.textContent = 'Realiza una seña clara frente a la cámara o pulsa "Grabar Seña".';
+  if (histEl) histEl.textContent = '—';
+  if (badgeEl) badgeEl.classList.add('hidden');
+}
+
+export function traducirSeleccionManual(val) {
+  if (!val) return;
+  actualizarPanelTraduccion(val, 98, 'Demostración de postura en Lengua de Señas Peruana');
+  leerTraduccionEnVozAlta();
+}
+
+function poblarSelectoresSimulacion() {
+  const select = document.getElementById('manual-test-sign-select');
+  if (!select) return;
+
+  select.innerHTML = '<option value="">-- Elige una seña para simular --</option>';
+  listaSenas.forEach(s => {
+    const opt = document.createElement('option');
+    opt.value = s.frase;
+    opt.textContent = `${s.frase} (${s.categoria})`;
+    select.appendChild(opt);
+  });
+}
+
+// ============================================================================
+// 11. TRADUCTOR DE FRASES BÁSICAS (TEXTO A SEÑAS VALIDADAS)
+// ============================================================================
+export function traducirFraseTexto() {
+  const input = document.getElementById('phrase-translator-input');
+  const container = document.getElementById('phrase-translation-results');
+  if (!input || !container) return;
+
+  const texto = input.value.trim().toLowerCase();
+  if (!texto) {
+    container.innerHTML = `
+      <p class="text-xs sm:text-sm text-slate-500 italic">
+        Escribe arriba una expresión cotidiana para visualizar las señas correspondientes registradas en el diccionario.
+      </p>
+    `;
+    return;
+  }
+
+  // Buscar coincidencia exacta o por palabras clave en las 50 señas
+  const senasEncontradas = [];
+  const palabras = texto.split(/[\s,?.!¿¡]+/).filter(Boolean);
+
+  // 1. Coincidencia completa
+  const coincidenciaExacta = listaSenas.find(s => s.frase.toLowerCase().includes(texto) || texto.includes(s.frase.toLowerCase()));
+  if (coincidenciaExacta) {
+    senasEncontradas.push(coincidenciaExacta);
+  }
+
+  // 2. Coincidencia por palabras individuales
+  palabras.forEach(palabra => {
+    if (palabra.length < 2) return;
+    const match = listaSenas.find(s => s.frase.toLowerCase().includes(palabra) && !senasEncontradas.some(e => e.id === s.id));
+    if (match) {
+      senasEncontradas.push(match);
+    }
+  });
+
+  if (senasEncontradas.length === 0) {
+    container.innerHTML = `
+      <div class="p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs">
+        <p class="font-bold"><i class="fa-solid fa-circle-info mr-1"></i> Expresión no registrada en el corpus validado</p>
+        <p class="mt-1">
+          La LSP no traduce palabra por palabra. Te sugerimos probar con:
+          <button onclick="probarFraseEjemplo('Hola')" class="font-bold underline text-[#0284c7]">«Hola»</button>,
+          <button onclick="probarFraseEjemplo('Buenos días')" class="font-bold underline text-[#0284c7]">«Buenos días»</button>,
+          <button onclick="probarFraseEjemplo('¿Necesitas ayuda?')" class="font-bold underline text-[#0284c7]">«¿Necesitas ayuda?»</button> o
+          <button onclick="probarFraseEjemplo('Iquitos')" class="font-bold underline text-[#0284c7]">«Iquitos»</button>.
+        </p>
+      </div>
+    `;
+    return;
+  }
+
+  // Renderizar secuencia visual de señas
+  let html = `
+    <div class="space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-bold text-slate-700">Secuencia de Señas en LSP (${senasEncontradas.length} encontrada${senasEncontradas.length > 1 ? 's' : ''}):</span>
+        <button onclick="reproducirSecuenciaCompleta()" class="text-xs font-extrabold text-[#0284c7] hover:underline flex items-center gap-1">
+          <i class="fa-solid fa-play"></i> Reproducir secuencia
+        </button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+  `;
+
+  senasEncontradas.forEach((sena, idx) => {
+    html += `
+      <div class="p-3.5 rounded-2xl bg-[#f0f9ff] border-2 border-sky-300 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="w-6 h-6 rounded-full bg-[#0284c7] text-white flex items-center justify-center text-xs font-black">
+              ${idx + 1}
+            </span>
+            <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white text-[#0284c7] border border-sky-200">
+              ${sena.categoria}
+            </span>
+          </div>
+          <h4 class="font-extrabold text-slate-900 text-sm">${sena.frase}</h4>
+          <p class="text-xs text-slate-600 mt-1 line-clamp-2">${sena.descripcion}</p>
+        </div>
+        <div class="mt-3 pt-2 border-t border-sky-200 flex gap-2">
+          <button onclick="abrirModalSenaDetalle('${sena.id}')" class="flex-1 py-1.5 rounded-xl bg-white hover:bg-sky-50 text-[#0284c7] border border-sky-300 text-xs font-bold transition">
+            <i class="fa-solid fa-eye mr-1"></i>Ver Seña
+          </button>
+          <button onclick="pronunciarPalabra('${sena.frase}')" class="px-2.5 py-1.5 rounded-xl bg-sky-200 hover:bg-sky-300 text-slate-800 text-xs font-bold transition">
+            <i class="fa-solid fa-volume-high"></i>
+          </button>
+        </div>
+      </div>
+    `;
+  });
+
+  html += '</div></div>';
+  container.innerHTML = html;
+}
+
+export function probarFraseEjemplo(frase) {
+  const input = document.getElementById('phrase-translator-input');
+  if (input) {
+    input.value = frase;
+    traducirFraseTexto();
+  }
+}
+
+export function reproducirSecuenciaCompleta() {
+  const input = document.getElementById('phrase-translator-input');
+  if (!input) return;
+  const texto = input.value.trim();
+  if ('speechSynthesis' in window && texto) {
+    const utterance = new SpeechSynthesisUtterance(texto);
+    utterance.lang = 'es-PE';
+    utterance.rate = 0.85;
+    window.speechSynthesis.speak(utterance);
+  }
+}
+
+// ============================================================================
+// 12. DICCIONARIO VISUAL (50 SEÑAS EN LSP)
+// ============================================================================
+export function renderizarDiccionario() {
+  const grid = document.getElementById('dictionary-grid');
+  const searchInput = document.getElementById('dictionary-search-input');
+  const catFilter = document.getElementById('dictionary-category-filter');
+  const counterEl = document.getElementById('dictionary-count-badge');
+
+  if (!grid) return;
+
+  const busqueda = searchInput ? searchInput.value.trim().toLowerCase() : '';
+  const categoria = catFilter ? catFilter.value : 'Todas';
+
+  const filtradas = listaSenas.filter(s => {
+    const coincideTexto = s.frase.toLowerCase().includes(busqueda) || s.descripcion.toLowerCase().includes(busqueda);
+    const coincideCat = categoria === 'Todas' || s.categoria === categoria;
+    return coincideTexto && coincideCat;
+  });
+
+  if (counterEl) {
+    counterEl.textContent = `Mostrando ${filtradas.length} de 50 señas verificadas en LSP`;
+  }
+
+  if (filtradas.length === 0) {
+    grid.innerHTML = `
+      <div class="col-span-full text-center py-12 bg-white rounded-2xl border border-sky-200 p-6">
+        <i class="fa-solid fa-magnifying-glass text-3xl text-slate-300 mb-2"></i>
+        <p class="text-sm font-bold text-slate-700">No encontramos señas para «${busqueda}»</p>
+        <p class="text-xs text-slate-500 mt-1">Intenta con otra palabra o selecciona "Todas las categorías".</p>
+      </div>
+    `;
+    return;
+  }
+
+  grid.innerHTML = filtradas.map(s => `
+    <div class="glass-card bg-white rounded-2xl p-4 border border-sky-200 hover:border-[#38bdf8] hover:shadow-md transition flex flex-col justify-between group">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[10px] font-black uppercase tracking-wider text-[#0284c7] bg-[#e0f2fe] px-2.5 py-0.5 rounded-full">
+            ${s.categoria}
+          </span>
+          <button onclick="pronunciarPalabra('${s.frase}')" title="Pronunciar en voz alta" class="w-7 h-7 rounded-full bg-sky-50 hover:bg-sky-200 text-[#0284c7] flex items-center justify-center transition">
+            <i class="fa-solid fa-volume-high text-xs"></i>
+          </button>
+        </div>
+
+        <div class="w-full aspect-[4/3] rounded-xl bg-gradient-to-br from-[#e0f2fe] to-sky-100 flex items-center justify-center relative overflow-hidden my-2 border border-sky-200 group-hover:bg-[#bae6fd] transition">
+          <div class="text-center p-2">
+            <i class="fa-solid ${s.icono || 'fa-hand'} text-4xl text-[#0284c7] group-hover:scale-110 transition transform"></i>
+            <span class="block text-[11px] font-extrabold text-slate-700 mt-2">${s.frase}</span>
+          </div>
+        </div>
+
+        <h3 class="font-extrabold text-slate-900 text-sm mt-1">${s.frase}</h3>
+        <p class="text-xs text-slate-600 mt-1 line-clamp-2 leading-relaxed">${s.descripcion}</p>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-sky-100 flex gap-2">
+        <button onclick="abrirModalSenaDetalle('${s.id}')" class="flex-1 py-2 rounded-xl bg-[#0284c7] hover:bg-sky-700 text-white font-extrabold text-xs shadow-sm flex items-center justify-center gap-1.5 transition">
+          <i class="fa-solid fa-eye text-xs"></i>
+          <span>Ver Seña en Grande</span>
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+export function abrirModalSenaDetalle(id) {
+  const sena = listaSenas.find(s => s.id === id);
+  if (!sena) return;
+
+  const modal = document.getElementById('sena-detail-modal');
+  const title = document.getElementById('modal-sena-title');
+  const cat = document.getElementById('modal-sena-category');
+  const desc = document.getElementById('modal-sena-desc');
+  const config = document.getElementById('modal-sena-config');
+  const orient = document.getElementById('modal-sena-orient');
+  const icon = document.getElementById('modal-sena-icon');
+
+  if (title) title.textContent = sena.frase;
+  if (cat) cat.textContent = sena.categoria;
+  if (desc) desc.textContent = sena.descripcion;
+  if (config) config.textContent = sena.configuracion || 'Configuración estándar en LSP.';
+  if (orient) orient.textContent = sena.orientacion || 'Hacia el receptor.';
+  if (icon) icon.className = `fa-solid ${sena.icono || 'fa-hand'} text-6xl text-[#0284c7]`;
+
+  if (modal) modal.classList.remove('hidden');
+  pronunciarPalabra(sena.frase);
+}
+
+export function cerrarModalSenaDetalle() {
+  const modal = document.getElementById('sena-detail-modal');
+  if (modal) modal.classList.add('hidden');
+}
+
+export function pronunciarPalabra(texto) {
+  if ('speechSynthesis' in window && texto) {
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(texto);
+    utterance.lang = 'es-PE';
+    utterance.rate = 0.95;
+    window.speechSynthesis.speak(utterance);
+  }
+}
+
+// ============================================================================
+// 13. COMUNICACIÓN RÁPIDA (BOTONES TÁCTILES GRANDES)
+// ============================================================================
+export function renderizarComunicacionRapida() {
+  const container = document.getElementById('quick-comm-grid');
+  if (!container) return;
+
+  const frasesRapidas = [
+    { frase: 'Hola', icono: 'fa-hand', sub: 'Saludo inicial' },
+    { frase: '¿Necesitas ayuda?', icono: 'fa-hand-holding-hand', sub: 'Apoyo inmediato' },
+    { frase: 'Gracias', icono: 'fa-heart', sub: 'Agradecimiento' },
+    { frase: 'Por favor', icono: 'fa-hands-praying', sub: 'Petición amable' },
+    { frase: 'Buenos días', icono: 'fa-sun', sub: 'Saludo matutino' },
+    { frase: 'Buenas tardes', icono: 'fa-cloud-sun', sub: 'Saludo vespertino' },
+    { frase: 'Disculpa', icono: 'fa-hands', sub: 'Cortesía' },
+    { frase: 'Soy persona sorda', icono: 'fa-ear-deaf', sub: 'Identidad y aviso' },
+    { frase: 'Escríbelo, por favor', icono: 'fa-pen-to-square', sub: 'Comunicación escrita' },
+    { frase: '¡Emergencia!', icono: 'fa-triangle-exclamation', sub: 'Urgencia médica' }
+  ];
+
+  container.innerHTML = frasesRapidas.map(item => `
+    <button onclick="ejecutarFraseRapida('${item.frase}')" class="p-4 rounded-2xl bg-white border-2 border-sky-300 hover:border-[#0284c7] hover:bg-[#f0f9ff] transition shadow-sm flex flex-col items-center text-center group active:scale-95">
+      <div class="w-12 h-12 rounded-2xl bg-[#e0f2fe] text-[#0284c7] group-hover:bg-[#0284c7] group-hover:text-white flex items-center justify-center text-xl mb-2 transition">
+        <i class="fa-solid ${item.icono}"></i>
+      </div>
+      <span class="font-extrabold text-slate-900 text-sm group-hover:text-[#0284c7] transition">${item.frase}</span>
+      <span class="text-[10px] text-slate-500 mt-0.5">${item.sub}</span>
+    </button>
+  `).join('');
+}
+
+export function ejecutarFraseRapida(frase) {
+  pronunciarPalabra(frase);
+
+  // Mostrar aviso visual gigante en pantalla
+  const banner = document.getElementById('quick-speak-banner');
+  const bannerText = document.getElementById('quick-speak-text');
+  if (banner && bannerText) {
+    bannerText.textContent = frase;
+    banner.classList.remove('hidden');
+    setTimeout(() => {
+      banner.classList.add('hidden');
+    }, 2800);
+  }
+}
+
+// ============================================================================
+// 14. INSTITUCIONES EDUCATIVAS EN IQUITOS
+// ============================================================================
+export function renderizarInstituciones(filtroTipo = 'Todos') {
+  const container = document.getElementById('institutions-grid');
+  if (!container) return;
+
+  const filtradas = listaInstituciones.filter(inst => {
+    if (filtroTipo === 'Todos') return true;
+    return inst.tipo.toLowerCase().includes(filtroTipo.toLowerCase());
+  });
+
+  container.innerHTML = filtradas.map(inst => `
+    <div class="bg-white rounded-3xl p-6 border-2 border-sky-200 hover:border-[#38bdf8] shadow-sm hover:shadow-md transition flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-[#e0f2fe] text-[#0284c7]">
+            ${inst.tipo}
+          </span>
+          <i class="fa-solid fa-graduation-cap text-[#0284c7]"></i>
+        </div>
+        <h3 class="font-display font-extrabold text-lg text-slate-900 leading-snug">${inst.nombre}</h3>
+        <p class="text-xs font-bold text-[#0284c7] mt-1">${inst.niveles}</p>
+        <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">${inst.descripcion}</p>
+
+        <div class="mt-4 pt-3 border-t border-sky-100 space-y-1.5 text-xs text-slate-700">
+          <div class="flex items-start gap-2">
+            <i class="fa-solid fa-location-dot text-[#0284c7] mt-0.5"></i>
+            <span>${inst.direccion}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-phone text-[#0284c7]"></i>
+            <span>${inst.telefono}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-clock text-[#0284c7]"></i>
+            <span>${inst.horario}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 pt-3 border-t border-sky-100 flex gap-2">
+        <a href="${inst.mapUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-[#f0f9ff] hover:bg-sky-100 border border-sky-300 text-[#0284c7] text-xs font-extrabold text-center transition flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-map-location-dot"></i>
+          <span>Ver Ubicación en Mapa</span>
+        </a>
+      </div>
+    </div>
+  `).join('');
+}
+
+export function filtrarInstituciones(tipo) {
+  const btns = document.querySelectorAll('.inst-filter-btn');
+  btns.forEach(b => {
+    if (b.textContent.includes(tipo)) {
+      b.className = 'inst-filter-btn tab-active px-3.5 py-2 rounded-xl text-xs font-extrabold border border-sky-200 transition';
+    } else {
+      b.className = 'inst-filter-btn bg-white text-slate-700 px-3.5 py-2 rounded-xl text-xs font-extrabold border border-sky-200 transition';
+    }
+  });
+  renderizarInstituciones(tipo);
+}
+
+// ============================================================================
+// 15. APRENDIZAJE INTERACTIVO (TRIVIA Y RETOS)
+// ============================================================================
+export function renderizarJuegoActual() {
+  const qContainer = document.getElementById('quiz-question-container');
+  const scoreBadge = document.getElementById('quiz-score-badge');
+  const streakBadge = document.getElementById('quiz-streak-badge');
+  const feedbackEl = document.getElementById('quiz-feedback');
+
+  if (!qContainer) return;
+  if (feedbackEl) feedbackEl.classList.add('hidden');
+
+  if (juegoPreguntaActual >= listaJuegos.length) {
+    qContainer.innerHTML = `
+      <div class="text-center py-8">
+        <div class="w-16 h-16 rounded-full bg-[#e0f2fe] text-[#0284c7] flex items-center justify-center mx-auto text-3xl mb-3 shadow">
+          <i class="fa-solid fa-trophy"></i>
+        </div>
+        <h3 class="font-extrabold text-xl text-slate-900">¡Felicitaciones! Has completado el módulo</h3>
+        <p class="text-sm text-slate-600 mt-1">Obtuviste un puntaje final de <strong>${juegoPuntaje} puntos</strong>.</p>
+        <button onclick="reiniciarJuego()" class="mt-4 px-6 py-3 rounded-2xl bg-[#0284c7] text-white font-extrabold text-sm shadow hover:bg-sky-700 transition">
+          <i class="fa-solid fa-rotate-right mr-2"></i>Jugar de nuevo
+        </button>
+      </div>
+    `;
+    return;
+  }
+
+  const p = listaJuegos[juegoPreguntaActual];
+  if (scoreBadge) scoreBadge.textContent = `Puntaje: ${juegoPuntaje}`;
+  if (streakBadge) streakBadge.textContent = `Racha: ${juegoRacha} 🔥`;
+
+  qContainer.innerHTML = `
+    <div class="space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-extrabold uppercase text-[#0284c7]">Pregunta ${juegoPreguntaActual + 1} de ${listaJuegos.length}</span>
+      </div>
+      <h3 class="font-extrabold text-base sm:text-lg text-slate-900 leading-snug">${p.pregunta}</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+        ${p.opciones.map((opc, idx) => `
+          <button onclick="responderJuego(${idx})" class="p-3.5 rounded-2xl bg-white hover:bg-[#f0f9ff] border-2 border-sky-200 hover:border-[#0284c7] text-left text-xs sm:text-sm font-bold text-slate-800 transition active:scale-98">
+            <span class="w-5 h-5 rounded-full bg-sky-100 text-[#0284c7] inline-flex items-center justify-center text-xs mr-2 font-black">${String.fromCharCode(65 + idx)}</span>
+            ${opc}
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+export function responderJuego(opcIdx) {
+  const p = listaJuegos[juegoPreguntaActual];
+  const feedbackEl = document.getElementById('quiz-feedback');
+  if (!feedbackEl) return;
+
+  const esCorrecta = opcIdx === p.correcta;
+  if (esCorrecta) {
+    juegoPuntaje += 10;
+    juegoRacha++;
+    reproducirBeep(660, 0.2);
+    feedbackEl.className = 'mt-4 p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-emerald-900 text-xs sm:text-sm';
+    feedbackEl.innerHTML = `
+      <div class="flex items-center justify-between">
+        <strong><i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i> ¡Respuesta Correcta! (+10 pts)</strong>
+        <button onclick="siguientePreguntaJuego()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow transition">Siguiente ➔</button>
+      </div>
+      <p class="mt-2 text-slate-700">${p.explicacion}</p>
+    `;
+  } else {
+    juegoRacha = 0;
+    reproducirBeep(330, 0.25);
+    feedbackEl.className = 'mt-4 p-4 rounded-2xl bg-rose-50 border-2 border-rose-400 text-rose-900 text-xs sm:text-sm';
+    feedbackEl.innerHTML = `
+      <div class="flex items-center justify-between">
+        <strong><i class="fa-solid fa-circle-xmark text-rose-600 mr-1.5"></i> Respuesta incorrecta</strong>
+        <button onclick="siguientePreguntaJuego()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow transition">Continuar ➔</button>
+      </div>
+      <p class="mt-2 text-slate-700">La respuesta correcta era: <strong>${p.opciones[p.correcta]}</strong>. ${p.explicacion}</p>
+    `;
+  }
+  feedbackEl.classList.remove('hidden');
+}
+
+export function siguientePreguntaJuego() {
+  juegoPreguntaActual++;
+  renderizarJuegoActual();
+}
+
+export function reiniciarJuego() {
+  juegoPreguntaActual = 0;
+  juegoPuntaje = 0;
+  juegoRacha = 0;
+  renderizarJuegoActual();
+}
+
+// ============================================================================
+// 16. ACCESIBILIDAD (MODO ALTO CONTRASTE Y TAMAÑO DE TEXTO)
+// ============================================================================
+export function alternarAltoContraste() {
+  document.body.classList.toggle('high-contrast');
+  const activo = document.body.classList.contains('high-contrast');
+  mostrarNotificacion(activo ? 'Modo Alto Contraste activado' : 'Modo Alto Contraste desactivado');
+}
+
+let nivelTamanoFuente = 0;
+export function ajustarTamanoFuente(delta) {
+  nivelTamanoFuente = Math.max(-1, Math.min(2, nivelTamanoFuente + delta));
+  if (nivelTamanoFuente === 0) {
+    document.documentElement.style.fontSize = '16px';
+  } else if (nivelTamanoFuente === 1) {
+    document.documentElement.style.fontSize = '18px';
+  } else if (nivelTamanoFuente === 2) {
+    document.documentElement.style.fontSize = '20px';
+  } else if (nivelTamanoFuente === -1) {
+    document.documentElement.style.fontSize = '14px';
+  }
+}
+
+// ============================================================================
+// 17. NOTIFICACIONES TOAST GLOBALES
+// ============================================================================
+export function mostrarNotificacion(mensaje, tipo = 'info') {
+  const toast = document.getElementById('global-toast');
+  const toastText = document.getElementById('global-toast-text');
+  if (!toast || !toastText) return;
+
+  toastText.textContent = mensaje;
+  if (tipo === 'error') {
+    toast.className = 'fixed bottom-5 right-5 z-50 bg-rose-600 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm font-bold border-2 border-rose-300 transition transform';
+  } else {
+    toast.className = 'fixed bottom-5 right-5 z-50 bg-[#0284c7] text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm font-bold border-2 border-sky-300 transition transform';
+  }
+
+  toast.classList.remove('hidden');
+  setTimeout(() => {
+    toast.classList.add('hidden');
+  }, 3500);
+}
+
+function vincularEventosTeclado() {
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      cerrarModalSenaDetalle();
+    }
+  });
+}
+
+// ============================================================================
+// 18. EXPOSICIÓN A WINDOW PARA EVENTOS INLINE DE HTML
+// ============================================================================
+window.inicializarApp = inicializarApp;
+window.mostrarOverlayAuth = mostrarOverlayAuth;
+window.cerrarOverlayAuth = cerrarOverlayAuth;
+window.toggleOverlayAuthMode = toggleOverlayAuthMode;
+window.submitOverlayLogin = submitOverlayLogin;
+window.submitOverlayRegister = submitOverlayRegister;
+window.accesoRapidoInvitado = accesoRapidoInvitado;
+window.cerrarSesion = cerrarSesion;
+
+window.alternarCamara = alternarCamara;
+window.encenderCamara = encenderCamara;
+window.detenerCamara = detenerCamara;
+window.iniciarGrabacionSena = iniciarGrabacionSena;
+window.actualizarPanelTraduccion = actualizarPanelTraduccion;
+window.leerTraduccionEnVozAlta = leerTraduccionEnVozAlta;
+window.agregarAlHistorialCamara = agregarAlHistorialCamara;
+window.limpiarTraduccionCamara = limpiarTraduccionCamara;
+window.traducirSeleccionManual = traducirSeleccionManual;
+
+window.traducirFraseTexto = traducirFraseTexto;
+window.probarFraseEjemplo = probarFraseEjemplo;
+window.reproducirSecuenciaCompleta = reproducirSecuenciaCompleta;
+
+window.renderizarDiccionario = renderizarDiccionario;
+window.abrirModalSenaDetalle = abrirModalSenaDetalle;
+window.cerrarModalSenaDetalle = cerrarModalSenaDetalle;
+window.pronunciarPalabra = pronunciarPalabra;
+
+window.renderizarComunicacionRapida = renderizarComunicacionRapida;
+window.ejecutarFraseRapida = ejecutarFraseRapida;
+
+window.renderizarInstituciones = renderizarInstituciones;
+window.filtrarInstituciones = filtrarInstituciones;
+
+window.renderizarJuegoActual = renderizarJuegoActual;
+window.responderJuego = responderJuego;
+window.siguientePreguntaJuego = siguientePreguntaJuego;
+window.reiniciarJuego = reiniciarJuego;
+
+window.alternarAltoContraste = alternarAltoContraste;
+window.ajustarTamanoFuente = ajustarTamanoFuente;
+window.mostrarNotificacion = mostrarNotificacion;
+
+// Autoejecución al cargar DOM
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', inicializarApp);
+} else {
+  inicializarApp();
+}

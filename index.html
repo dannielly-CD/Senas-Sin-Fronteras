@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Señas Sin Fronteras — Lengua de Señas Peruana (LSP) & IA</title>
+
+  <!-- Favicon accesible -->
+  <link rel="icon" type="image/png" href="/logo.png" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter y Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- FontAwesome Icons 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Configuración de Tema y Colores Celestes con Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Outfit"', 'sans-serif'],
+          },
+          colors: {
+            celeste: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Estilos Personalizados y Accesibilidad -->
+  <style>
+    body {
+      background-color: #f0f9ff;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Overlay de Inicio de Sesión / Creación de Cuenta */
+    #authOverlayScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.95) 0%, rgba(14, 165, 233, 0.92) 50%, rgba(56, 189, 248, 0.95) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    #authOverlayScreen.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Espejo para cámara selfie */
+    .mirror-video {
+      transform: scaleX(-1);
+    }
+
+    /* Alto contraste */
+    body.high-contrast {
+      background-color: #000000 !important;
+      color: #ffffff !important;
+    }
+
+    body.high-contrast .glass-card,
+    body.high-contrast .bg-white {
+      background-color: #121212 !important;
+      color: #ffffff !important;
+      border-color: #38bdf8 !important;
+    }
+
+    body.high-contrast p,
+    body.high-contrast span,
+    body.high-contrast h1,
+    body.high-contrast h2,
+    body.high-contrast h3,
+    body.high-contrast h4 {
+      color: #ffffff !important;
+    }
+
+    /* Animaciones suaves */
+    @keyframes pulseSoft {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.05);
+      }
+    }
+
+    .animate-pulse-soft {
+      animation: pulseSoft 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- ===================================================================== -->
+  <!-- PANTALLA DE INICIO DE SESIÓN / CREAR CUENTA (OBLIGATORIA AL INICIO)   -->
+  <!-- ===================================================================== -->
+  <div id="authOverlayScreen" class="hidden">
+    <div
+      class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-2 border-sky-300 space-y-5 text-slate-800 relative max-h-[95vh] overflow-y-auto">
+
+      <!-- Encabezado de la Pantalla de Inicio de Sesión -->
+      <div class="text-center space-y-2">
+        <img src="/logo.png" alt="Señas Sin Fronteras" class="h-24 w-auto mx-auto object-contain rounded-2xl" />
+        <p class="text-xs text-slate-600 font-semibold">Iquitos, Loreto • Lengua de Señas Peruana (LSP) & IA</p>
+        <p class="text-[11px] text-[#0284c7] font-bold">Proyecto Tecnológico: Ceanny Catashunga & Bryana Flores</p>
+      </div>
+
+      <!-- Selector de Pestañas: Iniciar Sesión / Crear Cuenta -->
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-sky-100 border border-sky-200">
+        <button onclick="toggleOverlayAuthMode('login')" id="overlayTabLogin"
+          class="py-2.5 rounded-xl text-xs font-extrabold bg-[#0284c7] text-white shadow">
+          Iniciar Sesión
+        </button>
+        <button onclick="toggleOverlayAuthMode('register')" id="overlayTabRegister"
+          class="py-2.5 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900">
+          Crear Cuenta
+        </button>
+      </div>
+
+      <!-- FORMULARIO 1: INICIAR SESIÓN -->
+      <form id="overlayFormLogin" onsubmit="submitOverlayLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Correo electrónico</label>
+          <div class="relative">
+            <i class="fa-solid fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input type="email" id="overlayLoginEmail" required placeholder="tu.correo@ejemplo.pe"
+              value="estudiante@iquitos.pe"
+              class="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-sky-200 text-sm focus:border-[#0284c7] focus:outline-none bg-sky-50/50" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Contraseña</label>
+          <div class="relative">
+            <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input type="password" id="overlayLoginPass" required placeholder="••••••••" value="123456"
+              class="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-sky-200 text-sm focus:border-[#0284c7] focus:outline-none bg-sky-50/50" />
+          </div>
+        </div>
+
+        <button type="submit"
+          class="w-full py-3.5 rounded-2xl bg-[#0284c7] hover:bg-sky-700 text-white font-extrabold text-sm transition shadow-md flex items-center justify-center gap-2">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span>Ingresar a la Plataforma</span>
+        </button>
+
+        <!-- Botón de Acceso Rápido / Modo Invitado -->
+        <button type="button" onclick="accesoRapidoInvitado()"
+          class="w-full py-3 rounded-2xl bg-sky-100 hover:bg-sky-200 border-2 border-[#38bdf8] text-[#0284c7] font-extrabold text-xs transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-bolt text-amber-500"></i>
+          <span>⚡ Acceso Rápido Demo / Invitado</span>
+        </button>
+      </form>
+
+      <!-- FORMULARIO 2: CREAR CUENTA -->
+      <form id="overlayFormRegister" onsubmit="submitOverlayRegister(event)" class="space-y-3.5 hidden">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nombre completo</label>
+          <input type="text" id="overlayRegName" required placeholder="Ej: Bryana Flores"
+            class="w-full px-3.5 py-2 rounded-xl border border-sky-200 text-sm focus:border-[#0284c7] focus:outline-none bg-sky-50/50" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Correo electrónico</label>
+          <input type="email" id="overlayRegEmail" required placeholder="usuario@iquitos.pe"
+            class="w-full px-3.5 py-2 rounded-xl border border-sky-200 text-sm focus:border-[#0284c7] focus:outline-none bg-sky-50/50" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Contraseña</label>
+          <input type="password" id="overlayRegPass" required minlength="4" placeholder="••••••••"
+            class="w-full px-3.5 py-2 rounded-xl border border-sky-200 text-sm focus:border-[#0284c7] focus:outline-none bg-sky-50/50" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Rol en la plataforma</label>
+          <select id="overlayRegRole"
+            class="w-full px-3.5 py-2 rounded-xl border border-sky-200 text-sm font-semibold bg-white focus:border-[#0284c7] focus:outline-none">
+            <option value="Estudiante">Estudiante / Aprendiz</option>
+            <option value="Persona Sorda">Persona Sorda</option>
+            <option value="Persona Oyente">Persona Oyente</option>
+            <option value="Familiar de Persona Sorda">Familiar de Persona Sorda</option>
+            <option value="Docente / Intérprete">Docente / Intérprete</option>
+            <option value="Administrador CMS">Administrador CMS</option>
+          </select>
+        </div>
+
+        <button type="submit"
+          class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm transition shadow-md flex items-center justify-center gap-2">
+          <i class="fa-solid fa-user-plus"></i>
+          <span>Registrar mi Cuenta</span>
+        </button>
+      </form>
+
+      <p class="text-[11px] text-center text-slate-500 pt-1">
+        Iniciativa para promover la inclusión educativa y comunicativa en Loreto.
+      </p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- BARRA DE NAVEGACIÓN SUPERIOR (COLOR CELESTE)                           -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-sky-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+
+      <!-- Marca y Título -->
+      <a href="#" class="flex items-center gap-2.5">
+        <img src="/logo.png" alt="Señas Sin Fronteras" class="h-11 sm:h-12 w-auto object-contain rounded-xl" />
+        <span
+          class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-[#e0f2fe] text-[#0284c7] hidden sm:inline-block">LSP • Iquitos</span>
+      </a>
+
+      <!-- Enlaces de navegación rápida -->
+      <nav class="hidden md:flex items-center gap-1.5 text-xs font-bold text-slate-700">
+        <a href="#camara-ia"
+          class="px-3 py-2 rounded-xl hover:bg-sky-100 hover:text-[#0284c7] transition flex items-center gap-1.5">
+          <i class="fa-solid fa-camera text-[#0284c7]"></i>
+          <span>Cámara IA</span>
+        </a>
+        <a href="#traductor-texto"
+          class="px-3 py-2 rounded-xl hover:bg-sky-100 hover:text-[#0284c7] transition flex items-center gap-1.5">
+          <i class="fa-solid fa-language text-[#0284c7]"></i>
+          <span>Traductor</span>
+        </a>
+        <a href="#comunicacion-rapida"
+          class="px-3 py-2 rounded-xl hover:bg-sky-100 hover:text-[#0284c7] transition flex items-center gap-1.5">
+          <i class="fa-solid fa-bolt text-[#0284c7]"></i>
+          <span>Comunicación</span>
+        </a>
+        <a href="#diccionario-50"
+          class="px-3 py-2 rounded-xl hover:bg-sky-100 hover:text-[#0284c7] transition flex items-center gap-1.5">
+          <i class="fa-solid fa-book-bookmark text-[#0284c7]"></i>
+          <span>Diccionario (50)</span>
+        </a>
+        <a href="#aprende-jugando"
+          class="px-3 py-2 rounded-xl hover:bg-sky-100 hover:text-[#0284c7] transition flex items-center gap-1.5">
+          <i class="fa-solid fa-gamepad text-[#0284c7]"></i>
+          <span>Juego</span>
+        </a>
+        <a href="#instituciones-iquitos"
+          class="px-3 py-2 rounded-xl hover:bg-sky-100 hover:text-[#0284c7] transition flex items-center gap-1.5">
+          <i class="fa-solid fa-school text-[#0284c7]"></i>
+          <span>Instituciones</span>
+        </a>
+      </nav>
+
+      <!-- Controles de Accesibilidad y Perfil de Usuario -->
+      <div class="flex items-center gap-2">
+        <!-- Botón Alto Contraste -->
+        <button onclick="alternarAltoContraste()" title="Modo Alto Contraste"
+          class="w-9 h-9 rounded-xl bg-sky-100 hover:bg-sky-200 text-[#0284c7] flex items-center justify-center text-sm transition">
+          <i class="fa-solid fa-circle-half-stroke"></i>
+        </button>
+
+        <!-- Botones de Tamaño de Fuente -->
+        <div class="hidden sm:flex items-center bg-sky-100 rounded-xl p-0.5">
+          <button onclick="ajustarTamanoFuente(-1)"
+            class="w-7 h-7 rounded-lg text-xs font-bold text-slate-700 hover:bg-white transition"
+            title="Reducir letra">A-</button>
+          <button onclick="ajustarTamanoFuente(1)"
+            class="w-7 h-7 rounded-lg text-xs font-bold text-slate-700 hover:bg-white transition"
+            title="Aumentar letra">A+</button>
+        </div>
+
+        <!-- Botón de Usuario Activo / Iniciar Sesión -->
+        <button id="header-user-btn" onclick="mostrarOverlayAuth()"
+          class="flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-300 transition">
+          <i class="fa-solid fa-user-circle text-lg text-[#0284c7]"></i>
+          <span class="hidden sm:inline font-bold text-xs text-slate-800">Iniciar Sesión</span>
+        </button>
+
+        <button onclick="cerrarSesion()" title="Cerrar sesión"
+          class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600 flex items-center justify-center text-xs transition">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- AVISO VISUAL GIGANTE AL TOCAR FRASES RÁPIDAS                          -->
+  <!-- ===================================================================== -->
+  <div id="quick-speak-banner"
+    class="fixed top-20 inset-x-4 z-50 hidden max-w-xl mx-auto p-5 rounded-3xl bg-[#0284c7] text-white shadow-2xl border-4 border-sky-300 text-center animate-bounce">
+    <span class="text-xs font-black uppercase tracking-widest text-sky-200 block">Mensaje en Voz Alta</span>
+    <h3 id="quick-speak-text" class="text-2xl sm:text-4xl font-black mt-1">¡Hola!</h3>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENIDO PRINCIPAL                                                   -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-12">
+
+    <!-- HERO PRINCIPAL INFORMATIVO -->
+    <section
+      class="rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-white via-sky-50 to-[#e0f2fe] border-2 border-sky-300 shadow-sm relative overflow-hidden">
+      <div class="max-w-3xl space-y-4">
+        <div
+          class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e0f2fe] border border-sky-300 text-[#0284c7] text-xs font-black uppercase tracking-wider">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <span>Proyecto Tecnológico Ceanny Catashunga & Bryana Flores • Iquitos</span>
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+          Comunicación sin barreras mediante <span class="text-[#0284c7]">LSP e Inteligencia Artificial</span>
+        </h1>
+
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+          Combinamos el aprendizaje de la <strong>Lengua de Señas Peruana (LSP)</strong> con visión artificial para
+          facilitar la inclusión educativa y cotidiana entre personas sordas y oyentes en <strong>Iquitos</strong>.
+        </p>
+
+        <!-- Botones de Acción Inmediata -->
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#camara-ia"
+            class="px-5 py-3 rounded-2xl bg-[#0284c7] hover:bg-sky-700 text-white font-extrabold text-xs sm:text-sm shadow-md transition flex items-center gap-2">
+            <i class="fa-solid fa-video"></i>
+            <span>Cámara Traductora IA</span>
+          </a>
+          <a href="#traductor-texto"
+            class="px-5 py-3 rounded-2xl bg-white hover:bg-sky-50 text-[#0284c7] border-2 border-sky-300 font-extrabold text-xs sm:text-sm transition flex items-center gap-2">
+            <i class="fa-solid fa-keyboard"></i>
+            <span>Escribir y Traducir Frases</span>
+          </a>
+          <a href="#diccionario-50"
+            class="px-5 py-3 rounded-2xl bg-sky-200 hover:bg-sky-300 text-slate-900 font-extrabold text-xs sm:text-sm transition flex items-center gap-2">
+            <i class="fa-solid fa-book-bookmark text-[#0284c7]"></i>
+            <span>Diccionario (50 Señas)</span>
+          </a>
+          <a href="#instituciones-iquitos"
+            class="px-5 py-3 rounded-2xl bg-white hover:bg-sky-50 text-slate-800 border border-sky-200 font-extrabold text-xs sm:text-sm transition flex items-center gap-2">
+            <i class="fa-solid fa-school text-[#0284c7]"></i>
+            <span>Instituciones en Iquitos</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 1. CÁMARA TRADUCTORA DE SEÑAS CON IA (GRABAR Y TRADUCIR)               -->
+    <!-- ===================================================================== -->
+    <section id="camara-ia" class="scroll-mt-24">
+      <div class="glass-card bg-white rounded-3xl p-5 sm:p-8 border-2 border-sky-300 shadow-sm">
+
+        <!-- Encabezado de la cámara -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-sky-100">
+          <div>
+            <span
+              class="text-xs font-extrabold uppercase tracking-wider text-[#0284c7] bg-[#e0f2fe] px-3 py-1 rounded-full">
+              Visión Artificial en Tiempo Real
+            </span>
+            <h2 class="text-xl sm:text-3xl font-black text-slate-900 mt-2">Cámara Reconocedora de Señas</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Reconoce las señas realizadas con la mano frente a la cámara y las convierte en texto y voz en español.
+            </p>
+          </div>
+
+          <!-- Controles de Cámara -->
+          <div class="flex flex-wrap gap-2.5">
+            <button id="btn-toggle-camera" onclick="alternarCamara()"
+              class="px-5 py-3 rounded-2xl bg-[#0284c7] hover:bg-sky-700 text-white font-extrabold text-xs sm:text-sm shadow flex items-center gap-2 transition">
+              <i class="fa-solid fa-video"></i>
+              <span id="txt-toggle-camera">Iniciar Cámara</span>
+            </button>
+            <button id="btn-record-sign" onclick="iniciarGrabacionSena()"
+              class="px-5 py-3 rounded-2xl bg-white hover:bg-rose-50 border-2 border-rose-400 text-rose-700 font-extrabold text-xs sm:text-sm shadow-xs flex items-center gap-2 transition active:scale-95">
+              <i class="fa-solid fa-record-vinyl text-rose-500"></i>
+              <span>Grabar Seña (3s) y Traducir</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Visor y Panel de Traducción -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6 items-stretch">
+
+          <!-- Visor de Video y Canvas (7 columnas) -->
+          <div class="lg:col-span-7 flex flex-col">
+            <div id="camera-container"
+              class="relative w-full aspect-video bg-slate-900 rounded-2xl overflow-hidden border-2 border-[#38bdf8] shadow-inner flex items-center justify-center">
+
+              <video id="webcam-video" autoplay playsinline muted
+                class="w-full h-full object-cover mirror-video hidden"></video>
+              <canvas id="hand-tracking-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+              <!-- Cuenta regresiva superpuesta para grabación de señas -->
+              <div id="camera-countdown-overlay"
+                class="absolute inset-0 bg-slate-900/80 backdrop-blur-xs flex flex-col items-center justify-center text-white hidden z-20">
+                <span class="text-xs font-black uppercase text-sky-300 tracking-widest mb-2">¡Realiza tu seña
+                  ahora!</span>
+                <span id="camera-countdown-text"
+                  class="text-6xl sm:text-8xl font-black text-white animate-ping">3</span>
+                <p class="text-xs text-slate-300 mt-4">Mantén la seña fija frente al recuadro</p>
+              </div>
+
+              <!-- Guía de encuadre -->
+              <div id="camera-guide-frame"
+                class="absolute inset-6 sm:inset-10 border-2 border-dashed border-[#38bdf8]/80 rounded-2xl pointer-events-none flex flex-col justify-between p-3">
+                <div class="flex justify-between items-center">
+                  <span id="camera-status-badge"
+                    class="px-3 py-1 rounded-full bg-slate-900/80 text-white text-[11px] font-bold flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500" id="camera-status-dot"></span>
+                    <span id="camera-status-text">Cámara apagada</span>
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-900/70 text-sky-300 text-[10px] font-semibold">
+                    Zona de detección LSP
+                  </span>
+                </div>
+                <p class="text-center text-white/90 text-[11px] bg-slate-900/60 py-1 px-3 rounded-full mx-auto">
+                  Ubica tus manos dentro del recuadro celeste
+                </p>
+              </div>
+
+              <!-- Placeholder cuando la cámara está apagada -->
+              <div id="camera-placeholder" class="text-center p-6 max-w-md z-10">
+                <div
+                  class="w-16 h-16 rounded-2xl bg-[#e0f2fe] text-[#0284c7] flex items-center justify-center mx-auto mb-3 text-3xl shadow">
+                  <i class="fa-solid fa-hand"></i>
+                </div>
+                <h3 class="text-white font-bold text-lg">Cámara lista para traducir</h3>
+                <p class="text-slate-300 text-xs sm:text-sm mt-1">
+                  Presiona <strong>"Iniciar Cámara"</strong> o pulsa <strong>"Grabar Seña (3s) y Traducir"</strong> para
+                  capturar una seña.
+                </p>
+              </div>
+            </div>
+
+            <!-- Selector de prueba rápida -->
+            <div class="mt-3 bg-sky-50 rounded-xl p-3 border border-sky-200">
+              <label for="manual-test-sign-select" class="block text-[11px] font-bold text-slate-700 uppercase mb-1">
+                Simular o probar una seña específica:
+              </label>
+              <select id="manual-test-sign-select" onchange="traducirSeleccionManual(this.value)"
+                class="w-full px-3 py-2 rounded-xl bg-white border border-sky-200 text-xs font-bold text-slate-800 focus:border-[#0284c7] focus:outline-none">
+                <!-- Se llena dinámicamente -->
+              </select>
+            </div>
+          </div>
+
+          <!-- Columna derecha: Salida de Traducción (5 columnas) -->
+          <div
+            class="lg:col-span-5 flex flex-col justify-between bg-gradient-to-br from-[#e0f2fe]/60 via-white to-sky-50 rounded-2xl p-5 sm:p-6 border-2 border-sky-200">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Seña Reconocida:</span>
+                <span id="ia-confidence-badge"
+                  class="px-2.5 py-0.5 rounded-full bg-sky-100 text-[#0284c7] text-xs font-bold hidden">
+                  Precisión IA: 96%
+                </span>
+              </div>
+
+              <!-- Salida gigante de texto -->
+              <div
+                class="min-h-[160px] bg-white rounded-2xl p-5 border-2 border-sky-300 flex flex-col items-center justify-center text-center shadow-xs">
+                <p id="translated-output-text" class="text-2xl sm:text-4xl font-black text-slate-900 leading-snug">
+                  Esperando seña...
+                </p>
+                <p id="translated-output-detail" class="text-xs text-slate-500 mt-2">
+                  Realiza una seña con tu mano frente a la cámara o pulsa el botón de grabar.
+                </p>
+              </div>
+            </div>
+
+            <!-- Botones de audio y acumulación de frase -->
+            <div class="mt-5 space-y-3">
+              <button onclick="leerTraduccionEnVozAlta()"
+                class="w-full py-3.5 px-5 rounded-2xl bg-[#0284c7] hover:bg-sky-700 text-white font-extrabold text-sm shadow flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-volume-high text-lg"></i>
+                <span>Escuchar en Voz Alta (Español)</span>
+              </button>
+
+              <div class="flex gap-2">
+                <button onclick="agregarAlHistorialCamara()"
+                  class="flex-1 py-2.5 px-3 rounded-xl bg-white hover:bg-sky-50 border border-sky-200 text-xs font-bold text-slate-700 transition">
+                  <i class="fa-solid fa-plus mr-1 text-[#0284c7]"></i>Guardar en frase
+                </button>
+                <button onclick="limpiarTraduccionCamara()"
+                  class="py-2.5 px-4 rounded-xl bg-white hover:bg-rose-50 border border-rose-200 text-xs font-bold text-rose-700 transition">
+                  <i class="fa-solid fa-eraser mr-1"></i>Limpiar
+                </button>
+              </div>
+
+              <div class="bg-white rounded-xl p-3 border border-sky-200">
+                <p class="text-[10px] font-bold text-slate-500 uppercase">Frase construida:</p>
+                <p id="accumulated-phrase" class="text-xs sm:text-sm font-semibold text-slate-800 mt-0.5 min-h-[20px]">—
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. TRADUCTOR DE FRASES BÁSICAS (TEXTO A SEÑAS VALIDADAS)              -->
+    <!-- ===================================================================== -->
+    <section id="traductor-texto" class="scroll-mt-24">
+      <div class="glass-card bg-white rounded-3xl p-5 sm:p-8 border-2 border-sky-300 shadow-sm space-y-5">
+
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-sky-100">
+          <div>
+            <span
+              class="text-xs font-extrabold uppercase tracking-wider text-[#0284c7] bg-[#e0f2fe] px-3 py-1 rounded-full">
+              Traductor Visogestual
+            </span>
+            <h2 class="text-xl sm:text-3xl font-black text-slate-900 mt-2">Traductor de Palabras y Frases Básicas</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Escribe una frase para visualizar las señas correspondientes mediante demostraciones registradas.
+            </p>
+          </div>
+        </div>
+
+        <!-- AVISO GRAMATICAL OBLIGATORIO SOBRE LA LSP -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-sky-50 border-2 border-sky-300 flex items-start gap-3.5">
+          <div
+            class="w-8 h-8 rounded-xl bg-[#0284c7] text-white flex items-center justify-center shrink-0 text-sm mt-0.5">
+            <i class="fa-solid fa-circle-exclamation"></i>
+          </div>
+          <div class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+            <strong class="font-extrabold text-slate-900">Aviso importante sobre la LSP:</strong> El traductor inicial
+            está limitado a expresiones previamente validadas, ya que la <strong>Lengua de Señas Peruana (LSP)</strong>
+            tiene una gramática propia y espacial y no se traduce correctamente palabra por palabra como el español
+            oral.
+          </div>
+        </div>
+
+        <!-- Entrada de Texto y Búsqueda -->
+        <div class="bg-sky-50/60 p-4 sm:p-5 rounded-2xl border border-sky-200 space-y-3">
+          <label for="phrase-translator-input" class="block text-xs font-bold text-slate-700 uppercase">
+            Escribe una palabra o expresión en español:
+          </label>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input type="text" id="phrase-translator-input" oninput="traducirFraseTexto()"
+              placeholder="Ej: Hola, ¿cómo estás?, gracias, ¿necesitas ayuda?..."
+              class="flex-1 px-4 py-3 rounded-xl bg-white border border-sky-200 text-sm focus:border-[#0284c7] focus:outline-none" />
+            <button onclick="traducirFraseTexto()"
+              class="px-5 py-3 rounded-xl bg-[#0284c7] hover:bg-sky-700 text-white font-extrabold text-sm shadow transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <span>Traducir a Señas</span>
+            </button>
+          </div>
+
+          <!-- Sugerencias con 1 clic -->
+          <div class="flex flex-wrap items-center gap-1.5 pt-1 text-xs">
+            <span class="text-slate-500 font-bold">Probar rápido:</span>
+            <button onclick="probarFraseEjemplo('Hola')"
+              class="px-2.5 py-1 rounded-lg bg-white hover:bg-sky-200 text-[#0284c7] border border-sky-200 font-bold">«Hola»</button>
+            <button onclick="probarFraseEjemplo('Buenos días')"
+              class="px-2.5 py-1 rounded-lg bg-white hover:bg-sky-200 text-[#0284c7] border border-sky-200 font-bold">«Buenos
+              días»</button>
+            <button onclick="probarFraseEjemplo('¿Necesitas ayuda?')"
+              class="px-2.5 py-1 rounded-lg bg-white hover:bg-sky-200 text-[#0284c7] border border-sky-200 font-bold">«¿Necesitas
+              ayuda?»</button>
+            <button onclick="probarFraseEjemplo('Gracias')"
+              class="px-2.5 py-1 rounded-lg bg-white hover:bg-sky-200 text-[#0284c7] border border-sky-200 font-bold">«Gracias»</button>
+            <button onclick="probarFraseEjemplo('Iquitos')"
+              class="px-2.5 py-1 rounded-lg bg-white hover:bg-sky-200 text-[#0284c7] border border-sky-200 font-bold">«Iquitos»</button>
+          </div>
+
+          <!-- Resultados del traductor de frases -->
+          <div id="phrase-translation-results" class="pt-3">
+            <p class="text-xs sm:text-sm text-slate-500 italic">
+              Escribe arriba una expresión cotidiana para visualizar las señas correspondientes registradas en el
+              diccionario.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. COMUNICACIÓN RÁPIDA (BOTONES TÁCTILES GRANDES)                     -->
+    <!-- ===================================================================== -->
+    <section id="comunicacion-rapida" class="scroll-mt-24">
+      <div class="glass-card bg-white rounded-3xl p-5 sm:p-8 border-2 border-sky-300 shadow-sm">
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 border-b border-sky-100">
+          <div>
+            <span
+              class="text-xs font-extrabold uppercase tracking-wider text-[#0284c7] bg-[#e0f2fe] px-3 py-1 rounded-full">
+              Acceso Inmediato
+            </span>
+            <h2 class="text-xl sm:text-3xl font-black text-slate-900 mt-2">Comunicación Rápida</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Toca una frase frecuente como «Hola», «¿Necesitas ayuda?» o «Gracias» para mostrarla en pantalla gigante y
+              escucharla en voz alta.
+            </p>
+          </div>
+        </div>
+
+        <div id="quick-comm-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5 mt-6">
+          <!-- Poblado dinámicamente -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. DICCIONARIO DE SEÑAS (50 SEÑAS EN LSP)                             -->
+    <!-- ===================================================================== -->
+    <section id="diccionario-50" class="scroll-mt-24 space-y-5">
+      <div class="glass-card bg-white rounded-3xl p-5 sm:p-8 border-2 border-sky-300 shadow-sm">
+
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-sky-100">
+          <div>
+            <span
+              class="text-xs font-extrabold uppercase tracking-wider text-[#0284c7] bg-[#e0f2fe] px-3 py-1 rounded-full">
+              Vocabulario Oficial
+            </span>
+            <h2 class="text-xl sm:text-3xl font-black text-slate-900 mt-2">Diccionario de 50 Señas en LSP</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Guías ilustradas paso a paso de saludos, preguntas, familia, escuela, lugares de Iquitos y emergencias.
+            </p>
+          </div>
+          <span id="dictionary-count-badge"
+            class="px-3.5 py-1.5 rounded-2xl bg-[#0284c7] text-white text-xs font-black shadow-xs self-start md:self-auto">
+            Mostrando 50 señas verificadas en LSP
+          </span>
+        </div>
+
+        <!-- Buscador y Filtro por Categorías -->
+        <div class="mt-5 flex flex-col sm:flex-row gap-3">
+          <div class="flex-1 relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input type="text" id="dictionary-search-input" oninput="renderizarDiccionario()"
+              placeholder="Buscar entre las 50 señas (ej: hola, mamá, hospital, iquitos)..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-sky-50/50 border border-sky-200 text-sm focus:border-[#0284c7] focus:outline-none" />
+          </div>
+
+          <select id="dictionary-category-filter" onchange="renderizarDiccionario()"
+            class="px-4 py-2.5 rounded-xl bg-white border border-sky-200 text-sm font-bold text-slate-700 focus:border-[#0284c7] focus:outline-none">
+            <option value="Todas">Todas las categorías (50)</option>
+            <option value="Saludos">Saludos (10)</option>
+            <option value="Cortesía">Cortesía (4)</option>
+            <option value="Expresiones">Expresiones cotidianas (4)</option>
+            <option value="Preguntas">Preguntas (8)</option>
+            <option value="Familia">Familia (6)</option>
+            <option value="Comunidad">Comunidad (2)</option>
+            <option value="Escuela">Escuela y Estudio (6)</option>
+            <option value="Lugares">Lugares e Iquitos (5)</option>
+            <option value="Emergencias">Salud y Emergencias (4)</option>
+            <option value="Emociones">Emociones (1)</option>
+          </select>
+        </div>
+
+        <!-- Cuadrícula de 50 Señas -->
+        <div id="dictionary-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-6">
+          <!-- Renderizado dinámico -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. APRENDIZAJE INTERACTIVO (ACTIVIDADES Y JUEGOS)                     -->
+    <!-- ===================================================================== -->
+    <section id="aprende-jugando" class="scroll-mt-24">
+      <div class="glass-card bg-white rounded-3xl p-5 sm:p-8 border-2 border-sky-300 shadow-sm">
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-sky-100">
+          <div>
+            <span
+              class="text-xs font-extrabold uppercase tracking-wider text-[#0284c7] bg-[#e0f2fe] px-3 py-1 rounded-full">
+              Práctica Lúdica
+            </span>
+            <h2 class="text-xl sm:text-3xl font-black text-slate-900 mt-2">Aprendizaje Interactivo</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Pon a prueba tus conocimientos de LSP con pequeñas trivias y actividades interactivas.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="quiz-score-badge" class="px-3 py-1 rounded-xl bg-sky-100 text-[#0284c7] text-xs font-black">
+              Puntaje: 0
+            </span>
+            <span id="quiz-streak-badge" class="px-3 py-1 rounded-xl bg-amber-100 text-amber-900 text-xs font-black">
+              Racha: 0 🔥
+            </span>
+          </div>
+        </div>
+
+        <!-- Contenedor del Quiz -->
+        <div id="quiz-question-container" class="mt-6 bg-sky-50/60 p-5 sm:p-6 rounded-2xl border border-sky-200">
+          <!-- Poblado dinámicamente -->
+        </div>
+
+        <!-- Retroalimentación -->
+        <div id="quiz-feedback" class="hidden"></div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. INSTITUCIONES EDUCATIVAS EN IQUITOS PARA SEGUIR ESTUDIOS          -->
+    <!-- ===================================================================== -->
+    <section id="instituciones-iquitos" class="scroll-mt-24">
+      <div class="glass-card bg-white rounded-3xl p-5 sm:p-8 border-2 border-sky-300 shadow-sm">
+
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-sky-100">
+          <div>
+            <span
+              class="text-xs font-extrabold uppercase tracking-wider text-[#0284c7] bg-[#e0f2fe] px-3 py-1 rounded-full">
+              Inclusión y Futuro en Loreto
+            </span>
+            <h2 class="text-xl sm:text-3xl font-black text-slate-900 mt-2">Instituciones Educativas en Iquitos</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Centros y espacios en Iquitos donde las personas sordas y sus familias pueden continuar sus estudios,
+              capacitación técnica y desarrollo personal.
+            </p>
+          </div>
+
+          <!-- Filtros de Instituciones -->
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="filtrarInstituciones('Todos')"
+              class="inst-filter-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#0284c7] text-white shadow-xs transition">Todos</button>
+            <button type="button" onclick="filtrarInstituciones('Educación Básica')"
+              class="inst-filter-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white text-slate-700 border border-sky-200 transition">Básica
+              Especial</button>
+            <button type="button" onclick="filtrarInstituciones('Educación Técnica')"
+              class="inst-filter-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white text-slate-700 border border-sky-200 transition">Técnica
+              CETPRO</button>
+            <button type="button" onclick="filtrarInstituciones('Comunitaria')"
+              class="inst-filter-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white text-slate-700 border border-sky-200 transition">Comunitaria</button>
+          </div>
+        </div>
+
+        <!-- Cuadrícula de Instituciones -->
+        <div id="institutions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">
+          <!-- Renderizado dinámico -->
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE VISUALIZACIÓN DE SEÑA EN GRANDE                              -->
+  <!-- ===================================================================== -->
+  <div id="sena-detail-modal"
+    class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div
+      class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border-2 border-sky-300 relative space-y-4 max-h-[90vh] overflow-y-auto">
+      <button onclick="cerrarModalSenaDetalle()"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="text-center">
+        <span id="modal-sena-category"
+          class="px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-[#e0f2fe] text-[#0284c7]">
+          Categoría
+        </span>
+        <h3 id="modal-sena-title" class="font-display text-2xl sm:text-3xl font-black text-slate-900 mt-2">
+          Palabra en Señas
+        </h3>
+      </div>
+
+      <div
+        class="w-full aspect-video rounded-2xl bg-gradient-to-br from-[#e0f2fe] to-sky-100 border border-sky-200 flex items-center justify-center my-3 relative">
+        <i id="modal-sena-icon" class="fa-solid fa-hand text-6xl text-[#0284c7]"></i>
+      </div>
+
+      <div class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+        <div>
+          <strong class="font-extrabold text-slate-900 block">Movimiento y Pasos:</strong>
+          <p id="modal-sena-desc" class="text-slate-600 leading-relaxed mt-0.5"></p>
+        </div>
+        <div>
+          <strong class="font-extrabold text-slate-900 block">Configuración de la Mano:</strong>
+          <p id="modal-sena-config" class="text-slate-600 mt-0.5"></p>
+        </div>
+        <div>
+          <strong class="font-extrabold text-slate-900 block">Orientación:</strong>
+          <p id="modal-sena-orient" class="text-slate-600 mt-0.5"></p>
+        </div>
+      </div>
+
+      <div class="pt-2 flex gap-2">
+        <button onclick="cerrarModalSenaDetalle()"
+          class="flex-1 py-3 rounded-xl bg-[#0284c7] hover:bg-sky-700 text-white font-extrabold text-xs transition">
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST DE NOTIFICACIONES GLOBALES -->
+  <div id="global-toast"
+    class="fixed bottom-5 right-5 z-50 hidden bg-[#0284c7] text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm font-bold border-2 border-sky-300">
+    <i class="fa-solid fa-bell text-sky-200"></i>
+    <span id="global-toast-text">Mensaje</span>
+  </div>
+
+  <!-- FOOTER INFORMATIVO -->
+  <footer class="mt-12 bg-white border-t border-sky-200 py-8 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 space-y-2">
+      <p class="font-extrabold text-slate-800 text-sm">Señas Sin Fronteras — Proyecto Tecnológico Escolar y Comunitario
+      </p>
+      <p>Desarrollado con dedicación por <strong>Ceanny Catashunga</strong> y <strong>Bryana Flores</strong>.</p>
+      <p class="text-slate-400">Iquitos, Loreto — Perú • En alianza con las comunidades educativas inclusivas de la
+        Amazonía.</p>
+    </div>
+  </footer>
+
+  <!-- Carga del script modular de la aplicación -->
+  <script type="module" src="/src/app.js"></script>
+</body>
+
+</html>
