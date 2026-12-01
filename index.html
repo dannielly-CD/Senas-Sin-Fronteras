@@ -54,6 +54,11 @@
   <style>
     body {
       background-color: #f0f9ff;
+      background-image: url('/fondo-web.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
       color: #0f172a;
       overflow-x: hidden;
     }
@@ -83,26 +88,161 @@
       transform: scaleX(-1);
     }
 
-    /* Alto contraste */
+    /* Alto contraste moderno y estético (Dark Celeste Accesible) */
     body.high-contrast {
-      background-color: #000000 !important;
-      color: #ffffff !important;
+      background-color: #060b16 !important;
+      background-image: radial-gradient(circle at top right, #0c2340 0%, #060b16 60%) !important;
+      color: #f8fafc !important;
+    }
+
+    body.high-contrast header {
+      background-color: rgba(11, 18, 33, 0.95) !important;
+      border-color: #38bdf8 !important;
     }
 
     body.high-contrast .glass-card,
+    body.high-contrast section.rounded-3xl,
     body.high-contrast .bg-white {
-      background-color: #121212 !important;
+      background-color: #0f172a !important;
+      color: #f8fafc !important;
+      border-color: #38bdf8 !important;
+      box-shadow: 0 8px 30px rgba(56, 189, 248, 0.12) !important;
+    }
+
+    body.high-contrast .bg-sky-50,
+    body.high-contrast .bg-sky-50\/50,
+    body.high-contrast .bg-sky-50\/60,
+    body.high-contrast .bg-\[\#f0f9ff\],
+    body.high-contrast .bg-\[\#e0f2fe\],
+    body.high-contrast .bg-sky-100 {
+      background-color: #162238 !important;
+      border-color: #0ea5e9 !important;
+    }
+
+    body.high-contrast input,
+    body.high-contrast select {
+      background-color: #1e293b !important;
       color: #ffffff !important;
       border-color: #38bdf8 !important;
     }
 
     body.high-contrast p,
     body.high-contrast span,
+    body.high-contrast label,
     body.high-contrast h1,
     body.high-contrast h2,
     body.high-contrast h3,
-    body.high-contrast h4 {
+    body.high-contrast h4,
+    body.high-contrast strong {
+      color: #f8fafc !important;
+    }
+
+    body.high-contrast .text-\[\#0284c7\],
+    body.high-contrast .text-sky-600 {
+      color: #38bdf8 !important;
+    }
+
+    body.high-contrast .text-slate-500,
+    body.high-contrast .text-slate-600,
+    body.high-contrast .text-slate-700 {
+      color: #cbd5e1 !important;
+    }
+
+    body.high-contrast a:hover,
+    body.high-contrast button:hover {
+      filter: brightness(1.12);
+    }
+
+    /* Alto contraste especial para daltónicos (Negro + Amarillo + Blanco, máxima legibilidad) */
+    body.daltonic-hc {
+      background-color: #05070e !important;
+      background-image: none !important;
       color: #ffffff !important;
+    }
+    body.daltonic-hc header {
+      background-color: #0b1020 !important;
+      border-color: #facc15 !important;
+    }
+    body.daltonic-hc .glass-card,
+    body.daltonic-hc section.rounded-3xl,
+    body.daltonic-hc .bg-white {
+      background-color: #111827 !important;
+      color: #ffffff !important;
+      border-color: #facc15 !important;
+    }
+    body.daltonic-hc .bg-sky-50,
+    body.daltonic-hc .bg-sky-50\/50,
+    body.daltonic-hc .bg-sky-50\/60,
+    body.daltonic-hc .bg-\[\#f0f9ff\],
+    body.daltonic-hc .bg-\[\#e0f2fe\],
+    body.daltonic-hc .bg-sky-100 {
+      background-color: #1f2937 !important;
+      border-color: #facc15 !important;
+    }
+    body.daltonic-hc input,
+    body.daltonic-hc select {
+      background-color: #1f2937 !important;
+      color: #ffffff !important;
+      border-color: #facc15 !important;
+    }
+    body.daltonic-hc p,
+    body.daltonic-hc span,
+    body.daltonic-hc label,
+    body.daltonic-hc h1,
+    body.daltonic-hc h2,
+    body.daltonic-hc h3,
+    body.daltonic-hc h4,
+    body.daltonic-hc strong {
+      color: #ffffff !important;
+    }
+    body.daltonic-hc .text-\[\#0284c7\],
+    body.daltonic-hc .text-sky-600 {
+      color: #facc15 !important;
+    }
+    body.daltonic-hc .bg-\[\#0284c7\] {
+      background-color: #eab308 !important;
+      color: #05070e !important;
+    }
+
+    /* Color para daltónicos: Protanopia / Deuteranopia (Azul Real + Ámbar, sin rojo/verde) */
+    body.daltonic-protan {
+      background-color: #eef4ff !important;
+      background-image: none !important;
+    }
+    body.daltonic-protan .border-sky-300,
+    body.daltonic-protan .border-sky-200 {
+      border-color: #005ab5 !important;
+    }
+    body.daltonic-protan .bg-\[\#0284c7\] {
+      background-color: #005ab5 !important;
+    }
+    body.daltonic-protan .text-\[\#0284c7\] {
+      color: #004488 !important;
+    }
+    body.daltonic-protan .bg-rose-600,
+    body.daltonic-protan .bg-emerald-600 {
+      background-color: #d97706 !important;
+    }
+
+    /* Color para daltónicos: Tritanopia (Turquesa Profundo + Coral/Magenta) */
+    body.daltonic-tritan {
+      background-color: #fdf2f8 !important;
+      background-image: none !important;
+    }
+    body.daltonic-tritan .border-sky-300,
+    body.daltonic-tritan .border-sky-200 {
+      border-color: #9d174d !important;
+    }
+    body.daltonic-tritan .bg-\[\#0284c7\] {
+      background-color: #0f766e !important;
+    }
+    body.daltonic-tritan .text-\[\#0284c7\] {
+      color: #9d174d !important;
+    }
+
+    /* Color de página personalizado por el usuario */
+    body.custom-page-color {
+      background-image: none !important;
     }
 
     /* Animaciones suaves */
@@ -133,12 +273,23 @@
     <div
       class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-2 border-sky-300 space-y-5 text-slate-800 relative max-h-[95vh] overflow-y-auto">
 
+      <!-- Botón X para salir / cerrar inicio de sesión -->
+      <button type="button" onclick="cerrarOverlayAuth()" title="Salir de inicio de sesión"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-sky-50 hover:bg-rose-100 text-slate-600 hover:text-rose-600 border border-sky-200 flex items-center justify-center transition z-10">
+        <i class="fa-solid fa-xmark text-base"></i>
+      </button>
+
       <!-- Encabezado de la Pantalla de Inicio de Sesión -->
       <div class="text-center space-y-2">
-        <img src="/logo.png" alt="Señas Sin Fronteras" class="h-24 w-auto mx-auto object-contain rounded-2xl" />
+        <img src="/logo.png" alt="Señas Sin Fronteras"
+          class="h-28 w-auto mx-auto object-contain rounded-2xl shadow-xs" />
+        <h1 class="font-display text-2xl font-black text-slate-900 tracking-tight">Señas Sin Fronteras</h1>
         <p class="text-xs text-slate-600 font-semibold">Iquitos, Loreto • Lengua de Señas Peruana (LSP) & IA</p>
         <p class="text-[11px] text-[#0284c7] font-bold">Proyecto Tecnológico: Ceanny Catashunga & Bryana Flores</p>
       </div>
+
+      <!-- Mensaje de error de validación de correo real -->
+      <div id="auth-error-msg" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-700 text-xs font-bold text-center"></div>
 
       <!-- Selector de Pestañas: Iniciar Sesión / Crear Cuenta -->
       <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-sky-100 border border-sky-200">
@@ -155,11 +306,10 @@
       <!-- FORMULARIO 1: INICIAR SESIÓN -->
       <form id="overlayFormLogin" onsubmit="submitOverlayLogin(event)" class="space-y-4">
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Correo electrónico</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Correo electrónico verdadero</label>
           <div class="relative">
             <i class="fa-solid fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-            <input type="email" id="overlayLoginEmail" required placeholder="tu.correo@ejemplo.pe"
-              value="estudiante@iquitos.pe"
+            <input type="email" id="overlayLoginEmail" required placeholder="tu.correo@gmail.com"
               class="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-sky-200 text-sm focus:border-[#0284c7] focus:outline-none bg-sky-50/50" />
           </div>
         </div>
@@ -167,7 +317,7 @@
           <label class="block text-xs font-bold text-slate-700 mb-1">Contraseña</label>
           <div class="relative">
             <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-            <input type="password" id="overlayLoginPass" required placeholder="••••••••" value="123456"
+            <input type="password" id="overlayLoginPass" required minlength="4" placeholder="••••••••"
               class="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-sky-200 text-sm focus:border-[#0284c7] focus:outline-none bg-sky-50/50" />
           </div>
         </div>
@@ -194,8 +344,8 @@
             class="w-full px-3.5 py-2 rounded-xl border border-sky-200 text-sm focus:border-[#0284c7] focus:outline-none bg-sky-50/50" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Correo electrónico</label>
-          <input type="email" id="overlayRegEmail" required placeholder="usuario@iquitos.pe"
+          <label class="block text-xs font-bold text-slate-700 mb-1">Correo electrónico verdadero</label>
+          <input type="email" id="overlayRegEmail" required placeholder="nombre@gmail.com"
             class="w-full px-3.5 py-2 rounded-xl border border-sky-200 text-sm focus:border-[#0284c7] focus:outline-none bg-sky-50/50" />
         </div>
         <div>
@@ -237,9 +387,17 @@
 
       <!-- Marca y Título -->
       <a href="#" class="flex items-center gap-2.5">
-        <img src="/logo.png" alt="Señas Sin Fronteras" class="h-11 sm:h-12 w-auto object-contain rounded-xl" />
-        <span
-          class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-[#e0f2fe] text-[#0284c7] hidden sm:inline-block">LSP • Iquitos</span>
+        <img src="/logo.png" alt="Señas Sin Fronteras"
+          class="h-12 w-12 object-contain rounded-xl border border-sky-200 bg-white p-0.5 shadow-xs" />
+        <div>
+          <span
+            class="font-display text-lg sm:text-xl font-black text-slate-900 tracking-tight flex items-center gap-1.5">
+            Señas Sin Fronteras
+            <span
+              class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-[#e0f2fe] text-[#0284c7]">LSP</span>
+          </span>
+          <p class="text-[11px] text-slate-500 font-semibold hidden sm:block">Iquitos • Lengua de Señas Peruana & IA</p>
+        </div>
       </a>
 
       <!-- Enlaces de navegación rápida -->
@@ -254,15 +412,10 @@
           <i class="fa-solid fa-language text-[#0284c7]"></i>
           <span>Traductor</span>
         </a>
-        <a href="#comunicacion-rapida"
-          class="px-3 py-2 rounded-xl hover:bg-sky-100 hover:text-[#0284c7] transition flex items-center gap-1.5">
-          <i class="fa-solid fa-bolt text-[#0284c7]"></i>
-          <span>Comunicación</span>
-        </a>
         <a href="#diccionario-50"
           class="px-3 py-2 rounded-xl hover:bg-sky-100 hover:text-[#0284c7] transition flex items-center gap-1.5">
           <i class="fa-solid fa-book-bookmark text-[#0284c7]"></i>
-          <span>Diccionario (50)</span>
+          <span>Diccionario (100)</span>
         </a>
         <a href="#aprende-jugando"
           class="px-3 py-2 rounded-xl hover:bg-sky-100 hover:text-[#0284c7] transition flex items-center gap-1.5">
@@ -294,6 +447,20 @@
             title="Aumentar letra">A+</button>
         </div>
 
+        <!-- Botón de Ajustes y Personalización -->
+        <button onclick="abrirModalAjustes()" title="Ajustes de color, daltónicos y tamaño de letra"
+          class="px-2.5 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-[#0284c7] font-extrabold text-xs flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-gear"></i>
+          <span class="hidden lg:inline">Ajustes</span>
+        </button>
+
+        <!-- Botón de Mi Avatar -->
+        <button onclick="abrirCreadorAvatar(false)" title="Personalizar mi Avatar"
+          class="px-2.5 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-[#0284c7] font-extrabold text-xs flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span class="hidden lg:inline">Mi Avatar</span>
+        </button>
+
         <!-- Botón de Usuario Activo / Iniciar Sesión -->
         <button id="header-user-btn" onclick="mostrarOverlayAuth()"
           class="flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-300 transition">
@@ -311,15 +478,6 @@
   </header>
 
   <!-- ===================================================================== -->
-  <!-- AVISO VISUAL GIGANTE AL TOCAR FRASES RÁPIDAS                          -->
-  <!-- ===================================================================== -->
-  <div id="quick-speak-banner"
-    class="fixed top-20 inset-x-4 z-50 hidden max-w-xl mx-auto p-5 rounded-3xl bg-[#0284c7] text-white shadow-2xl border-4 border-sky-300 text-center animate-bounce">
-    <span class="text-xs font-black uppercase tracking-widest text-sky-200 block">Mensaje en Voz Alta</span>
-    <h3 id="quick-speak-text" class="text-2xl sm:text-4xl font-black mt-1">¡Hola!</h3>
-  </div>
-
-  <!-- ===================================================================== -->
   <!-- CONTENIDO PRINCIPAL                                                   -->
   <!-- ===================================================================== -->
   <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-12">
@@ -327,43 +485,57 @@
     <!-- HERO PRINCIPAL INFORMATIVO -->
     <section
       class="rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-white via-sky-50 to-[#e0f2fe] border-2 border-sky-300 shadow-sm relative overflow-hidden">
-      <div class="max-w-3xl space-y-4">
-        <div
-          class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e0f2fe] border border-sky-300 text-[#0284c7] text-xs font-black uppercase tracking-wider">
-          <i class="fa-solid fa-graduation-cap"></i>
-          <span>Proyecto Tecnológico Ceanny Catashunga & Bryana Flores • Iquitos</span>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e0f2fe] border border-sky-300 text-[#0284c7] text-xs font-black uppercase tracking-wider">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Proyecto Tecnológico Ceanny Catashunga & Bryana Flores • Iquitos</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+            Comunicación sin barreras mediante <span class="text-[#0284c7]">LSP e Inteligencia Artificial</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+            Combinamos el aprendizaje de la <strong>Lengua de Señas Peruana (LSP)</strong> con visión artificial para
+            facilitar la inclusión educativa y cotidiana entre personas sordas y oyentes en <strong>Iquitos</strong>.
+          </p>
+
+          <!-- Botones de Acción Inmediata -->
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#camara-ia"
+              class="px-5 py-3 rounded-2xl bg-[#0284c7] hover:bg-sky-700 text-white font-extrabold text-xs sm:text-sm shadow-md transition flex items-center gap-2">
+              <i class="fa-solid fa-video"></i>
+              <span>Cámara Traductora IA</span>
+            </a>
+            <a href="#traductor-texto"
+              class="px-5 py-3 rounded-2xl bg-white hover:bg-sky-50 text-[#0284c7] border-2 border-sky-300 font-extrabold text-xs sm:text-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-keyboard"></i>
+              <span>Escribir y Traducir Frases</span>
+            </a>
+            <a href="#diccionario-50"
+              class="px-5 py-3 rounded-2xl bg-sky-200 hover:bg-sky-300 text-slate-900 font-extrabold text-xs sm:text-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-book-bookmark text-[#0284c7]"></i>
+              <span>Diccionario (100 Señas)</span>
+            </a>
+            <a href="#instituciones-iquitos"
+              class="px-5 py-3 rounded-2xl bg-white hover:bg-sky-50 text-slate-800 border border-sky-200 font-extrabold text-xs sm:text-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-school text-[#0284c7]"></i>
+              <span>Instituciones en Iquitos</span>
+            </a>
+          </div>
         </div>
 
-        <h1 class="font-display text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-          Comunicación sin barreras mediante <span class="text-[#0284c7]">LSP e Inteligencia Artificial</span>
-        </h1>
-
-        <p class="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
-          Combinamos el aprendizaje de la <strong>Lengua de Señas Peruana (LSP)</strong> con visión artificial para
-          facilitar la inclusión educativa y cotidiana entre personas sordas y oyentes en <strong>Iquitos</strong>.
-        </p>
-
-        <!-- Botones de Acción Inmediata -->
-        <div class="flex flex-wrap gap-3 pt-2">
-          <a href="#camara-ia"
-            class="px-5 py-3 rounded-2xl bg-[#0284c7] hover:bg-sky-700 text-white font-extrabold text-xs sm:text-sm shadow-md transition flex items-center gap-2">
-            <i class="fa-solid fa-video"></i>
-            <span>Cámara Traductora IA</span>
-          </a>
-          <a href="#traductor-texto"
-            class="px-5 py-3 rounded-2xl bg-white hover:bg-sky-50 text-[#0284c7] border-2 border-sky-300 font-extrabold text-xs sm:text-sm transition flex items-center gap-2">
-            <i class="fa-solid fa-keyboard"></i>
-            <span>Escribir y Traducir Frases</span>
-          </a>
-          <a href="#diccionario-50"
-            class="px-5 py-3 rounded-2xl bg-sky-200 hover:bg-sky-300 text-slate-900 font-extrabold text-xs sm:text-sm transition flex items-center gap-2">
-            <i class="fa-solid fa-book-bookmark text-[#0284c7]"></i>
-            <span>Diccionario (50 Señas)</span>
-          </a>
-          <a href="#instituciones-iquitos"
-            class="px-5 py-3 rounded-2xl bg-white hover:bg-sky-50 text-slate-800 border border-sky-200 font-extrabold text-xs sm:text-sm transition flex items-center gap-2">
-            <i class="fa-solid fa-school text-[#0284c7]"></i>
-            <span>Instituciones en Iquitos</span>
+        <div class="lg:col-span-5">
+          <a href="/guia-cultura-sorda.html" target="_blank" rel="noopener noreferrer" title="Haz clic para abrir la Guía Completa de Cultura Sorda y LSP en otra ventana"
+            class="block group rounded-2xl overflow-hidden border-2 border-sky-300 hover:border-[#0284c7] shadow-lg bg-white relative transition transform hover:-translate-y-0.5">
+            <img src="/hero-ilustracion.jpg" alt="Señas Sin Fronteras - Comunicación, Inclusión y Accesibilidad"
+              class="w-full h-auto object-cover group-hover:scale-[1.02] transition duration-300" />
+            <div class="bg-[#0284c7] group-hover:bg-sky-700 text-white px-4 py-2.5 text-xs font-extrabold flex items-center justify-between transition">
+              <span><i class="fa-solid fa-book-open mr-1.5"></i>Guía Completa: Cultura Sorda y LSP (20 temas)</span>
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </div>
           </a>
         </div>
       </div>
@@ -605,34 +777,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 3. COMUNICACIÓN RÁPIDA (BOTONES TÁCTILES GRANDES)                     -->
-    <!-- ===================================================================== -->
-    <section id="comunicacion-rapida" class="scroll-mt-24">
-      <div class="glass-card bg-white rounded-3xl p-5 sm:p-8 border-2 border-sky-300 shadow-sm">
-
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 border-b border-sky-100">
-          <div>
-            <span
-              class="text-xs font-extrabold uppercase tracking-wider text-[#0284c7] bg-[#e0f2fe] px-3 py-1 rounded-full">
-              Acceso Inmediato
-            </span>
-            <h2 class="text-xl sm:text-3xl font-black text-slate-900 mt-2">Comunicación Rápida</h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1">
-              Toca una frase frecuente como «Hola», «¿Necesitas ayuda?» o «Gracias» para mostrarla en pantalla gigante y
-              escucharla en voz alta.
-            </p>
-          </div>
-        </div>
-
-        <div id="quick-comm-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5 mt-6">
-          <!-- Poblado dinámicamente -->
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 4. DICCIONARIO DE SEÑAS (50 SEÑAS EN LSP)                             -->
+    <!-- 3. DICCIONARIO DE SEÑAS (100 SEÑAS CON VIDEO EN LSP)                  -->
     <!-- ===================================================================== -->
     <section id="diccionario-50" class="scroll-mt-24 space-y-5">
       <div class="glass-card bg-white rounded-3xl p-5 sm:p-8 border-2 border-sky-300 shadow-sm">
@@ -641,16 +786,16 @@
           <div>
             <span
               class="text-xs font-extrabold uppercase tracking-wider text-[#0284c7] bg-[#e0f2fe] px-3 py-1 rounded-full">
-              Vocabulario Oficial
+              Vocabulario Oficial con Video Guía
             </span>
-            <h2 class="text-xl sm:text-3xl font-black text-slate-900 mt-2">Diccionario de 50 Señas en LSP</h2>
+            <h2 class="text-xl sm:text-3xl font-black text-slate-900 mt-2">Diccionario de 100 Señas en LSP</h2>
             <p class="text-xs sm:text-sm text-slate-600 mt-1">
-              Guías ilustradas paso a paso de saludos, preguntas, familia, escuela, lugares de Iquitos y emergencias.
+              Cada seña incluye un video tutorial interactivo paso a paso para aprender fácilmente.
             </p>
           </div>
           <span id="dictionary-count-badge"
             class="px-3.5 py-1.5 rounded-2xl bg-[#0284c7] text-white text-xs font-black shadow-xs self-start md:self-auto">
-            Mostrando 50 señas verificadas en LSP
+            Mostrando 100 de 100 señas con video en LSP
           </span>
         </div>
 
@@ -659,15 +804,15 @@
           <div class="flex-1 relative">
             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
             <input type="text" id="dictionary-search-input" oninput="renderizarDiccionario()"
-              placeholder="Buscar entre las 50 señas (ej: hola, mamá, hospital, iquitos)..."
+              placeholder="Buscar entre las 100 señas (ej: hola, mamá, agua, iquitos, rojo)..."
               class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-sky-50/50 border border-sky-200 text-sm focus:border-[#0284c7] focus:outline-none" />
           </div>
 
           <select id="dictionary-category-filter" onchange="renderizarDiccionario()"
             class="px-4 py-2.5 rounded-xl bg-white border border-sky-200 text-sm font-bold text-slate-700 focus:border-[#0284c7] focus:outline-none">
-            <option value="Todas">Todas las categorías (50)</option>
+            <option value="Todas">Todas las categorías (100)</option>
             <option value="Saludos">Saludos (10)</option>
-            <option value="Cortesía">Cortesía (4)</option>
+            <option value="Cortesía">Cortesía (5)</option>
             <option value="Expresiones">Expresiones cotidianas (4)</option>
             <option value="Preguntas">Preguntas (8)</option>
             <option value="Familia">Familia (6)</option>
@@ -676,6 +821,11 @@
             <option value="Lugares">Lugares e Iquitos (5)</option>
             <option value="Emergencias">Salud y Emergencias (4)</option>
             <option value="Emociones">Emociones (1)</option>
+            <option value="Números y Tiempo">Números y Tiempo (10)</option>
+            <option value="Colores y Naturaleza">Colores y Naturaleza (10)</option>
+            <option value="Alimentos">Alimentos y Bebidas (10)</option>
+            <option value="Acciones">Acciones y Verbos (10)</option>
+            <option value="Ciudad">Transporte y Ciudad (9)</option>
           </select>
         </div>
 
@@ -697,11 +847,11 @@
           <div>
             <span
               class="text-xs font-extrabold uppercase tracking-wider text-[#0284c7] bg-[#e0f2fe] px-3 py-1 rounded-full">
-              Práctica Lúdica
+              Práctica Lúdica • 50 Preguntas
             </span>
             <h2 class="text-xl sm:text-3xl font-black text-slate-900 mt-2">Aprendizaje Interactivo</h2>
             <p class="text-xs sm:text-sm text-slate-600 mt-1">
-              Pon a prueba tus conocimientos de LSP con pequeñas trivias y actividades interactivas.
+              Pon a prueba tus conocimientos de LSP con 50 preguntas interactivas sobre señas, gramática y cultura.
             </p>
           </div>
           <div class="flex items-center gap-2">
@@ -712,6 +862,11 @@
               Racha: 0 🔥
             </span>
           </div>
+        </div>
+
+        <!-- Barra de progreso de las 50 preguntas -->
+        <div class="w-full h-2.5 bg-sky-100 rounded-full overflow-hidden mt-4">
+          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-[#0284c7] to-[#38bdf8] transition-all duration-300" style="width: 0%"></div>
         </div>
 
         <!-- Contenedor del Quiz -->
@@ -770,14 +925,14 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- MODAL DE VISUALIZACIÓN DE SEÑA EN GRANDE                              -->
+  <!-- MODAL DE VISUALIZACIÓN CON VIDEO TUTORIAL DE LA SEÑA                  -->
   <!-- ===================================================================== -->
   <div id="sena-detail-modal"
-    class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div
-      class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border-2 border-sky-300 relative space-y-4 max-h-[90vh] overflow-y-auto">
+      class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl border-2 border-sky-300 relative space-y-4 max-h-[92vh] overflow-y-auto">
       <button onclick="cerrarModalSenaDetalle()"
-        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600 flex items-center justify-center transition">
         <i class="fa-solid fa-xmark"></i>
       </button>
 
@@ -791,9 +946,34 @@
         </h3>
       </div>
 
-      <div
-        class="w-full aspect-video rounded-2xl bg-gradient-to-br from-[#e0f2fe] to-sky-100 border border-sky-200 flex items-center justify-center my-3 relative">
-        <i id="modal-sena-icon" class="fa-solid fa-hand text-6xl text-[#0284c7]"></i>
+      <!-- Reproductor de Video Tutorial Interactivo LSP -->
+      <div class="rounded-2xl overflow-hidden border-2 border-[#38bdf8] bg-slate-950 shadow-lg">
+        <div class="relative">
+          <canvas id="modal-sena-video-canvas" width="480" height="270" class="w-full aspect-video block"></canvas>
+          <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-sky-500/90 text-white text-[10px] font-black uppercase tracking-wider flex items-center gap-1">
+            <i class="fa-solid fa-video"></i> Video Tutorial LSP
+          </span>
+        </div>
+        <!-- Barra de progreso y controles de video -->
+        <div class="w-full h-1.5 bg-slate-800">
+          <div id="video-progress-bar" class="h-full bg-[#38bdf8]" style="width: 0%"></div>
+        </div>
+        <div class="px-4 py-2.5 bg-slate-900 flex items-center justify-between text-white text-xs">
+          <div class="flex items-center gap-2">
+            <button id="btn-video-play" onclick="alternarPlayVideoSena()" class="px-3 py-1.5 rounded-lg bg-[#0284c7] hover:bg-sky-500 font-bold flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-pause"></i><span>Pausar</span>
+            </button>
+            <button onclick="reiniciarVideoSena()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold transition" title="Repetir video">
+              <i class="fa-solid fa-rotate-left"></i>
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] text-slate-400">Velocidad:</span>
+            <button id="btn-video-speed" onclick="cambiarVelocidadVideoSena()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 font-black transition">
+              1x
+            </button>
+          </div>
+        </div>
       </div>
 
       <div class="space-y-2.5 text-xs sm:text-sm text-slate-700">
@@ -815,6 +995,488 @@
         <button onclick="cerrarModalSenaDetalle()"
           class="flex-1 py-3 rounded-xl bg-[#0284c7] hover:bg-sky-700 text-white font-extrabold text-xs transition">
           Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE BIENVENIDA LLAMATIVA AL INICIAR SESIÓN / CREAR CUENTA        -->
+  <!-- ===================================================================== -->
+  <div id="welcomeModal" class="fixed inset-0 z-[210] hidden bg-slate-900/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border-2 border-sky-300 text-center relative animate-bounce-once">
+      <div class="bg-gradient-to-br from-[#0284c7] via-[#0ea5e9] to-[#38bdf8] p-6 text-white relative">
+        <button onclick="cerrarBienvenidaLlamativa()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="w-24 h-24 rounded-3xl bg-white p-1.5 mx-auto shadow-xl mb-3 flex items-center justify-center overflow-hidden">
+          <img id="welcome-avatar-img" src="/logo.png" alt="Mi Avatar" class="w-full h-full object-cover rounded-2xl" />
+        </div>
+        <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-[10px] font-black uppercase tracking-widest mb-1">
+          ✨ ¡Acceso Concedido! ✨
+        </span>
+        <h3 id="welcome-title" class="font-display text-2xl font-black leading-tight">¡Bienvenido(a)!</h3>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <p id="welcome-subtitle" class="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+          Nos alegra tenerte en Señas Sin Fronteras.
+        </p>
+
+        <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 flex items-center justify-between text-left">
+          <div>
+            <p class="text-[10px] font-bold uppercase text-slate-500">Cuenta Activa</p>
+            <p id="welcome-email" class="text-xs font-extrabold text-slate-800">usuario@gmail.com</p>
+          </div>
+          <span id="welcome-role-badge" class="px-2.5 py-1 rounded-full bg-[#0284c7] text-white text-[10px] font-black">
+            Estudiante
+          </span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-[10px] font-bold text-slate-700">
+          <div class="p-2 rounded-xl bg-sky-50 border border-sky-100">
+            <i class="fa-solid fa-video text-[#0284c7] text-base block mb-1"></i>
+            100 Videos LSP
+          </div>
+          <div class="p-2 rounded-xl bg-sky-50 border border-sky-100">
+            <i class="fa-solid fa-camera text-[#0284c7] text-base block mb-1"></i>
+            Cámara IA
+          </div>
+          <div class="p-2 rounded-xl bg-sky-50 border border-sky-100">
+            <i class="fa-solid fa-gamepad text-[#0284c7] text-base block mb-1"></i>
+            50 Preguntas
+          </div>
+        </div>
+
+        <div class="flex gap-2">
+          <button onclick="cerrarBienvenidaLlamativa(); abrirCreadorAvatar(false)" class="px-4 py-3.5 rounded-2xl bg-sky-100 hover:bg-sky-200 text-[#0284c7] font-extrabold text-xs transition flex items-center gap-1.5">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>Editar Avatar</span>
+          </button>
+          <button onclick="cerrarBienvenidaLlamativa()" class="flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-[#0284c7] to-[#0ea5e9] hover:from-sky-700 hover:to-sky-500 text-white font-black text-sm shadow-lg transition transform active:scale-98">
+            ¡Comenzar a Explorar! 🚀
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL CREADOR DE AVATAR PERSONALIZADO (DESPUÉS DE CREAR CUENTA)       -->
+  <!-- ===================================================================== -->
+  <div id="avatarCreatorModal" class="fixed inset-0 z-[205] hidden bg-slate-900/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-3xl max-w-4xl w-full p-5 sm:p-7 shadow-2xl border-2 border-sky-300 relative max-h-[94vh] overflow-y-auto space-y-5">
+      <button onclick="cerrarCreadorAvatar()" title="Cerrar creador de avatar"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600 flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="text-center sm:text-left">
+        <span class="px-3 py-1 rounded-full bg-[#e0f2fe] text-[#0284c7] text-[10px] font-black uppercase tracking-wider">
+          Personalización de Perfil
+        </span>
+        <h3 class="font-display text-xl sm:text-2xl font-black text-slate-900 mt-1">Crea tu Avatar en Señas Sin Fronteras</h3>
+        <p class="text-xs text-slate-600">Personaliza tu apariencia física, ropa, accesorios, perfil y fondo.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Columna Izquierda: Vista Previa y Acciones (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col items-center space-y-3 bg-sky-50/70 p-4 rounded-2xl border border-sky-200">
+          <div class="rounded-2xl overflow-hidden border-2 border-[#38bdf8] shadow-md bg-[linear-gradient(45deg,#e2e8f0_25%,transparent_25%,transparent_75%,#e2e8f0_75%),linear-gradient(45deg,#e2e8f0_25%,transparent_25%,transparent_75%,#e2e8f0_75%)] bg-[length:16px_16px] bg-[position:0_0,8px_8px]">
+            <canvas id="avatar-preview-canvas" width="280" height="300" class="block w-[260px] h-[280px] sm:w-[280px] sm:h-[300px]"></canvas>
+          </div>
+
+          <div class="flex gap-2 w-full">
+            <button type="button" onclick="avatarAleatorio()" class="flex-1 py-2.5 rounded-xl bg-white hover:bg-sky-100 border border-sky-300 text-[#0284c7] font-extrabold text-xs transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-dice"></i><span>Aleatorio</span>
+            </button>
+            <button type="button" onclick="descargarAvatarPNG()" class="flex-1 py-2.5 rounded-xl bg-white hover:bg-sky-100 border border-sky-300 text-slate-700 font-extrabold text-xs transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-download text-[#0284c7]"></i><span>Descargar PNG</span>
+            </button>
+          </div>
+
+          <button type="button" onclick="guardarAvatarYContinuar()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#0284c7] to-[#0ea5e9] hover:from-sky-700 hover:to-sky-500 text-white font-black text-sm shadow-lg transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-check-circle"></i>
+            <span>Guardar Avatar y Continuar</span>
+          </button>
+        </div>
+
+        <!-- Columna Derecha: 4 Pestañas de Personalización (7 cols) -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-2xl bg-sky-100 border border-sky-200">
+            <button type="button" id="avatar-tab-apariencia" onclick="cambiarPestanaAvatar('apariencia')" class="py-2 px-3 rounded-xl text-xs font-extrabold bg-[#0284c7] text-white shadow">1. Apariencia</button>
+            <button type="button" id="avatar-tab-ropa" onclick="cambiarPestanaAvatar('ropa')" class="py-2 px-3 rounded-xl text-xs font-extrabold text-slate-600">2. Ropa y Estilo</button>
+            <button type="button" id="avatar-tab-perfil" onclick="cambiarPestanaAvatar('perfil')" class="py-2 px-3 rounded-xl text-xs font-extrabold text-slate-600">3. Identidad</button>
+            <button type="button" id="avatar-tab-pose" onclick="cambiarPestanaAvatar('pose')" class="py-2 px-3 rounded-xl text-xs font-extrabold text-slate-600">4. Pose y Fondo</button>
+          </div>
+
+          <!-- TAB 1: APARIENCIA FÍSICA -->
+          <div id="avatar-panel-apariencia" class="space-y-3.5 text-xs">
+            <div class="grid grid-cols-3 gap-2.5">
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Estilo</label>
+                <select id="av-estilo" onchange="actualizarCampoAvatar('estilo', this.value)" class="w-full px-2.5 py-2 rounded-xl border border-sky-200 bg-white font-semibold">
+                  <option value="anime">Anime Chibi</option>
+                  <option value="cartoon">Dibujos Animados</option>
+                  <option value="minimalista">Minimalista</option>
+                  <option value="realista">Realista Suave</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Cuerpo</label>
+                <select id="av-cuerpo" onchange="actualizarCampoAvatar('cuerpo', this.value)" class="w-full px-2.5 py-2 rounded-xl border border-sky-200 bg-white font-semibold">
+                  <option value="delgado">Delgado</option>
+                  <option value="medio">Medio</option>
+                  <option value="atletico">Atlético</option>
+                  <option value="robusto">Robusto</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Estatura / Plano</label>
+                <select id="av-encuadre" onchange="actualizarCampoAvatar('encuadre', this.value)" class="w-full px-2.5 py-2 rounded-xl border border-sky-200 bg-white font-semibold">
+                  <option value="medio">Plano Medio</option>
+                  <option value="completo">Cuerpo Completo</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="font-bold text-slate-700 block mb-1.5">Tono de piel</label>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-swatch-group="tonoPiel" data-swatch-val="#fde2d2" onclick="actualizarColorAvatar('tonoPiel', '#fde2d2')" class="w-7 h-7 rounded-full border border-slate-300 transition" style="background:#fde2d2"></button>
+                <button type="button" data-swatch-group="tonoPiel" data-swatch-val="#f7cbb2" onclick="actualizarColorAvatar('tonoPiel', '#f7cbb2')" class="w-7 h-7 rounded-full border border-slate-300 transition" style="background:#f7cbb2"></button>
+                <button type="button" data-swatch-group="tonoPiel" data-swatch-val="#e5a97c" onclick="actualizarColorAvatar('tonoPiel', '#e5a97c')" class="w-7 h-7 rounded-full border border-slate-300 transition" style="background:#e5a97c"></button>
+                <button type="button" data-swatch-group="tonoPiel" data-swatch-val="#c68642" onclick="actualizarColorAvatar('tonoPiel', '#c68642')" class="w-7 h-7 rounded-full border border-slate-300 transition" style="background:#c68642"></button>
+                <button type="button" data-swatch-group="tonoPiel" data-swatch-val="#8d5524" onclick="actualizarColorAvatar('tonoPiel', '#8d5524')" class="w-7 h-7 rounded-full border border-slate-300 transition" style="background:#8d5524"></button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Forma de cara</label>
+                <select id="av-formaCara" onchange="actualizarCampoAvatar('formaCara', this.value)" class="w-full px-2.5 py-2 rounded-xl border border-sky-200 bg-white font-semibold">
+                  <option value="redonda">Redonda</option>
+                  <option value="ovalada">Ovalada</option>
+                  <option value="corazon">Corazón</option>
+                  <option value="cuadrada">Cuadrada</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Cejas</label>
+                <select id="av-cejas" onchange="actualizarCampoAvatar('cejas', this.value)" class="w-full px-2.5 py-2 rounded-xl border border-sky-200 bg-white font-semibold">
+                  <option value="suaves">Suaves</option>
+                  <option value="arqueadas">Arqueadas</option>
+                  <option value="gruesas">Gruesas</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Ojos (forma)</label>
+                <select id="av-ojosForma" onchange="actualizarCampoAvatar('ojosForma', this.value)" class="w-full px-2.5 py-2 rounded-xl border border-sky-200 bg-white font-semibold">
+                  <option value="anime">Grandes Anime</option>
+                  <option value="almendrados">Almendrados</option>
+                  <option value="redondos">Redondos</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Nariz</label>
+                <select id="av-nariz" onchange="actualizarCampoAvatar('nariz', this.value)" class="w-full px-2.5 py-2 rounded-xl border border-sky-200 bg-white font-semibold">
+                  <option value="pequena">Pequeña</option>
+                  <option value="recta">Recta</option>
+                  <option value="respingada">Respingada</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Boca / Expresión</label>
+                <select id="av-boca" onchange="actualizarCampoAvatar('boca', this.value)" class="w-full px-2.5 py-2 rounded-xl border border-sky-200 bg-white font-semibold">
+                  <option value="sonrisa">Sonrisa tierna</option>
+                  <option value="amplia">Sonrisa amplia</option>
+                  <option value="sorpresa">Sorpresa</option>
+                  <option value="neutra">Neutra</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Rubor / Marcas</label>
+                <select id="av-marcas" onchange="actualizarCampoAvatar('marcas', this.value)" class="w-full px-2.5 py-2 rounded-xl border border-sky-200 bg-white font-semibold">
+                  <option value="rubor">Rubor rosado</option>
+                  <option value="pecas">Pecas</option>
+                  <option value="lunar">Lunar</option>
+                  <option value="ninguna">Ninguna</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Color de ojos</label>
+                <div class="flex gap-1.5">
+                  <button type="button" data-swatch-group="ojosColor" data-swatch-val="#231b18" onclick="actualizarColorAvatar('ojosColor', '#231b18')" class="w-6 h-6 rounded-full border border-slate-300" style="background:#231b18"></button>
+                  <button type="button" data-swatch-group="ojosColor" data-swatch-val="#6b4423" onclick="actualizarColorAvatar('ojosColor', '#6b4423')" class="w-6 h-6 rounded-full border border-slate-300" style="background:#6b4423"></button>
+                  <button type="button" data-swatch-group="ojosColor" data-swatch-val="#0284c7" onclick="actualizarColorAvatar('ojosColor', '#0284c7')" class="w-6 h-6 rounded-full border border-slate-300" style="background:#0284c7"></button>
+                  <button type="button" data-swatch-group="ojosColor" data-swatch-val="#10b981" onclick="actualizarColorAvatar('ojosColor', '#10b981')" class="w-6 h-6 rounded-full border border-slate-300" style="background:#10b981"></button>
+                  <button type="button" data-swatch-group="ojosColor" data-swatch-val="#7c3aed" onclick="actualizarColorAvatar('ojosColor', '#7c3aed')" class="w-6 h-6 rounded-full border border-slate-300" style="background:#7c3aed"></button>
+                </div>
+              </div>
+              <label class="inline-flex items-center gap-2 font-bold text-slate-700 cursor-pointer pt-4">
+                <input type="checkbox" id="av-pestanas" checked onchange="actualizarCampoAvatar('pestanas', this.checked)" class="rounded text-[#0284c7]" />
+                <span>Pestañas definidas</span>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Estilo cabello</label>
+                <select id="av-cabelloEstilo" onchange="actualizarCampoAvatar('cabelloEstilo', this.value)" class="w-full px-2 py-2 rounded-xl border border-sky-200 bg-white font-semibold">
+                  <option value="largo-flequillo">Largo clásico</option>
+                  <option value="ondulado">Ondulado</option>
+                  <option value="coleta">Coleta</option>
+                  <option value="bob">Corte Bob</option>
+                  <option value="corto">Corto</option>
+                  <option value="rizado">Rizado</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Largo</label>
+                <select id="av-cabelloLargo" onchange="actualizarCampoAvatar('cabelloLargo', this.value)" class="w-full px-2 py-2 rounded-xl border border-sky-200 bg-white font-semibold">
+                  <option value="largo">Largo</option>
+                  <option value="medio">Medio</option>
+                  <option value="corto">Corto</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Flequillo</label>
+                <select id="av-flequillo" onchange="actualizarCampoAvatar('flequillo', this.value)" class="w-full px-2 py-2 rounded-xl border border-sky-200 bg-white font-semibold">
+                  <option value="recto">Con flequillo</option>
+                  <option value="lado">De lado</option>
+                  <option value="ninguno">Sin flequillo</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Vello facial</label>
+                <select id="av-velloFacial" onchange="actualizarCampoAvatar('velloFacial', this.value)" class="w-full px-2 py-2 rounded-xl border border-sky-200 bg-white font-semibold">
+                  <option value="ninguno">Ninguno</option>
+                  <option value="bigote">Bigote</option>
+                  <option value="barba">Barba</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="font-bold text-slate-700 block mb-1.5">Color de cabello (natural o fantasía)</label>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-swatch-group="cabelloColor" data-swatch-val="#251b18" onclick="actualizarColorAvatar('cabelloColor', '#251b18')" class="w-7 h-7 rounded-full border border-slate-300" style="background:#251b18"></button>
+                <button type="button" data-swatch-group="cabelloColor" data-swatch-val="#5a3825" onclick="actualizarColorAvatar('cabelloColor', '#5a3825')" class="w-7 h-7 rounded-full border border-slate-300" style="background:#5a3825"></button>
+                <button type="button" data-swatch-group="cabelloColor" data-swatch-val="#d9a441" onclick="actualizarColorAvatar('cabelloColor', '#d9a441')" class="w-7 h-7 rounded-full border border-slate-300" style="background:#d9a441"></button>
+                <button type="button" data-swatch-group="cabelloColor" data-swatch-val="#b4432a" onclick="actualizarColorAvatar('cabelloColor', '#b4432a')" class="w-7 h-7 rounded-full border border-slate-300" style="background:#b4432a"></button>
+                <button type="button" data-swatch-group="cabelloColor" data-swatch-val="#0ea5e9" onclick="actualizarColorAvatar('cabelloColor', '#0ea5e9')" class="w-7 h-7 rounded-full border border-slate-300" style="background:#0ea5e9"></button>
+                <button type="button" data-swatch-group="cabelloColor" data-swatch-val="#f472b6" onclick="actualizarColorAvatar('cabelloColor', '#f472b6')" class="w-7 h-7 rounded-full border border-slate-300" style="background:#f472b6"></button>
+                <button type="button" data-swatch-group="cabelloColor" data-swatch-val="#a855f7" onclick="actualizarColorAvatar('cabelloColor', '#a855f7')" class="w-7 h-7 rounded-full border border-slate-300" style="background:#a855f7"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: ROPA, ACCESORIOS Y ESTILO -->
+          <div id="avatar-panel-ropa" class="hidden space-y-4 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Vestimenta</label>
+                <select id="av-ropaTipo" onchange="actualizarCampoAvatar('ropaTipo', this.value)" class="w-full px-3 py-2.5 rounded-xl border border-sky-200 bg-white font-semibold">
+                  <option value="camiseta">Camiseta</option>
+                  <option value="camisa">Camisa</option>
+                  <option value="chaqueta">Chaqueta</option>
+                  <option value="vestido">Vestido</option>
+                  <option value="uniforme">Uniforme escolar</option>
+                  <option value="polera">Polera Señas LSP</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Calzado (cuerpo completo)</label>
+                <select id="av-calzado" onchange="actualizarCampoAvatar('calzado', this.value)" class="w-full px-3 py-2.5 rounded-xl border border-sky-200 bg-white font-semibold">
+                  <option value="zapatillas">Zapatillas</option>
+                  <option value="botas">Botas</option>
+                  <option value="sandalias">Sandalias</option>
+                  <option value="escolares">Zapatos escolares</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Accesorios</label>
+                <select id="av-accesorio" onchange="actualizarCampoAvatar('accesorio', this.value)" class="w-full px-3 py-2.5 rounded-xl border border-sky-200 bg-white font-semibold">
+                  <option value="ninguno">Ninguno</option>
+                  <option value="lentes">Gafas / Lentes</option>
+                  <option value="audifonos">Audífonos</option>
+                  <option value="gorra">Gorra celeste</option>
+                  <option value="sombrero">Sombrero</option>
+                  <option value="bufanda">Bufanda celeste</option>
+                  <option value="joyas">Aretes / Joyas</option>
+                  <option value="mochila">Mochila</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="font-bold text-slate-700 block mb-1.5">Color de vestimenta</label>
+              <div class="flex flex-wrap gap-2.5">
+                <button type="button" data-swatch-group="ropaColor" data-swatch-val="#f3cde0" onclick="actualizarColorAvatar('ropaColor', '#f3cde0')" class="w-8 h-8 rounded-full border border-slate-300" style="background:#f3cde0"></button>
+                <button type="button" data-swatch-group="ropaColor" data-swatch-val="#bae6fd" onclick="actualizarColorAvatar('ropaColor', '#bae6fd')" class="w-8 h-8 rounded-full border border-slate-300" style="background:#bae6fd"></button>
+                <button type="button" data-swatch-group="ropaColor" data-swatch-val="#0c4a6e" onclick="actualizarColorAvatar('ropaColor', '#0c4a6e')" class="w-8 h-8 rounded-full border border-slate-300" style="background:#0c4a6e"></button>
+                <button type="button" data-swatch-group="ropaColor" data-swatch-val="#ffffff" onclick="actualizarColorAvatar('ropaColor', '#ffffff')" class="w-8 h-8 rounded-full border border-slate-300" style="background:#ffffff"></button>
+                <button type="button" data-swatch-group="ropaColor" data-swatch-val="#d1fae5" onclick="actualizarColorAvatar('ropaColor', '#d1fae5')" class="w-8 h-8 rounded-full border border-slate-300" style="background:#d1fae5"></button>
+                <button type="button" data-swatch-group="ropaColor" data-swatch-val="#e9d5ff" onclick="actualizarColorAvatar('ropaColor', '#e9d5ff')" class="w-8 h-8 rounded-full border border-slate-300" style="background:#e9d5ff"></button>
+                <button type="button" data-swatch-group="ropaColor" data-swatch-val="#fef08a" onclick="actualizarColorAvatar('ropaColor', '#fef08a')" class="w-8 h-8 rounded-full border border-slate-300" style="background:#fef08a"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: IDENTIDAD Y DATOS DEL PERFIL -->
+          <div id="avatar-panel-perfil" class="hidden space-y-3.5 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Nombre o apodo visible</label>
+                <input type="text" id="av-apodo" oninput="actualizarCampoAvatar('apodo', this.value)" placeholder="Ej: Bryana" class="w-full px-3 py-2.5 rounded-xl border border-sky-200 bg-white" />
+              </div>
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Pronombres (opcional)</label>
+                <select id="av-pronombres" onchange="actualizarCampoAvatar('pronombres', this.value)" class="w-full px-3 py-2.5 rounded-xl border border-sky-200 bg-white font-semibold">
+                  <option value="Ella">Ella</option>
+                  <option value="Él">Él</option>
+                  <option value="Elle">Elle</option>
+                  <option value="Omitir">Prefiero no decir</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="font-bold text-slate-700 block mb-1">Estado, frase corta o biografía</label>
+              <input type="text" id="av-estado" oninput="actualizarCampoAvatar('estado', this.value)" placeholder="Ej: Construyendo proyectos web y aprendiendo LSP ✨" class="w-full px-3 py-2.5 rounded-xl border border-sky-200 bg-white" />
+            </div>
+            <div>
+              <label class="font-bold text-slate-700 block mb-1">Intereses o nivel en la comunidad</label>
+              <input type="text" id="av-intereses" oninput="actualizarCampoAvatar('intereses', this.value)" placeholder="Ej: LSP, Educación Inclusiva, Iquitos" class="w-full px-3 py-2.5 rounded-xl border border-sky-200 bg-white" />
+            </div>
+          </div>
+
+          <!-- TAB 4: POSE, FONDO Y FOTO DE REFERENCIA -->
+          <div id="avatar-panel-pose" class="hidden space-y-4 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Expresión y pose</label>
+                <select id="av-pose" onchange="actualizarCampoAvatar('pose', this.value)" class="w-full px-3 py-2.5 rounded-xl border border-sky-200 bg-white font-semibold">
+                  <option value="sonrisa">Sonrisa amigable</option>
+                  <option value="saludo">Saludo con la mano 👋</option>
+                  <option value="ily">Seña Te Quiero (ILY 🤟)</option>
+                  <option value="neutra">Pose neutra</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Fondo</label>
+                <select id="av-fondo" onchange="actualizarCampoAvatar('fondo', this.value)" class="w-full px-3 py-2.5 rounded-xl border border-sky-200 bg-white font-semibold">
+                  <option value="crema">Pastel Crema</option>
+                  <option value="celeste">Celeste Sólido</option>
+                  <option value="degradado">Degradado Celeste</option>
+                  <option value="iquitos">Escena Iquitos</option>
+                  <option value="transparente">Fondo Transparente (PNG)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 space-y-2.5">
+              <p class="font-extrabold text-slate-800">Foto o cámara como referencia inicial (opcional)</p>
+              <div class="flex flex-wrap gap-2">
+                <label class="cursor-pointer px-3 py-2 rounded-xl bg-white hover:bg-sky-100 border border-sky-300 text-[#0284c7] font-bold flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-upload"></i><span>Subir Foto</span>
+                  <input type="file" accept="image/*" onchange="subirFotoReferenciaAvatar(event)" class="hidden" />
+                </label>
+                <button type="button" id="btn-avatar-cam" onclick="tomarFotoCamaraAvatar()" class="px-3 py-2 rounded-xl bg-white hover:bg-sky-100 border border-sky-300 text-slate-700 font-bold flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-video"></i><span>Usar Cámara</span>
+                </button>
+              </div>
+              <video id="avatar-ref-video" autoplay playsinline muted class="hidden w-28 h-28 rounded-xl object-cover border border-sky-300"></video>
+              <img id="avatar-ref-preview" alt="Referencia" class="hidden w-24 h-24 rounded-xl object-cover border border-sky-300" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE AJUSTES DE ACCESIBILIDAD Y PERSONALIZACIÓN                   -->
+  <!-- ===================================================================== -->
+  <div id="settingsModal" class="fixed inset-0 z-[215] hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border-2 border-sky-300 relative max-h-[92vh] overflow-y-auto space-y-5">
+      <button onclick="cerrarModalAjustes()" title="Cerrar ajustes"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600 flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div>
+        <span class="px-3 py-1 rounded-full bg-[#e0f2fe] text-[#0284c7] text-[10px] font-black uppercase tracking-wider">
+          Accesibilidad Visual
+        </span>
+        <h3 class="font-display text-xl sm:text-2xl font-black text-slate-900 mt-1">Ajustes de la Página</h3>
+        <p class="text-xs text-slate-600">Personaliza el color, modos para daltónicos, alto contraste y tamaño de letra a tu gusto.</p>
+      </div>
+
+      <!-- 1. Modos de Alto Contraste y Daltónicos -->
+      <div class="space-y-2">
+        <label class="block text-xs font-extrabold text-slate-800 uppercase">Modos de Contraste y Daltónicos</label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+          <button type="button" onclick="aplicarTemaAccesibilidad('normal')" class="p-3 rounded-xl border-2 border-sky-200 hover:border-[#0284c7] bg-sky-50 text-left font-bold text-slate-800 transition">
+            <span class="block font-black text-[#0284c7]">Celeste Original</span>
+            <span class="text-[10px] text-slate-500">Diseño estándar con fondo suave</span>
+          </button>
+          <button type="button" onclick="aplicarTemaAccesibilidad('high-contrast')" class="p-3 rounded-xl border-2 border-slate-700 bg-slate-900 text-left font-bold text-white transition">
+            <span class="block font-black text-sky-300">Alto Contraste Celeste</span>
+            <span class="text-[10px] text-slate-300">Fondo oscuro + celeste brillante</span>
+          </button>
+          <button type="button" onclick="aplicarTemaAccesibilidad('daltonic-hc')" class="p-3 rounded-xl border-2 border-yellow-400 bg-black text-left font-bold text-white transition">
+            <span class="block font-black text-yellow-300">Alto Contraste Daltónicos</span>
+            <span class="text-[10px] text-slate-300">Negro + Amarillo de máxima lectura</span>
+          </button>
+          <button type="button" onclick="aplicarTemaAccesibilidad('daltonic-protan')" class="p-3 rounded-xl border-2 border-[#005ab5] bg-[#eef4ff] text-left font-bold text-slate-900 transition">
+            <span class="block font-black text-[#005ab5]">Daltónicos (Azul &amp; Ámbar)</span>
+            <span class="text-[10px] text-slate-600">Protanopia / Deuteranopia</span>
+          </button>
+          <button type="button" onclick="aplicarTemaAccesibilidad('daltonic-tritan')" class="p-3 rounded-xl border-2 border-[#9d174d] bg-[#fdf2f8] text-left font-bold text-slate-900 transition sm:col-span-2">
+            <span class="block font-black text-[#9d174d]">Daltónicos (Turquesa &amp; Coral)</span>
+            <span class="text-[10px] text-slate-600">Ideal para Tritanopia (evita confusión azul/amarillo)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Color Personalizado de Fondo -->
+      <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-2.5">
+        <label class="block text-xs font-extrabold text-slate-800 uppercase">Elige el color de fondo que prefieras</label>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <input type="color" id="setting-bg-color" value="#f0f9ff" oninput="aplicarColorPersonalizadoFondo(this.value)" class="w-11 h-9 rounded-lg border border-sky-300 cursor-pointer bg-white p-0.5" title="Selector de color libre" />
+          <button type="button" onclick="aplicarColorPersonalizadoFondo('#f0f9ff')" class="w-7 h-7 rounded-full border border-slate-300" style="background:#f0f9ff" title="Celeste"></button>
+          <button type="button" onclick="aplicarColorPersonalizadoFondo('#fef3c7')" class="w-7 h-7 rounded-full border border-slate-300" style="background:#fef3c7" title="Crema"></button>
+          <button type="button" onclick="aplicarColorPersonalizadoFondo('#dcfce7')" class="w-7 h-7 rounded-full border border-slate-300" style="background:#dcfce7" title="Menta"></button>
+          <button type="button" onclick="aplicarColorPersonalizadoFondo('#f3e8ff')" class="w-7 h-7 rounded-full border border-slate-300" style="background:#f3e8ff" title="Lavanda"></button>
+          <button type="button" onclick="aplicarColorPersonalizadoFondo('#ffe4e6')" class="w-7 h-7 rounded-full border border-slate-300" style="background:#ffe4e6" title="Rosa suave"></button>
+          <button type="button" onclick="aplicarColorPersonalizadoFondo('#ffffff')" class="w-7 h-7 rounded-full border border-slate-300" style="background:#ffffff" title="Blanco puro"></button>
+        </div>
+      </div>
+
+      <!-- 3. Tamaño de Letra -->
+      <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <label for="setting-font-range" class="text-xs font-extrabold text-slate-800 uppercase">Tamaño de Letra</label>
+          <span id="setting-font-label" class="text-xs font-black text-[#0284c7]">16px (Normal)</span>
+        </div>
+        <input type="range" id="setting-font-range" min="14" max="22" step="2" value="16" oninput="establecerTamanoLetraPx(this.value)" class="w-full accent-[#0284c7] cursor-pointer" />
+        <div class="grid grid-cols-4 gap-1.5 text-[11px] font-bold">
+          <button type="button" onclick="establecerTamanoLetraPx(14)" class="py-1.5 rounded-lg bg-white border border-sky-200 hover:bg-sky-100">Pequeño</button>
+          <button type="button" onclick="establecerTamanoLetraPx(16)" class="py-1.5 rounded-lg bg-white border border-sky-200 hover:bg-sky-100">Normal</button>
+          <button type="button" onclick="establecerTamanoLetraPx(18)" class="py-1.5 rounded-lg bg-white border border-sky-200 hover:bg-sky-100">Grande</button>
+          <button type="button" onclick="establecerTamanoLetraPx(22)" class="py-1.5 rounded-lg bg-white border border-sky-200 hover:bg-sky-100">Extra</button>
+        </div>
+      </div>
+
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="restaurarAjustesAccesibilidad()" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs transition">
+          Restaurar
+        </button>
+        <button type="button" onclick="cerrarModalAjustes()" class="flex-1 py-3 rounded-xl bg-[#0284c7] hover:bg-sky-700 text-white font-extrabold text-xs shadow transition">
+          Listo
         </button>
       </div>
     </div>

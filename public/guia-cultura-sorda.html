@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía Completa: Lengua de Señas Peruana y Cultura Sorda — Señas Sin Fronteras</title>
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f0f9ff;
+      background-image: url('/fondo-web.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #0f172a;
+    }
+    h1, h2, h3, .font-display { font-family: 'Outfit', sans-serif; }
+    body.high-contrast {
+      background-color: #060b16 !important;
+      background-image: none !important;
+      color: #f8fafc !important;
+    }
+    body.high-contrast .card-box, body.high-contrast header {
+      background-color: #0f172a !important;
+      color: #f8fafc !important;
+      border-color: #38bdf8 !important;
+    }
+    body.high-contrast p, body.high-contrast li, body.high-contrast h1, body.high-contrast h2, body.high-contrast h3 {
+      color: #f8fafc !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- Barra Superior -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-sky-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5">
+        <img src="/logo.png" alt="Señas Sin Fronteras" class="h-11 w-11 object-contain rounded-xl border border-sky-200 bg-white p-0.5" />
+        <div>
+          <span class="font-display text-lg font-black text-slate-900 block leading-tight">Señas Sin Fronteras</span>
+          <span class="text-[11px] font-bold text-[#0284c7]">Enciclopedia de Cultura Sorda &amp; LSP</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-1.5 text-xs font-bold text-slate-700">
+        <a href="#conceptos" class="px-3 py-2 rounded-xl hover:bg-sky-100 hover:text-[#0284c7] transition">1. Conceptos Básicos</a>
+        <a href="#cultura" class="px-3 py-2 rounded-xl hover:bg-sky-100 hover:text-[#0284c7] transition">2. Cultura Sorda</a>
+        <a href="#tecnologia" class="px-3 py-2 rounded-xl hover:bg-sky-100 hover:text-[#0284c7] transition">3. Vida y Tecnología</a>
+        <a href="#etiqueta" class="px-3 py-2 rounded-xl hover:bg-sky-100 hover:text-[#0284c7] transition">4. Etiqueta y Leyes</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button onclick="document.body.classList.toggle('high-contrast')" title="Alto Contraste" class="w-9 h-9 rounded-xl bg-sky-100 hover:bg-sky-200 text-[#0284c7] flex items-center justify-center transition">
+          <i class="fa-solid fa-circle-half-stroke"></i>
+        </button>
+        <a href="/" class="px-4 py-2 rounded-xl bg-[#0284c7] hover:bg-sky-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow transition">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Volver a la App</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-12">
+
+    <!-- Portada de la Guía -->
+    <section class="card-box bg-white/95 rounded-3xl p-6 sm:p-10 border-2 border-sky-300 shadow-sm">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7 space-y-3">
+          <span class="px-3 py-1 rounded-full bg-[#e0f2fe] text-[#0284c7] text-xs font-black uppercase tracking-wider inline-block">
+            Guía Educativa Completa • 20 Temas Esenciales
+          </span>
+          <h1 class="text-3xl sm:text-4xl font-black text-slate-900 leading-tight">
+            Todo sobre la <span class="text-[#0284c7]">Lengua de Señas</span> y la Cultura Sorda
+          </h1>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Aprende los fundamentos lingüísticos, el respeto cultural, las herramientas tecnológicas cotidianas, los derechos legales y las reglas de etiqueta para comunicarte de forma inclusiva en Iquitos, el Perú y el mundo.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <a href="#conceptos" class="px-4 py-2 rounded-xl bg-[#0284c7] text-white text-xs font-extrabold">Conceptos Lingüísticos</a>
+            <a href="#cultura" class="px-4 py-2 rounded-xl bg-sky-100 text-[#0284c7] text-xs font-extrabold">Cultura e Identidad</a>
+            <a href="#tecnologia" class="px-4 py-2 rounded-xl bg-sky-100 text-[#0284c7] text-xs font-extrabold">Vida y Tecnología</a>
+            <a href="#etiqueta" class="px-4 py-2 rounded-xl bg-sky-100 text-[#0284c7] text-xs font-extrabold">Etiqueta e Inclusión</a>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <img src="/hero-ilustracion.jpg" alt="Señas Sin Fronteras" class="w-full rounded-2xl border-2 border-sky-200 shadow-md" />
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 1: CONCEPTOS BÁSICOS Y LINGÜÍSTICOS -->
+    <section id="conceptos" class="scroll-mt-24 space-y-5">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-[#0284c7] text-white flex items-center justify-center text-lg shadow">
+          <i class="fa-solid fa-book-open"></i>
+        </div>
+        <div>
+          <span class="text-xs font-black uppercase tracking-wider text-[#0284c7]">Bloque 1</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Conceptos Básicos y Lingüísticos</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <article class="card-box bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-sm space-y-2.5">
+          <span class="text-[11px] font-black uppercase text-[#0284c7] bg-sky-50 px-2.5 py-0.5 rounded-full">1. Diversidad Lingüística</span>
+          <h3 class="text-lg font-extrabold text-slate-900">No es universal</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Cada país —e incluso cada región— desarrolla de manera natural su propia lengua de señas a través de su historia y comunidad. En Perú se usa la <strong>Lengua de Señas Peruana (LSP)</strong>, en México la <strong>LSM</strong>, en Estados Unidos la <strong>ASL</strong> y en España la <strong>LSE</strong>.
+          </p>
+          <p class="text-xs text-slate-700 bg-sky-50 p-3 rounded-xl border border-sky-100">
+            <strong>¿Qué es el Sistema de Señas Internacional (SSI)?</strong> No es un idioma nativo de ningún país, sino un sistema de comunicación auxiliar (pidgin) usado en congresos internacionales, Juegos Sordolímpicos o reuniones de la Federación Mundial de Sordos para entenderse entre personas de distintos países.
+          </p>
+        </article>
+
+        <article class="card-box bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-sm space-y-2.5">
+          <span class="text-[11px] font-black uppercase text-[#0284c7] bg-sky-50 px-2.5 py-0.5 rounded-full">2. Terminología Lingüística</span>
+          <h3 class="text-lg font-extrabold text-slate-900">Lengua vs. Lenguaje</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            El término correcto y respetuoso es <strong>«Lengua de Señas»</strong>, no «lenguaje de señas». El <em>lenguaje</em> es la capacidad general humana de comunicarse (como el lenguaje corporal o el lenguaje musical).
+          </p>
+          <p class="text-xs text-slate-700 bg-sky-50 p-3 rounded-xl border border-sky-100">
+            Una <strong>lengua</strong> es un idioma completo con diccionario, reglas gramaticales propias, dialectos y evolución histórica, al mismo nivel lingüístico que el español, el quechua o el inglés.
+          </p>
+        </article>
+
+        <article class="card-box bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-sm space-y-2.5">
+          <span class="text-[11px] font-black uppercase text-[#0284c7] bg-sky-50 px-2.5 py-0.5 rounded-full">3. Sintaxis Visogestual</span>
+          <h3 class="text-lg font-extrabold text-slate-900">Gramática propia</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            La LSP no es «español hecho con las manos» ni simple mímica. Posee su propia estructura sintáctica (frecuentemente <strong>Tiempo + Lugar + Sujeto + Objeto + Verbo</strong>) y aprovecha el espacio tridimensional frente al cuerpo para situar personajes, acciones y tiempos verbales.
+          </p>
+          <p class="text-xs text-slate-700 bg-sky-50 p-3 rounded-xl border border-sky-100">
+            <strong>Ejemplo:</strong> En lugar de decir «Yo voy mañana al colegio», en LSP se suele expresar primero el tiempo y el lugar: <em>«MAÑANA COLEGIO YO IR»</em>, omitiendo artículos o preposiciones innecesarias.
+          </p>
+        </article>
+
+        <article class="card-box bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-sm space-y-2.5">
+          <span class="text-[11px] font-black uppercase text-[#0284c7] bg-sky-50 px-2.5 py-0.5 rounded-full">4. Rasgos No Manuales</span>
+          <h3 class="text-lg font-extrabold text-slate-900">El rol de las expresiones faciales</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Las expresiones del rostro, el movimiento de las cejas, la apertura de los ojos y la inclinación del cuerpo no son adornos emocionales: son <strong>parte obligatoria de la gramática</strong>. Equivalen a la entonación y los signos de puntuación en la voz.
+          </p>
+          <p class="text-xs text-slate-700 bg-sky-50 p-3 rounded-xl border border-sky-100">
+            <strong>Regla clave:</strong> Cejas levantadas indican preguntas cerradas (Sí/No); ceño fruncido indica preguntas abiertas (¿Qué?, ¿Dónde?, ¿Por qué?); negar suavemente con la cabeza vuelve negativa una oración; y abrir más la boca o tensar el gesto indica mayor intensidad (ej. «mucho» vs «muchísimo»).
+          </p>
+        </article>
+
+        <article class="card-box bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-sm space-y-2.5">
+          <span class="text-[11px] font-black uppercase text-[#0284c7] bg-sky-50 px-2.5 py-0.5 rounded-full">5. Deletreo Manual</span>
+          <h3 class="text-lg font-extrabold text-slate-900">El alfabeto dactilológico</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            El alfabeto manual representa cada letra del abecedario con una configuración de la mano. Se utiliza únicamente como apoyo para <strong>nombres propios de personas, calles, marcas, siglas</strong> o palabras técnicas que aún no tienen una seña propia.
+          </p>
+          <p class="text-xs text-slate-700 bg-sky-50 p-3 rounded-xl border border-sky-100">
+            <strong>¿Por qué no se conversa deletreando todo?</strong> Porque deletrear cada palabra haría la comunicación sumamente lenta y cansada. Las personas sordas conversan usando señas conceptuales completas, igual que quien habla pronuncia palabras enteras en vez de letra por letra.
+          </p>
+        </article>
+
+        <article class="card-box bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-sm space-y-2.5">
+          <span class="text-[11px] font-black uppercase text-[#0284c7] bg-sky-50 px-2.5 py-0.5 rounded-full">6. Identidad Comunitaria</span>
+          <h3 class="text-lg font-extrabold text-slate-900">Señas personales (señas de identidad)</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Para evitar deletrear el nombre de una persona cada vez que se la menciona, la comunidad sorda le asigna una <strong>seña personal única</strong> basada en un rasgo físico visible (cabello rizado, sonrisa, lunar, lentes) o en su personalidad y oficio, a menudo combinada con la inicial de su nombre.
+          </p>
+          <p class="text-xs text-slate-700 bg-sky-50 p-3 rounded-xl border border-sky-100">
+            <strong>Regla cultural:</strong> Nadie debe inventarse su propia seña personal; es un honor y un bautizo simbólico que otorga una persona sorda o la comunidad tras conocerte.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: CULTURA SORDA E IDENTIDAD -->
+    <section id="cultura" class="scroll-mt-24 space-y-5">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-[#0284c7] text-white flex items-center justify-center text-lg shadow">
+          <i class="fa-solid fa-users"></i>
+        </div>
+        <div>
+          <span class="text-xs font-black uppercase tracking-wider text-[#0284c7]">Bloque 2</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Cultura Sorda e Identidad</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <article class="card-box bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-sm space-y-2.5">
+          <span class="text-[11px] font-black uppercase text-[#0284c7] bg-sky-50 px-2.5 py-0.5 rounded-full">7. Respeto y Dignidad</span>
+          <h3 class="text-lg font-extrabold text-slate-900">Terminología respetuosa</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            La forma correcta es decir <strong>«persona sorda»</strong> (o «persona con discapacidad auditiva» en contextos legales/médicos). Debe evitarse por completo el término anticuado y peyorativo <strong>«sordomudo»</strong>.
+          </p>
+          <p class="text-xs text-slate-700 bg-sky-50 p-3 rounded-xl border border-sky-100">
+            <strong>¿Por qué?</strong> La gran mayoría de las personas sordas tienen sus cuerdas vocales y aparato fonador completamente sanos; simplemente no usan la voz hablada como canal principal porque su lengua natural es visogestual.
+          </p>
+        </article>
+
+        <article class="card-box bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-sm space-y-2.5">
+          <span class="text-[11px] font-black uppercase text-[#0284c7] bg-sky-50 px-2.5 py-0.5 rounded-full">8. Perspectiva Sociocultural</span>
+          <h3 class="text-lg font-extrabold text-slate-900">La Cultura Sorda</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Más allá de una condición médica del oído, ser Sordo (con mayúscula) implica pertenecer a una <strong>minoría lingüística y cultural</strong> con valores propios, humor visual, literatura en señas, historia compartida y formas particulares de relacionarse en comunidad (como en la APSL de Iquitos).
+          </p>
+        </article>
+
+        <article class="card-box bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-sm space-y-2.5">
+          <span class="text-[11px] font-black uppercase text-[#0284c7] bg-sky-50 px-2.5 py-0.5 rounded-full">9. Costumbres Visuales</span>
+          <h3 class="text-lg font-extrabold text-slate-900">El aplauso visual y cómo llamar la atención</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Para celebrar o aplaudir en un evento, las personas sordas realizan el <strong>aplauso visual</strong>: levantan ambas manos abiertas y las agitan rápidamente girando las muñecas en el aire.
+          </p>
+          <p class="text-xs text-slate-700 bg-sky-50 p-3 rounded-xl border border-sky-100">
+            <strong>¿Cómo llamar la atención sin gritar?</strong> Con un toque suave en el hombro o antebrazo (nunca en la cara o de forma brusca), haciendo un saludo discreto dentro de su campo visual, golpeando suavemente una mesa para transmitir vibración o encendiendo y apagando la luz de la habitación.
+          </p>
+        </article>
+
+        <article class="card-box bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-sm space-y-2.5">
+          <span class="text-[11px] font-black uppercase text-[#0284c7] bg-sky-50 px-2.5 py-0.5 rounded-full">10. Realidad vs. Ficción</span>
+          <h3 class="text-lg font-extrabold text-slate-900">Mitos y estereotipos comunes</h3>
+          <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+            <li><strong>Mito: «Todas las personas sordas saben leer los labios».</strong> Falso: solo se distingue visualmente alrededor del 30% de los sonidos del español; muchos fonemas se ven iguales en la boca (ej. <em>p/b/m</em>).</li>
+            <li><strong>Mito: «Todas saben leer y escribir español fluido».</strong> Falso: para una persona sorda nativa en LSP, el español escrito es su <strong>segunda lengua</strong>, por lo que requiere educación bilingüe accesible.</li>
+          </ul>
+        </article>
+
+        <article class="card-box bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-sm space-y-2.5 md:col-span-2">
+          <span class="text-[11px] font-black uppercase text-[#0284c7] bg-sky-50 px-2.5 py-0.5 rounded-full">11. Arte y Expresión</span>
+          <h3 class="text-lg font-extrabold text-slate-900">Música, ritmo y arte sordo</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            La música también se vive con todo el cuerpo. Muchas personas sordas disfrutan el ritmo a través de las <strong>vibraciones de los sonidos graves (bajos)</strong> en el suelo, el pecho o sosteniendo un globo cerca de un parlante. Además, existen poetas, actores y artistas sordos que crean <strong>canciones e interpretaciones artísticas en lengua de señas</strong>, combinando ritmo visual, simetría y expresión corporal.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: VIDA COTIDIANA Y TECNOLOGÍA -->
+    <section id="tecnologia" class="scroll-mt-24 space-y-5">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-[#0284c7] text-white flex items-center justify-center text-lg shadow">
+          <i class="fa-solid fa-microchip"></i>
+        </div>
+        <div>
+          <span class="text-xs font-black uppercase tracking-wider text-[#0284c7]">Bloque 3</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Vida Cotidiana y Tecnología</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <article class="card-box bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-sm space-y-2.5">
+          <span class="text-[11px] font-black uppercase text-[#0284c7] bg-sky-50 px-2.5 py-0.5 rounded-full">12. Educación</span>
+          <h3 class="text-lg font-extrabold text-slate-900">Educación bilingüe bicultural</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            El modelo educativo ideal reconoce la <strong>Lengua de Señas Peruana como primera lengua</strong> del niño sordo desde los primeros años de vida (para evitar la privación lingüística y potenciar su desarrollo cognitivo) y enseña el <strong>español escrito como segunda lengua</strong>, integrando tanto la cultura sorda como la oyente.
+          </p>
+        </article>
+
+        <article class="card-box bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-sm space-y-2.5">
+          <span class="text-[11px] font-black uppercase text-[#0284c7] bg-sky-50 px-2.5 py-0.5 rounded-full">13. Domótica y Celular</span>
+          <h3 class="text-lg font-extrabold text-slate-900">Herramientas de comunicación diaria</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            En el día a día se reemplazan las alertas sonoras por señales visuales o táctiles: <strong>despertadores con vibración bajo la almohada o destellos de luz</strong>, timbres de puerta conectados a focos que parpadean, monitores de bebé luminosos, videollamadas en señas, mensajería instantánea y apps de transcripción e IA como <em>Señas Sin Fronteras</em>.
+          </p>
+        </article>
+
+        <article class="card-box bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-sm space-y-2.5">
+          <span class="text-[11px] font-black uppercase text-[#0284c7] bg-sky-50 px-2.5 py-0.5 rounded-full">14. Puente Profesional</span>
+          <h3 class="text-lg font-extrabold text-slate-900">El rol del intérprete</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            El intérprete de lengua de señas traduce fielmente entre la LSP y el español en contextos esenciales y obligatorios como <strong>hospitales, juzgados, comisarías, colegios, universidades y trámites públicos</strong>.
+          </p>
+          <p class="text-xs text-slate-700 bg-sky-50 p-3 rounded-xl border border-sky-100">
+            <strong>Regla de oro de ética:</strong> Al hablar a través de un intérprete, <strong>mira y dirígete siempre directamente a la persona sorda</strong> (en primera persona: «¿Cómo se siente?»), nunca al intérprete («Dígale que...»).
+          </p>
+        </article>
+
+        <article class="card-box bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-sm space-y-2.5">
+          <span class="text-[11px] font-black uppercase text-[#0284c7] bg-sky-50 px-2.5 py-0.5 rounded-full">15. Ayudas Auditivas</span>
+          <h3 class="text-lg font-extrabold text-slate-900">Implante coclear y audífonos</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Los <strong>audífonos</strong> amplifican el sonido para personas con restos auditivos, mientras que el <strong>implante coclear</strong> es un dispositivo quirúrgico que estimula directamente el nervio auditivo. Ninguno «cura» la sordera ni garantiza oír igual que un oyente. Muchas personas sordas deciden no usarlos por decisión personal, razones médicas o identidad cultural.
+          </p>
+        </article>
+
+        <article class="card-box bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-sm space-y-2.5 md:col-span-2">
+          <span class="text-[11px] font-black uppercase text-[#0284c7] bg-sky-50 px-2.5 py-0.5 rounded-full">16. Movilidad Segura</span>
+          <h3 class="text-lg font-extrabold text-slate-900">Conducción y autonomía</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Las personas sordas pueden conducir automóviles y motocicletas con total seguridad y obtener licencia de conducir. Conducir es una actividad primordialmente visual: su desarrollada <strong>agudeza y atención visual periférica</strong>, sumada al uso correcto de espejos retrovisores panorámicos, les permite anticipar ambulancias, luces y maniobras del tránsito con gran precisión.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: ETIQUETA, INCLUSIÓN Y APRENDIZAJE -->
+    <section id="etiqueta" class="scroll-mt-24 space-y-5">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-[#0284c7] text-white flex items-center justify-center text-lg shadow">
+          <i class="fa-solid fa-scale-balanced"></i>
+        </div>
+        <div>
+          <span class="text-xs font-black uppercase tracking-wider text-[#0284c7]">Bloque 4</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Etiqueta, Inclusión y Aprendizaje</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <article class="card-box bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-sm space-y-2.5">
+          <span class="text-[11px] font-black uppercase text-[#0284c7] bg-sky-50 px-2.5 py-0.5 rounded-full">17. Convivencia</span>
+          <h3 class="text-lg font-extrabold text-slate-900">Reglas básicas de cortesía al conversar</h3>
+          <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+            <li>Mantener siempre el <strong>contacto visual</strong> (apartar la vista corta la comunicación).</li>
+            <li>No taparse la boca con las manos, comida ni objetos al hablar.</li>
+            <li>Hablar de frente con naturalidad y velocidad moderada, <strong>sin exagerar los labios</strong>.</li>
+            <li>Asegurar <strong>buena iluminación</strong> y evitar ponerse a contraluz frente a una ventana.</li>
+          </ul>
+        </article>
+
+        <article class="card-box bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-sm space-y-2.5">
+          <span class="text-[11px] font-black uppercase text-[#0284c7] bg-sky-50 px-2.5 py-0.5 rounded-full">18. Primeros Pasos</span>
+          <h3 class="text-lg font-extrabold text-slate-900">Saludos y frases esenciales para principiantes</h3>
+          <ul class="text-xs sm:text-sm text-slate-600 space-y-1">
+            <li><strong>Hola:</strong> mano abierta junto a la sien moviéndose hacia afuera.</li>
+            <li><strong>Gracias:</strong> yemas en la barbilla saliendo hacia el interlocutor.</li>
+            <li><strong>Por favor:</strong> palma abierta en círculos suaves sobre el pecho.</li>
+            <li><strong>Perdón / Disculpa:</strong> frotar suave bajo la barbilla con gesto amable.</li>
+            <li><strong>Me llamo... / ¿Cómo estás?:</strong> disponibles con video paso a paso en nuestro <a href="/#diccionario-50" class="text-[#0284c7] font-bold underline">Diccionario de 100 Señas</a>.</li>
+          </ul>
+        </article>
+
+        <article class="card-box bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-sm space-y-2.5">
+          <span class="text-[11px] font-black uppercase text-[#0284c7] bg-sky-50 px-2.5 py-0.5 rounded-full">19. Marco Legal</span>
+          <h3 class="text-lg font-extrabold text-slate-900">Derechos y leyes de accesibilidad</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            En el Perú, la <strong>Ley N° 29535</strong> reconoce oficialmente a la Lengua de Señas Peruana (LSP) y garantiza el derecho de las personas sordas a contar con intérpretes en servicios públicos, educación, salud y justicia, así como el acceso a la información mediante <strong>subtítulos (Closed Caption) y recuadros de interpretación en televisión</strong> y eventos oficiales.
+          </p>
+        </article>
+
+        <article class="card-box bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-sm space-y-2.5">
+          <span class="text-[11px] font-black uppercase text-[#0284c7] bg-sky-50 px-2.5 py-0.5 rounded-full">20. Formación Auténtica</span>
+          <h3 class="text-lg font-extrabold text-slate-900">Dónde y cómo aprender correctamente</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Para aprender con precisión y respeto cultural, acude siempre a <strong>docentes sordos nativos</strong> o instituciones avaladas por asociaciones de personas sordas (como la <strong>APSL</strong> o los talleres de <strong>OMAPED Maynas</strong> y el <strong>CEBE San Francisco de Asís</strong> en Iquitos). Evita aprender de creadores sin formación o diccionarios desactualizados que mezclan señas extranjeras con la LSP.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <div class="text-center pt-4">
+      <a href="/" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#0284c7] hover:bg-sky-700 text-white font-black text-sm shadow-lg transition">
+        <i class="fa-solid fa-hands-asl-interpreting"></i>
+        <span>Ir al Diccionario de 100 Señas y Cámara IA</span>
+      </a>
+    </div>
+
+  </main>
+
+  <footer class="bg-white border-t border-sky-200 py-6 text-center text-xs text-slate-500 mt-10">
+    <p class="font-extrabold text-slate-800">Señas Sin Fronteras — Ceanny Catashunga &amp; Bryana Flores • Iquitos, Loreto</p>
+  </footer>
+</body>
+</html>
+
