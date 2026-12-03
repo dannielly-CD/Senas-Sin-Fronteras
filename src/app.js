@@ -142,11 +142,10 @@ export const DATOS_INICIALES_SENAS = [
 // 2. INSTITUCIONES EDUCATIVAS EN IQUITOS Y LORETO PARA SEGUIR ESTUDIOS
 // ============================================================================
 export const DATOS_INICIALES_INSTITUCIONES = [
-  { id: 'inst-1', nombre: 'CEBE N° 01 San Francisco de Asís', tipo: 'Educación Básica Especial', niveles: 'Inicial y Primaria Especializada para Sordos', direccion: 'Calle Moore N° 850, Iquitos, Loreto', telefono: '(065) 23-1420', horario: 'Lunes a Viernes: 7:30 am - 1:00 pm', descripcion: 'Institución líder en Iquitos con docentes capacitados en Lengua de Señas Peruana (LSP), atención multidisciplinaria y proyectos de inclusión comunitaria.', mapUrl: 'https://maps.google.com/?q=CEBE+San+Francisco+de+Asis+Iquitos' },
-  { id: 'inst-2', nombre: 'CEBE 9 de Octubre', tipo: 'Educación Básica Especial', niveles: 'Primaria Inclusiva y Talleres Vocacionales', direccion: 'Av. Participación Cdra. 12, Belén, Iquitos', telefono: '(065) 26-5511', horario: 'Lunes a Viernes: 8:00 am - 1:30 pm', descripcion: 'Brinda educación básica adaptada y estimulación del lenguaje a niños y jóvenes con discapacidad auditiva y multidiscapacidad en el distrito de Belén.', mapUrl: 'https://maps.google.com/?q=CEBE+9+de+Octubre+Iquitos' },
-  { id: 'inst-3', nombre: 'CEBE Claverito', tipo: 'Educación Básica Especial', niveles: 'Estimulación Temprana y Primaria', direccion: 'Calle Nanay con Claverito, Punchana, Iquitos', telefono: '(065) 25-1890', horario: 'Lunes a Viernes: 8:00 am - 12:30 pm', descripcion: 'Desarrolla programas de adaptación curricular en LSP y trabajo articulado con familias de la zona norte de Iquitos.', mapUrl: 'https://maps.google.com/?q=CEBE+Claverito+Punchana+Iquitos' },
-  { id: 'inst-4', nombre: 'CETPRO Iquitos / Maynas', tipo: 'Educación Técnica y Productiva', niveles: 'Carreras Técnicas de 1 a 2 años con Adaptación Curricular', direccion: 'Calle Sargento Lores N° 450, Iquitos', telefono: '(065) 24-3200', horario: 'Turnos Mañana, Tarde y Noche', descripcion: 'Capacitación para el empleo en computación e informática, confección textil, panadería y pastelería, con intérpretes y soporte para estudiantes sordos.', mapUrl: 'https://maps.google.com/?q=CETPRO+Iquitos+Sargento+Lores' },
-  { id: 'inst-5', nombre: 'OMAPED Maynas — Municipalidad Provincial', tipo: 'Inclusión Laboral y Social', niveles: 'Talleres de LSP y Bolsa de Trabajo Inclusiva', direccion: 'Calle Napo N° 246 (Plaza de Armas), Iquitos', telefono: '(065) 23-1022', horario: 'Lunes a Viernes: 7:00 am - 3:00 pm', descripcion: 'Oficina municipal que ofrece talleres gratuitos de Lengua de Señas Peruana, asesoría en derechos de personas con discapacidad y convenios laborales.', mapUrl: 'https://maps.google.com/?q=Municipalidad+Provincial+de+Maynas+Iquitos' },
+  { id: 'inst-2', nombre: 'CEBE 9 de Octubre', tipo: 'Educación Básica Especial', niveles: 'Primaria Inclusiva y Talleres Vocacionales', direccion: 'Av. Participación Cdra. 12, Belén, Iquitos', telefono: '(065) 26-5511', horario: 'Lunes a Viernes: 8:00 am - 1:30 pm', descripcion: 'Brinda educación básica adaptada y estimulación del lenguaje a niños y jóvenes con discapacidad auditiva y multidiscapacidad en el distrito de Belén.', imagen: '/cebe-9-octubre.jpg', mapUrl: 'https://maps.google.com/?q=CEBE+9+de+Octubre+Iquitos' },
+  { id: 'inst-3', nombre: 'CEBE Claverito', tipo: 'Educación Básica Especial', niveles: 'Estimulación Temprana y Primaria', direccion: 'Calle Nanay con Claverito, Punchana, Iquitos', telefono: '(065) 25-1890', horario: 'Lunes a Viernes: 8:00 am - 12:30 pm', descripcion: 'Desarrolla programas de adaptación curricular en LSP y trabajo articulado con familias de la zona norte de Iquitos.', imagen: '/cebe-claverito.jpg', mapUrl: 'https://maps.google.com/?q=CEBE+Claverito+Punchana+Iquitos' },
+  { id: 'inst-4', nombre: 'CETPRO Iquitos / Maynas', tipo: 'Educación Técnica y Productiva', niveles: 'Carreras Técnicas de 1 a 2 años con Adaptación Curricular', direccion: 'Calle Sargento Lores N° 450, Iquitos', telefono: '(065) 24-3200', horario: 'Turnos Mañana, Tarde y Noche', descripcion: 'Capacitación para el empleo en computación e informática, confección textil, panadería y pastelería, con intérpretes y soporte para estudiantes sordos.', imagen: '/cetpro-maynas.jpg', mapUrl: 'https://maps.google.com/?q=CETPRO+Iquitos+Sargento+Lores' },
+  { id: 'inst-5', nombre: 'OMAPED Maynas — Municipalidad Provincial', tipo: 'Inclusión Laboral y Social', niveles: 'Talleres de LSP y Bolsa de Trabajo Inclusiva', direccion: 'Calle Napo N° 246 (Plaza de Armas), Iquitos', telefono: '(065) 23-1022', horario: 'Lunes a Viernes: 7:00 am - 3:00 pm', descripcion: 'Oficina municipal que ofrece talleres gratuitos de Lengua de Señas Peruana, asesoría en derechos de personas con discapacidad y convenios laborales.', imagen: '/omaped-maynas.jpg', mapUrl: 'https://maps.google.com/?q=Municipalidad+Provincial+de+Maynas+Iquitos' },
   { id: 'inst-6', nombre: 'Asociación de Personas Sordas de Loreto (APSL)', tipo: 'Organización Comunitaria', niveles: 'Formación Continua, Cultura Sorda y Asesoría', direccion: 'Calle Morona N° 370, Iquitos', telefono: '+51 965 892 104 (WhatsApp)', horario: 'Atención con cita y reuniones sabatinas', descripcion: 'Punto de encuentro de la comunidad sorda loretana donde se transmiten la identidad, cultura y variantes lingüísticas de la LSP amazónica.', mapUrl: 'https://maps.google.com/?q=Calle+Morona+Iquitos' },
   { id: 'inst-7', nombre: 'PRITE Iquitos (Programa de Intervención Temprana)', tipo: 'Atención Temprana', niveles: 'Atención No Escolarizada (0 a 5 años)', direccion: 'Calle Bermúdez N° 1240, Iquitos', telefono: '(065) 22-4115', horario: 'Lunes a Viernes: 8:00 am - 12:00 pm', descripcion: 'Detección temprana y desarrollo de habilidades comunicativas y visoespaciales para bebés y niños pequeños con pérdida auditiva.', mapUrl: 'https://maps.google.com/?q=PRITE+Iquitos' }
 ];
@@ -174,7 +173,7 @@ export const DATOS_INICIALES_JUEGOS = [
   { id: 'juego-17', pregunta: '¿Cómo se realiza la seña «Colegio / Escuela»?', opciones: ['Dando dos palmadas suaves con las manos extendidas horizontalmente', 'Trazando un círculo con la letra F', 'Tocando la mejilla con el pulgar', 'Moviendo el índice frente a la boca'], correcta: 0, explicacion: 'Se realiza mediante dos palmadas suaves frente al pecho.' },
   { id: 'juego-18', pregunta: '¿Qué simboliza la seña de «Familia» en LSP?', opciones: ['Ambas manos en letra F trazando un círculo que se cierra frente al pecho', 'Un puño sobre la palma', 'Dos dedos en V', 'Una cruz médica'], correcta: 0, explicacion: 'El círculo cerrado con la F simboliza la unión familiar.' },
   { id: 'juego-19', pregunta: '¿Cómo se dice «Amigo / Amiga» en LSP?', opciones: ['Enganchando ambos dedos índices curvados e invirtiéndolos', 'Saludando desde la sien', 'Tocando la muñeca', 'Haciendo la letra W en el mentón'], correcta: 0, explicacion: 'Los índices entrelazados simbolizan el vínculo de amistad.' },
-  { id: 'juego-20', pregunta: '¿Qué institución en Iquitos ofrece educación básica especial para niños sordos?', opciones: ['CEBE N° 01 San Francisco de Asís', 'Solo academias privadas de música', 'Únicamente bancos locales', 'Ninguna institución'], correcta: 0, explicacion: 'El CEBE San Francisco de Asís, CEBE 9 de Octubre y CEBE Claverito atienden educación básica especial en Iquitos.' },
+  { id: 'juego-20', pregunta: '¿Qué institución en Iquitos ofrece educación básica especial para niños sordos?', opciones: ['CEBE 9 de Octubre', 'Solo academias privadas de música', 'Únicamente bancos locales', 'Ninguna institución'], correcta: 0, explicacion: 'El CEBE 9 de Octubre y el CEBE Claverito atienden educación básica especial en Iquitos.' },
   { id: 'juego-21', pregunta: '¿Cómo se hace la seña de «Hospital / Médico»?', opciones: ['Dibujando una cruz con índice y medio sobre el brazo opuesto', 'Tocando la frente con el meñique', 'Abriendo los cinco dedos', 'Agitando la letra Y'], correcta: 0, explicacion: 'Traza la cruz médica característica sobre la parte superior del brazo.' },
   { id: 'juego-22', pregunta: '¿Qué número se expresa extendiendo pulgar, índice y medio?', opciones: ['Tres (3)', 'Uno (1)', 'Cuatro (4)', 'Cinco (5)'], correcta: 0, explicacion: 'En LSP el número tres levanta pulgar, índice y medio.' },
   { id: 'juego-23', pregunta: '¿Cómo se representa el número «Cuatro (4)»?', opciones: ['Cuatro dedos extendidos y el pulgar doblado sobre la palma', 'Solo el índice levantado', 'Puño cerrado completo', 'Pulgar y meñique extendidos'], correcta: 0, explicacion: 'Se extienden índice, medio, anular y meñique dejando el pulgar guardado.' },
@@ -241,7 +240,7 @@ let videoVelocidad = 1;
 // ============================================================================
 export function inicializarApp() {
   cargarDatosLocales();
-  cargarAjustesAccesibilidad();
+  cargarYAplicarAjustes();
   verificarSesionUsuario();
   inicializarMediaPipe();
   renderizarDiccionario();
@@ -260,7 +259,7 @@ function cargarDatosLocales() {
   }
 
   try {
-    const rawInst = localStorage.getItem('ssf_instituciones_v3');
+    const rawInst = localStorage.getItem('ssf_instituciones_v8');
     listaInstituciones = rawInst ? JSON.parse(rawInst) : [...DATOS_INICIALES_INSTITUCIONES];
   } catch {
     listaInstituciones = [...DATOS_INICIALES_INSTITUCIONES];
@@ -277,7 +276,7 @@ function cargarDatosLocales() {
 export function guardarDatosLocales() {
   try {
     localStorage.setItem('ssf_senas_v3', JSON.stringify(listaSenas));
-    localStorage.setItem('ssf_instituciones_v3', JSON.stringify(listaInstituciones));
+    localStorage.setItem('ssf_instituciones_v8', JSON.stringify(listaInstituciones));
     localStorage.setItem('ssf_juegos_v3', JSON.stringify(listaJuegos));
   } catch (e) {
     console.error('Error guardando en localStorage:', e);
@@ -1698,6 +1697,7 @@ export function renderizarInstituciones(filtroTipo = 'Todos') {
   container.innerHTML = filtradas.map(inst => `
     <div class="bg-white rounded-3xl p-6 border-2 border-sky-200 hover:border-[#38bdf8] shadow-sm hover:shadow-md transition flex flex-col justify-between">
       <div>
+        ${inst.imagen ? `<img src="${inst.imagen}" alt="${inst.nombre}" class="w-full h-44 object-cover rounded-2xl border border-sky-200 mb-4 shadow-xs" />` : ''}
         <div class="flex items-center justify-between gap-2 mb-3">
           <span class="px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-[#e0f2fe] text-[#0284c7]">
             ${inst.tipo}
@@ -1849,34 +1849,106 @@ export function reiniciarJuego() {
 }
 
 // ============================================================================
-// 16. ACCESIBILIDAD (ALTO CONTRASTE, DALTÓNICOS, COLOR Y TAMAÑO DE LETRA)
+// 16. ACCESIBILIDAD, DALTONISMO Y AJUSTES PERSONALIZADOS
 // ============================================================================
-const TEMAS_CLASES = ['high-contrast', 'daltonic-hc', 'daltonic-protan', 'daltonic-tritan', 'custom-page-color'];
+let ajustesUsuario = {
+  modo: 'normal',
+  colorPagina: '',
+  colorAcento: '',
+  tamanoPx: 16,
+  luzNocturna: false
+};
 
-function guardarAjustesAccesibilidad(parcial) {
-  let actual = {};
-  try {
-    actual = JSON.parse(localStorage.getItem('ssf_ajustes_v1') || '{}');
-  } catch {
-    actual = {};
-  }
-  localStorage.setItem('ssf_ajustes_v1', JSON.stringify({ ...actual, ...parcial }));
-}
-
-function cargarAjustesAccesibilidad() {
+function cargarYAplicarAjustes() {
   try {
     const raw = localStorage.getItem('ssf_ajustes_v1');
-    if (!raw) return;
-    const cfg = JSON.parse(raw);
-    if (cfg.tema) aplicarTemaAccesibilidad(cfg.tema, true);
-    if (cfg.colorFondo) aplicarColorPersonalizadoFondo(cfg.colorFondo, true);
-    if (cfg.fontSizePx) establecerTamanoLetraPx(cfg.fontSizePx, true);
+    if (raw) ajustesUsuario = { ...ajustesUsuario, ...JSON.parse(raw) };
   } catch {
-    // ignorar
+    // usar por defecto
   }
+  aplicarAjustesEnDOM();
+}
+
+function guardarAjustes() {
+  localStorage.setItem('ssf_ajustes_v1', JSON.stringify(ajustesUsuario));
+}
+
+function aplicarAjustesEnDOM() {
+  document.body.classList.remove('high-contrast', 'daltonismo-alto', 'daltonismo-suave', 'custom-bg-active');
+  document.body.style.backgroundColor = '';
+
+  if (ajustesUsuario.modo === 'high-contrast') {
+    document.body.classList.add('high-contrast');
+  } else if (ajustesUsuario.modo === 'daltonismo-alto') {
+    document.body.classList.add('daltonismo-alto');
+  } else if (ajustesUsuario.modo === 'daltonismo-suave') {
+    document.body.classList.add('daltonismo-suave');
+  }
+
+  if (ajustesUsuario.colorPagina && ajustesUsuario.modo === 'normal') {
+    document.body.classList.add('custom-bg-active');
+    document.body.style.backgroundColor = ajustesUsuario.colorPagina;
+  }
+
+  let styleEl = document.getElementById('ssf-custom-accent-style');
+  if (ajustesUsuario.colorAcento) {
+    if (!styleEl) {
+      styleEl = document.createElement('style');
+      styleEl.id = 'ssf-custom-accent-style';
+      document.head.appendChild(styleEl);
+    }
+    styleEl.textContent = `.bg-\\[\\#0284c7\\] { background-color: ${ajustesUsuario.colorAcento} !important; } .text-\\[\\#0284c7\\] { color: ${ajustesUsuario.colorAcento} !important; }`;
+  } else if (styleEl) {
+    styleEl.remove();
+  }
+
+  document.documentElement.style.fontSize = `${ajustesUsuario.tamanoPx || 16}px`;
+
+  // Sincronizar UI del modal de ajustes
+  const slider = document.getElementById('setting-font-slider');
+  const label = document.getElementById('setting-font-label');
+  const pageColor = document.getElementById('setting-page-color');
+  const accentColor = document.getElementById('setting-accent-color');
+  if (slider) slider.value = String(ajustesUsuario.tamanoPx || 16);
+  if (label) label.textContent = `${ajustesUsuario.tamanoPx || 16}px`;
+  if (pageColor && ajustesUsuario.colorPagina) pageColor.value = ajustesUsuario.colorPagina;
+  if (accentColor && ajustesUsuario.colorAcento) accentColor.value = ajustesUsuario.colorAcento;
+
+  document.querySelectorAll('[data-mode-btn]').forEach(btn => {
+    const activo = btn.getAttribute('data-mode-btn') === ajustesUsuario.modo;
+    btn.classList.toggle('border-[#0284c7]', activo);
+    btn.classList.toggle('bg-sky-50', activo);
+    btn.classList.toggle('border-sky-200', !activo);
+  });
+
+  // Aplicar filtro de Luz Nocturna
+  const nightOverlay = document.getElementById('night-light-overlay');
+  if (nightOverlay) {
+    nightOverlay.classList.toggle('hidden', !ajustesUsuario.luzNocturna);
+  }
+  const btnHeaderNight = document.getElementById('btn-night-light-header');
+  if (btnHeaderNight) {
+    btnHeaderNight.className = ajustesUsuario.luzNocturna
+      ? 'w-9 h-9 rounded-xl bg-amber-400 text-slate-900 flex items-center justify-center text-sm shadow transition'
+      : 'w-9 h-9 rounded-xl bg-sky-100 hover:bg-amber-100 text-[#0284c7] hover:text-amber-600 flex items-center justify-center text-sm transition';
+  }
+  const btnModalNight = document.getElementById('btn-night-light-modal');
+  if (btnModalNight) {
+    btnModalNight.className = ajustesUsuario.luzNocturna
+      ? 'p-3 rounded-xl bg-amber-100 border-2 border-amber-500 font-extrabold text-amber-900 flex items-center justify-center gap-1.5 transition'
+      : 'p-3 rounded-xl bg-white hover:bg-amber-50 border border-sky-200 font-bold text-slate-800 flex items-center justify-center gap-1.5 transition';
+  }
+}
+
+export function toggleLuzNocturna() {
+  ajustesUsuario.luzNocturna = !ajustesUsuario.luzNocturna;
+  guardarAjustes();
+  aplicarAjustesEnDOM();
+  mostrarNotificacion(ajustesUsuario.luzNocturna ? '🌙 Luz Nocturna activada (filtro cálido)' : '☀️ Luz Nocturna desactivada');
 }
 
 export function abrirModalAjustes() {
+  aplicarAjustesEnDOM();
   const modal = document.getElementById('settingsModal');
   if (modal) modal.classList.remove('hidden');
 }
@@ -1886,74 +1958,53 @@ export function cerrarModalAjustes() {
   if (modal) modal.classList.add('hidden');
 }
 
-export function aplicarTemaAccesibilidad(tema, silencioso = false) {
-  TEMAS_CLASES.forEach(c => document.body.classList.remove(c));
-  document.body.style.backgroundColor = '';
-
-  if (tema !== 'normal') {
-    document.body.classList.add(tema);
-  }
-
-  guardarAjustesAccesibilidad({ tema, colorFondo: '' });
-  if (!silencioso) {
-    const nombres = {
-      normal: 'Tema Celeste Original activado',
-      'high-contrast': 'Alto Contraste Celeste activado',
-      'daltonic-hc': 'Alto Contraste para Daltónicos activado',
-      'daltonic-protan': 'Modo Daltónicos (Azul & Ámbar) activado',
-      'daltonic-tritan': 'Modo Daltónicos (Turquesa & Coral) activado'
-    };
-    mostrarNotificacion(nombres[tema] || 'Tema actualizado');
-  }
+export function aplicarModoVisual(modo) {
+  ajustesUsuario.modo = modo;
+  guardarAjustes();
+  aplicarAjustesEnDOM();
+  const nombres = {
+    'normal': 'Modo Normal (Celeste)',
+    'high-contrast': 'Alto Contraste Oscuro',
+    'daltonismo-alto': 'Alto Contraste para Daltónicos',
+    'daltonismo-suave': 'Color para Daltónicos (Azul / Naranja)'
+  };
+  mostrarNotificacion(`Activado: ${nombres[modo] || modo}`);
 }
 
-export function aplicarColorPersonalizadoFondo(color, silencioso = false) {
-  if (!color) return;
-  TEMAS_CLASES.forEach(c => document.body.classList.remove(c));
-  document.body.classList.add('custom-page-color');
-  document.body.style.backgroundColor = color;
-
-  const picker = document.getElementById('setting-bg-color');
-  if (picker) picker.value = color;
-
-  guardarAjustesAccesibilidad({ tema: 'custom', colorFondo: color });
-  if (!silencioso) mostrarNotificacion('Color de página personalizado aplicado');
+export function cambiarColorPagina(color) {
+  ajustesUsuario.modo = 'normal';
+  ajustesUsuario.colorPagina = color;
+  guardarAjustes();
+  aplicarAjustesEnDOM();
 }
 
-export function establecerTamanoLetraPx(px, silencioso = false) {
-  const size = Math.max(14, Math.min(22, Number(px) || 16));
-  document.documentElement.style.fontSize = `${size}px`;
-
-  const range = document.getElementById('setting-font-range');
-  if (range) range.value = String(size);
-
-  const label = document.getElementById('setting-font-label');
-  if (label) {
-    const etiqueta = size <= 14 ? 'Pequeño' : size === 16 ? 'Normal' : size <= 18 ? 'Grande' : 'Muy Grande';
-    label.textContent = `${size}px (${etiqueta})`;
-  }
-
-  guardarAjustesAccesibilidad({ fontSizePx: size });
-  if (!silencioso) mostrarNotificacion(`Tamaño de letra: ${size}px`);
+export function cambiarColorAcento(color) {
+  ajustesUsuario.colorAcento = color;
+  guardarAjustes();
+  aplicarAjustesEnDOM();
 }
 
-export function restaurarAjustesAccesibilidad() {
+export function cambiarTamanoLetraPx(px) {
+  ajustesUsuario.tamanoPx = Math.max(12, Math.min(24, Number(px) || 16));
+  guardarAjustes();
+  aplicarAjustesEnDOM();
+}
+
+export function restaurarAjustesPorDefecto() {
+  ajustesUsuario = { modo: 'normal', colorPagina: '', colorAcento: '', tamanoPx: 16, luzNocturna: false };
   localStorage.removeItem('ssf_ajustes_v1');
-  aplicarTemaAccesibilidad('normal', true);
-  establecerTamanoLetraPx(16, true);
-  mostrarNotificacion('Ajustes visuales restaurados al diseño original');
+  aplicarAjustesEnDOM();
+  mostrarNotificacion('Ajustes restaurados a los valores originales.');
 }
 
 export function alternarAltoContraste() {
-  const yaActivo = document.body.classList.contains('high-contrast');
-  aplicarTemaAccesibilidad(yaActivo ? 'normal' : 'high-contrast');
+  const siguiente = ajustesUsuario.modo === 'high-contrast' ? 'normal' : 'high-contrast';
+  aplicarModoVisual(siguiente);
 }
 
-let nivelTamanoFuente = 0;
 export function ajustarTamanoFuente(delta) {
-  nivelTamanoFuente = Math.max(-1, Math.min(3, nivelTamanoFuente + delta));
-  const sizes = { '-1': 14, '0': 16, '1': 18, '2': 20, '3': 22 };
-  establecerTamanoLetraPx(sizes[String(nivelTamanoFuente)], true);
+  const nuevo = Math.max(12, Math.min(24, (ajustesUsuario.tamanoPx || 16) + delta * 2));
+  cambiarTamanoLetraPx(nuevo);
 }
 
 // ============================================================================
@@ -2033,13 +2084,15 @@ window.siguientePreguntaJuego = siguientePreguntaJuego;
 window.reiniciarJuego = reiniciarJuego;
 
 window.alternarAltoContraste = alternarAltoContraste;
+window.toggleLuzNocturna = toggleLuzNocturna;
 window.ajustarTamanoFuente = ajustarTamanoFuente;
 window.abrirModalAjustes = abrirModalAjustes;
 window.cerrarModalAjustes = cerrarModalAjustes;
-window.aplicarTemaAccesibilidad = aplicarTemaAccesibilidad;
-window.aplicarColorPersonalizadoFondo = aplicarColorPersonalizadoFondo;
-window.establecerTamanoLetraPx = establecerTamanoLetraPx;
-window.restaurarAjustesAccesibilidad = restaurarAjustesAccesibilidad;
+window.aplicarModoVisual = aplicarModoVisual;
+window.cambiarColorPagina = cambiarColorPagina;
+window.cambiarColorAcento = cambiarColorAcento;
+window.cambiarTamanoLetraPx = cambiarTamanoLetraPx;
+window.restaurarAjustesPorDefecto = restaurarAjustesPorDefecto;
 window.mostrarNotificacion = mostrarNotificacion;
 
 if (document.readyState === 'loading') {

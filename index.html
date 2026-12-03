@@ -153,95 +153,87 @@
       filter: brightness(1.12);
     }
 
-    /* Alto contraste especial para daltónicos (Negro + Amarillo + Blanco, máxima legibilidad) */
-    body.daltonic-hc {
-      background-color: #05070e !important;
+    /* Alto Contraste para Daltónicos (Paleta Okabe-Ito: Azul + Ámbar Dorado) */
+    body.daltonismo-alto {
+      background-color: #070b14 !important;
       background-image: none !important;
       color: #ffffff !important;
     }
-    body.daltonic-hc header {
-      background-color: #0b1020 !important;
-      border-color: #facc15 !important;
+    body.daltonismo-alto header {
+      background-color: #0d1526 !important;
+      border-color: #f59e0b !important;
     }
-    body.daltonic-hc .glass-card,
-    body.daltonic-hc section.rounded-3xl,
-    body.daltonic-hc .bg-white {
-      background-color: #111827 !important;
+    body.daltonismo-alto .glass-card,
+    body.daltonismo-alto section.rounded-3xl,
+    body.daltonismo-alto .bg-white {
+      background-color: #111b2e !important;
       color: #ffffff !important;
-      border-color: #facc15 !important;
+      border-color: #f59e0b !important;
+      box-shadow: 0 6px 24px rgba(245, 158, 11, 0.14) !important;
     }
-    body.daltonic-hc .bg-sky-50,
-    body.daltonic-hc .bg-sky-50\/50,
-    body.daltonic-hc .bg-sky-50\/60,
-    body.daltonic-hc .bg-\[\#f0f9ff\],
-    body.daltonic-hc .bg-\[\#e0f2fe\],
-    body.daltonic-hc .bg-sky-100 {
-      background-color: #1f2937 !important;
-      border-color: #facc15 !important;
+    body.daltonismo-alto .bg-sky-50,
+    body.daltonismo-alto .bg-sky-50\/50,
+    body.daltonismo-alto .bg-sky-50\/60,
+    body.daltonismo-alto .bg-\[\#f0f9ff\],
+    body.daltonismo-alto .bg-\[\#e0f2fe\],
+    body.daltonismo-alto .bg-sky-100,
+    body.daltonismo-alto .bg-emerald-50,
+    body.daltonismo-alto .bg-rose-50 {
+      background-color: #172542 !important;
+      border-color: #38bdf8 !important;
     }
-    body.daltonic-hc input,
-    body.daltonic-hc select {
-      background-color: #1f2937 !important;
+    body.daltonismo-alto input,
+    body.daltonismo-alto select {
+      background-color: #1e293b !important;
       color: #ffffff !important;
-      border-color: #facc15 !important;
+      border-color: #f59e0b !important;
     }
-    body.daltonic-hc p,
-    body.daltonic-hc span,
-    body.daltonic-hc label,
-    body.daltonic-hc h1,
-    body.daltonic-hc h2,
-    body.daltonic-hc h3,
-    body.daltonic-hc h4,
-    body.daltonic-hc strong {
+    body.daltonismo-alto p,
+    body.daltonismo-alto span,
+    body.daltonismo-alto label,
+    body.daltonismo-alto h1,
+    body.daltonismo-alto h2,
+    body.daltonismo-alto h3,
+    body.daltonismo-alto h4,
+    body.daltonismo-alto strong {
       color: #ffffff !important;
     }
-    body.daltonic-hc .text-\[\#0284c7\],
-    body.daltonic-hc .text-sky-600 {
-      color: #facc15 !important;
+    body.daltonismo-alto .bg-\[\#0284c7\],
+    body.daltonismo-alto .bg-emerald-600 {
+      background-color: #0072B2 !important;
+      color: #ffffff !important;
     }
-    body.daltonic-hc .bg-\[\#0284c7\] {
-      background-color: #eab308 !important;
-      color: #05070e !important;
+    body.daltonismo-alto .bg-rose-600,
+    body.daltonismo-alto .text-\[\#0284c7\] {
+      color: #fbbf24 !important;
     }
 
-    /* Color para daltónicos: Protanopia / Deuteranopia (Azul Real + Ámbar, sin rojo/verde) */
-    body.daltonic-protan {
-      background-color: #eef4ff !important;
+    /* Color para Daltónicos Claro (Paleta Segura Azul #0072B2 + Naranja/Ámbar #D55E00) */
+    body.daltonismo-suave {
+      background-color: #f4f7fb !important;
       background-image: none !important;
+      color: #0f172a !important;
     }
-    body.daltonic-protan .border-sky-300,
-    body.daltonic-protan .border-sky-200 {
-      border-color: #005ab5 !important;
+    body.daltonismo-suave .bg-\[\#0284c7\],
+    body.daltonismo-suave .bg-emerald-600 {
+      background-color: #0072B2 !important;
     }
-    body.daltonic-protan .bg-\[\#0284c7\] {
-      background-color: #005ab5 !important;
+    body.daltonismo-suave .text-\[\#0284c7\],
+    body.daltonismo-suave .text-emerald-600 {
+      color: #0072B2 !important;
     }
-    body.daltonic-protan .text-\[\#0284c7\] {
-      color: #004488 !important;
+    body.daltonismo-suave .bg-rose-600,
+    body.daltonismo-suave .text-rose-700,
+    body.daltonismo-suave .text-rose-600 {
+      color: #D55E00 !important;
     }
-    body.daltonic-protan .bg-rose-600,
-    body.daltonic-protan .bg-emerald-600 {
-      background-color: #d97706 !important;
-    }
-
-    /* Color para daltónicos: Tritanopia (Turquesa Profundo + Coral/Magenta) */
-    body.daltonic-tritan {
-      background-color: #fdf2f8 !important;
-      background-image: none !important;
-    }
-    body.daltonic-tritan .border-sky-300,
-    body.daltonic-tritan .border-sky-200 {
-      border-color: #9d174d !important;
-    }
-    body.daltonic-tritan .bg-\[\#0284c7\] {
-      background-color: #0f766e !important;
-    }
-    body.daltonic-tritan .text-\[\#0284c7\] {
-      color: #9d174d !important;
+    body.daltonismo-suave .border-sky-300,
+    body.daltonismo-suave .border-\[\#38bdf8\] {
+      border-color: #0072B2 !important;
     }
 
-    /* Color de página personalizado por el usuario */
-    body.custom-page-color {
+    /* Color de página personalizado */
+    body.custom-bg-active {
       background-image: none !important;
     }
 
@@ -430,15 +422,22 @@
       </nav>
 
       <!-- Controles de Accesibilidad y Perfil de Usuario -->
-      <div class="flex items-center gap-2">
-        <!-- Botón Alto Contraste -->
-        <button onclick="alternarAltoContraste()" title="Modo Alto Contraste"
-          class="w-9 h-9 rounded-xl bg-sky-100 hover:bg-sky-200 text-[#0284c7] flex items-center justify-center text-sm transition">
-          <i class="fa-solid fa-circle-half-stroke"></i>
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Botón Luz Nocturna -->
+        <button id="btn-night-light-header" onclick="toggleLuzNocturna()" title="Luz Nocturna (Filtro cálido)"
+          class="w-9 h-9 rounded-xl bg-sky-100 hover:bg-amber-100 text-[#0284c7] hover:text-amber-600 flex items-center justify-center text-sm transition">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <!-- Botón de Ajustes y Personalización -->
+        <button onclick="abrirModalAjustes()" title="Ajustes de color, luz nocturna, avatar y cuenta"
+          class="px-2.5 sm:px-3 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-[#0284c7] font-extrabold text-xs flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-gear"></i>
+          <span class="hidden sm:inline">Ajustes</span>
         </button>
 
         <!-- Botones de Tamaño de Fuente -->
-        <div class="hidden sm:flex items-center bg-sky-100 rounded-xl p-0.5">
+        <div class="hidden md:flex items-center bg-sky-100 rounded-xl p-0.5">
           <button onclick="ajustarTamanoFuente(-1)"
             class="w-7 h-7 rounded-lg text-xs font-bold text-slate-700 hover:bg-white transition"
             title="Reducir letra">A-</button>
@@ -447,34 +446,34 @@
             title="Aumentar letra">A+</button>
         </div>
 
-        <!-- Botón de Ajustes y Personalización -->
-        <button onclick="abrirModalAjustes()" title="Ajustes de color, daltónicos y tamaño de letra"
-          class="px-2.5 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-[#0284c7] font-extrabold text-xs flex items-center gap-1.5 transition">
-          <i class="fa-solid fa-gear"></i>
-          <span class="hidden lg:inline">Ajustes</span>
-        </button>
-
-        <!-- Botón de Mi Avatar -->
-        <button onclick="abrirCreadorAvatar(false)" title="Personalizar mi Avatar"
-          class="px-2.5 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-[#0284c7] font-extrabold text-xs flex items-center gap-1.5 transition">
-          <i class="fa-solid fa-wand-magic-sparkles"></i>
-          <span class="hidden lg:inline">Mi Avatar</span>
-        </button>
-
         <!-- Botón de Usuario Activo / Iniciar Sesión -->
         <button id="header-user-btn" onclick="mostrarOverlayAuth()"
-          class="flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-300 transition">
+          class="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-300 transition">
           <i class="fa-solid fa-user-circle text-lg text-[#0284c7]"></i>
           <span class="hidden sm:inline font-bold text-xs text-slate-800">Iniciar Sesión</span>
-        </button>
-
-        <button onclick="cerrarSesion()" title="Cerrar sesión"
-          class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600 flex items-center justify-center text-xs transition">
-          <i class="fa-solid fa-arrow-right-from-bracket"></i>
         </button>
       </div>
 
     </div>
+
+    <!-- Navegación adaptable para Teléfonos y Tablets -->
+    <nav class="md:hidden border-t border-sky-100 px-3 py-2 flex items-center gap-1.5 overflow-x-auto text-[11px] font-bold text-slate-700 whitespace-nowrap">
+      <a href="#camara-ia" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-[#0284c7] flex items-center gap-1 shrink-0">
+        <i class="fa-solid fa-camera"></i><span>Cámara IA</span>
+      </a>
+      <a href="#traductor-texto" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-[#0284c7] flex items-center gap-1 shrink-0">
+        <i class="fa-solid fa-language"></i><span>Traductor</span>
+      </a>
+      <a href="#diccionario-50" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-[#0284c7] flex items-center gap-1 shrink-0">
+        <i class="fa-solid fa-book-bookmark"></i><span>Diccionario (100)</span>
+      </a>
+      <a href="#aprende-jugando" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-[#0284c7] flex items-center gap-1 shrink-0">
+        <i class="fa-solid fa-gamepad"></i><span>Juego</span>
+      </a>
+      <a href="#instituciones-iquitos" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-[#0284c7] flex items-center gap-1 shrink-0">
+        <i class="fa-solid fa-school"></i><span>Instituciones</span>
+      </a>
+    </nav>
   </header>
 
   <!-- ===================================================================== -->
@@ -1398,9 +1397,9 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL DE AJUSTES DE ACCESIBILIDAD Y PERSONALIZACIÓN                   -->
+  <!-- MODAL DE AJUSTES DE ACCESIBILIDAD, DALTONISMO Y PERSONALIZACIÓN       -->
   <!-- ===================================================================== -->
-  <div id="settingsModal" class="fixed inset-0 z-[215] hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="settingsModal" class="fixed inset-0 z-[215] hidden bg-slate-900/75 backdrop-blur-md flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border-2 border-sky-300 relative max-h-[92vh] overflow-y-auto space-y-5">
       <button onclick="cerrarModalAjustes()" title="Cerrar ajustes"
         class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600 flex items-center justify-center transition">
@@ -1409,78 +1408,100 @@
 
       <div>
         <span class="px-3 py-1 rounded-full bg-[#e0f2fe] text-[#0284c7] text-[10px] font-black uppercase tracking-wider">
-          Accesibilidad Visual
+          Personalización y Accesibilidad
         </span>
         <h3 class="font-display text-xl sm:text-2xl font-black text-slate-900 mt-1">Ajustes de la Página</h3>
-        <p class="text-xs text-slate-600">Personaliza el color, modos para daltónicos, alto contraste y tamaño de letra a tu gusto.</p>
+        <p class="text-xs text-slate-600">Adapta el contraste, los colores para daltonismo y el tamaño de letra a tu gusto.</p>
       </div>
 
-      <!-- 1. Modos de Alto Contraste y Daltónicos -->
+      <!-- 1. Modos Visuales y Daltonismo -->
       <div class="space-y-2">
-        <label class="block text-xs font-extrabold text-slate-800 uppercase">Modos de Contraste y Daltónicos</label>
+        <label class="block text-xs font-extrabold text-slate-800 uppercase">1. Modo Visual y Daltonismo</label>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-          <button type="button" onclick="aplicarTemaAccesibilidad('normal')" class="p-3 rounded-xl border-2 border-sky-200 hover:border-[#0284c7] bg-sky-50 text-left font-bold text-slate-800 transition">
-            <span class="block font-black text-[#0284c7]">Celeste Original</span>
-            <span class="text-[10px] text-slate-500">Diseño estándar con fondo suave</span>
+          <button type="button" data-mode-btn="normal" onclick="aplicarModoVisual('normal')" class="p-3 rounded-2xl border-2 border-[#0284c7] bg-sky-50 text-left font-bold text-slate-900 transition">
+            <i class="fa-solid fa-sun text-[#0284c7] mr-1.5"></i>Normal (Celeste)
           </button>
-          <button type="button" onclick="aplicarTemaAccesibilidad('high-contrast')" class="p-3 rounded-xl border-2 border-slate-700 bg-slate-900 text-left font-bold text-white transition">
-            <span class="block font-black text-sky-300">Alto Contraste Celeste</span>
-            <span class="text-[10px] text-slate-300">Fondo oscuro + celeste brillante</span>
+          <button type="button" data-mode-btn="high-contrast" onclick="aplicarModoVisual('high-contrast')" class="p-3 rounded-2xl border-2 border-sky-200 bg-white text-left font-bold text-slate-800 transition">
+            <i class="fa-solid fa-circle-half-stroke text-slate-900 mr-1.5"></i>Alto Contraste Oscuro
           </button>
-          <button type="button" onclick="aplicarTemaAccesibilidad('daltonic-hc')" class="p-3 rounded-xl border-2 border-yellow-400 bg-black text-left font-bold text-white transition">
-            <span class="block font-black text-yellow-300">Alto Contraste Daltónicos</span>
-            <span class="text-[10px] text-slate-300">Negro + Amarillo de máxima lectura</span>
+          <button type="button" data-mode-btn="daltonismo-alto" onclick="aplicarModoVisual('daltonismo-alto')" class="p-3 rounded-2xl border-2 border-sky-200 bg-white text-left font-bold text-slate-800 transition">
+            <i class="fa-solid fa-eye text-amber-500 mr-1.5"></i>Alto Contraste Daltónicos
           </button>
-          <button type="button" onclick="aplicarTemaAccesibilidad('daltonic-protan')" class="p-3 rounded-xl border-2 border-[#005ab5] bg-[#eef4ff] text-left font-bold text-slate-900 transition">
-            <span class="block font-black text-[#005ab5]">Daltónicos (Azul &amp; Ámbar)</span>
-            <span class="text-[10px] text-slate-600">Protanopia / Deuteranopia</span>
-          </button>
-          <button type="button" onclick="aplicarTemaAccesibilidad('daltonic-tritan')" class="p-3 rounded-xl border-2 border-[#9d174d] bg-[#fdf2f8] text-left font-bold text-slate-900 transition sm:col-span-2">
-            <span class="block font-black text-[#9d174d]">Daltónicos (Turquesa &amp; Coral)</span>
-            <span class="text-[10px] text-slate-600">Ideal para Tritanopia (evita confusión azul/amarillo)</span>
+          <button type="button" data-mode-btn="daltonismo-suave" onclick="aplicarModoVisual('daltonismo-suave')" class="p-3 rounded-2xl border-2 border-sky-200 bg-white text-left font-bold text-slate-800 transition">
+            <i class="fa-solid fa-palette text-[#0072B2] mr-1.5"></i>Color Daltónicos (Azul/Naranja)
           </button>
         </div>
       </div>
 
-      <!-- 2. Color Personalizado de Fondo -->
-      <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-2.5">
-        <label class="block text-xs font-extrabold text-slate-800 uppercase">Elige el color de fondo que prefieras</label>
-        <div class="flex flex-wrap items-center gap-2.5">
-          <input type="color" id="setting-bg-color" value="#f0f9ff" oninput="aplicarColorPersonalizadoFondo(this.value)" class="w-11 h-9 rounded-lg border border-sky-300 cursor-pointer bg-white p-0.5" title="Selector de color libre" />
-          <button type="button" onclick="aplicarColorPersonalizadoFondo('#f0f9ff')" class="w-7 h-7 rounded-full border border-slate-300" style="background:#f0f9ff" title="Celeste"></button>
-          <button type="button" onclick="aplicarColorPersonalizadoFondo('#fef3c7')" class="w-7 h-7 rounded-full border border-slate-300" style="background:#fef3c7" title="Crema"></button>
-          <button type="button" onclick="aplicarColorPersonalizadoFondo('#dcfce7')" class="w-7 h-7 rounded-full border border-slate-300" style="background:#dcfce7" title="Menta"></button>
-          <button type="button" onclick="aplicarColorPersonalizadoFondo('#f3e8ff')" class="w-7 h-7 rounded-full border border-slate-300" style="background:#f3e8ff" title="Lavanda"></button>
-          <button type="button" onclick="aplicarColorPersonalizadoFondo('#ffe4e6')" class="w-7 h-7 rounded-full border border-slate-300" style="background:#ffe4e6" title="Rosa suave"></button>
-          <button type="button" onclick="aplicarColorPersonalizadoFondo('#ffffff')" class="w-7 h-7 rounded-full border border-slate-300" style="background:#ffffff" title="Blanco puro"></button>
+      <!-- 2. Color Personalizado de la Página -->
+      <div class="space-y-2.5 bg-sky-50/70 p-4 rounded-2xl border border-sky-200">
+        <label class="block text-xs font-extrabold text-slate-800 uppercase">2. Color de la Página a tu antojo</label>
+        <div class="flex flex-wrap gap-2 items-center">
+          <button type="button" onclick="cambiarColorPagina('#f0f9ff')" class="px-3 py-1.5 rounded-xl bg-[#f0f9ff] border border-sky-300 text-xs font-bold text-slate-800">Celeste</button>
+          <button type="button" onclick="cambiarColorPagina('#ecfdf5')" class="px-3 py-1.5 rounded-xl bg-[#ecfdf5] border border-emerald-300 text-xs font-bold text-slate-800">Menta</button>
+          <button type="button" onclick="cambiarColorPagina('#faf5ff')" class="px-3 py-1.5 rounded-xl bg-[#faf5ff] border border-purple-300 text-xs font-bold text-slate-800">Lavanda</button>
+          <button type="button" onclick="cambiarColorPagina('#fefce8')" class="px-3 py-1.5 rounded-xl bg-[#fefce8] border border-amber-300 text-xs font-bold text-slate-800">Crema</button>
+          <button type="button" onclick="cambiarColorPagina('#f1f5f9')" class="px-3 py-1.5 rounded-xl bg-[#f1f5f9] border border-slate-300 text-xs font-bold text-slate-800">Gris Suave</button>
+        </div>
+        <div class="grid grid-cols-2 gap-3 pt-1 text-xs">
+          <label class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-sky-200 font-bold text-slate-700">
+            <span>Fondo libre:</span>
+            <input type="color" id="setting-page-color" value="#f0f9ff" oninput="cambiarColorPagina(this.value)" class="w-8 h-7 rounded cursor-pointer border-0 bg-transparent" />
+          </label>
+          <label class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-sky-200 font-bold text-slate-700">
+            <span>Color botones:</span>
+            <input type="color" id="setting-accent-color" value="#0284c7" oninput="cambiarColorAcento(this.value)" class="w-8 h-7 rounded cursor-pointer border-0 bg-transparent" />
+          </label>
         </div>
       </div>
 
       <!-- 3. Tamaño de Letra -->
-      <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-2.5">
+      <div class="space-y-2.5 bg-sky-50/70 p-4 rounded-2xl border border-sky-200">
         <div class="flex items-center justify-between">
-          <label for="setting-font-range" class="text-xs font-extrabold text-slate-800 uppercase">Tamaño de Letra</label>
-          <span id="setting-font-label" class="text-xs font-black text-[#0284c7]">16px (Normal)</span>
+          <label for="setting-font-slider" class="text-xs font-extrabold text-slate-800 uppercase">3. Tamaño de Letra</label>
+          <span id="setting-font-label" class="px-2.5 py-0.5 rounded-full bg-[#0284c7] text-white text-xs font-black">16px</span>
         </div>
-        <input type="range" id="setting-font-range" min="14" max="22" step="2" value="16" oninput="establecerTamanoLetraPx(this.value)" class="w-full accent-[#0284c7] cursor-pointer" />
+        <input type="range" id="setting-font-slider" min="12" max="24" step="1" value="16" oninput="cambiarTamanoLetraPx(this.value)" class="w-full accent-[#0284c7] cursor-pointer" />
         <div class="grid grid-cols-4 gap-1.5 text-[11px] font-bold">
-          <button type="button" onclick="establecerTamanoLetraPx(14)" class="py-1.5 rounded-lg bg-white border border-sky-200 hover:bg-sky-100">Pequeño</button>
-          <button type="button" onclick="establecerTamanoLetraPx(16)" class="py-1.5 rounded-lg bg-white border border-sky-200 hover:bg-sky-100">Normal</button>
-          <button type="button" onclick="establecerTamanoLetraPx(18)" class="py-1.5 rounded-lg bg-white border border-sky-200 hover:bg-sky-100">Grande</button>
-          <button type="button" onclick="establecerTamanoLetraPx(22)" class="py-1.5 rounded-lg bg-white border border-sky-200 hover:bg-sky-100">Extra</button>
+          <button type="button" onclick="cambiarTamanoLetraPx(14)" class="py-1.5 rounded-lg bg-white border border-sky-200 hover:bg-sky-100">Pequeña</button>
+          <button type="button" onclick="cambiarTamanoLetraPx(16)" class="py-1.5 rounded-lg bg-white border border-sky-200 hover:bg-sky-100">Normal</button>
+          <button type="button" onclick="cambiarTamanoLetraPx(19)" class="py-1.5 rounded-lg bg-white border border-sky-200 hover:bg-sky-100">Grande</button>
+          <button type="button" onclick="cambiarTamanoLetraPx(22)" class="py-1.5 rounded-lg bg-white border border-sky-200 hover:bg-sky-100">Muy Grande</button>
+        </div>
+      </div>
+
+      <!-- 4. Luz Nocturna, Avatar y Cuenta -->
+      <div class="space-y-2.5 bg-sky-50/70 p-4 rounded-2xl border border-sky-200">
+        <label class="block text-xs font-extrabold text-slate-800 uppercase">4. Luz Nocturna, Avatar y Cuenta</label>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+          <button type="button" id="btn-night-light-modal" onclick="toggleLuzNocturna()" class="p-3 rounded-xl bg-white hover:bg-amber-50 border border-sky-200 font-bold text-slate-800 flex items-center justify-center gap-1.5 transition">
+            <i class="fa-solid fa-moon text-amber-500"></i>
+            <span>Luz Nocturna</span>
+          </button>
+          <button type="button" onclick="cerrarModalAjustes(); abrirCreadorAvatar(false)" class="p-3 rounded-xl bg-white hover:bg-sky-100 border border-sky-200 font-bold text-[#0284c7] flex items-center justify-center gap-1.5 transition">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>Cambiar Avatar</span>
+          </button>
+          <button type="button" onclick="cerrarModalAjustes(); cerrarSesion()" class="p-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 font-bold text-rose-700 flex items-center justify-center gap-1.5 transition">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <span>Cerrar Sesión</span>
+          </button>
         </div>
       </div>
 
       <div class="flex gap-2 pt-1">
-        <button type="button" onclick="restaurarAjustesAccesibilidad()" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs transition">
-          Restaurar
+        <button type="button" onclick="restaurarAjustesPorDefecto()" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs transition">
+          <i class="fa-solid fa-rotate-left mr-1"></i>Restaurar
         </button>
         <button type="button" onclick="cerrarModalAjustes()" class="flex-1 py-3 rounded-xl bg-[#0284c7] hover:bg-sky-700 text-white font-extrabold text-xs shadow transition">
-          Listo
+          Listo, Aplicar Ajustes
         </button>
       </div>
     </div>
   </div>
+
+  <!-- CAPA DE LUZ NOCTURNA (FILTRO CÁLIDO SIN INTERFERIR CLICS) -->
+  <div id="night-light-overlay" class="fixed inset-0 z-[999] pointer-events-none hidden" style="background: rgba(255, 165, 65, 0.22); mix-blend-mode: multiply;"></div>
 
   <!-- TOAST DE NOTIFICACIONES GLOBALES -->
   <div id="global-toast"
