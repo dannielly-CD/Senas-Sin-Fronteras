@@ -54,11 +54,6 @@
   <style>
     body {
       background-color: #f0f9ff;
-      background-image: url('/fondo-web.jpg');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-      background-repeat: no-repeat;
       color: #0f172a;
       overflow-x: hidden;
     }
@@ -378,18 +373,10 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
 
       <!-- Marca y Título -->
-      <a href="#" class="flex items-center gap-2.5">
-        <img src="/logo.png" alt="Señas Sin Fronteras"
-          class="h-12 w-12 object-contain rounded-xl border border-sky-200 bg-white p-0.5 shadow-xs" />
-        <div>
-          <span
-            class="font-display text-lg sm:text-xl font-black text-slate-900 tracking-tight flex items-center gap-1.5">
-            Señas Sin Fronteras
-            <span
-              class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-[#e0f2fe] text-[#0284c7]">LSP</span>
-          </span>
-          <p class="text-[11px] text-slate-500 font-semibold hidden sm:block">Iquitos • Lengua de Señas Peruana & IA</p>
-        </div>
+      <a href="#" class="flex items-center gap-2.5 shrink-0">
+        <img src="/logo.png" alt="Señas Sin Fronteras" class="h-11 sm:h-12 w-auto object-contain rounded-xl" />
+        <span
+          class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-[#e0f2fe] text-[#0284c7] hidden sm:inline-block">LSP • Iquitos</span>
       </a>
 
       <!-- Enlaces de navegación rápida -->
@@ -1510,14 +1497,23 @@
     <span id="global-toast-text">Mensaje</span>
   </div>
 
-  <!-- FOOTER INFORMATIVO -->
-  <footer class="mt-12 bg-white border-t border-sky-200 py-8 text-center text-xs text-slate-500">
-    <div class="max-w-7xl mx-auto px-4 space-y-2">
-      <p class="font-extrabold text-slate-800 text-sm">Señas Sin Fronteras — Proyecto Tecnológico Escolar y Comunitario
+  <!-- FOOTER INFORMATIVO (COLOR CELESTE Y ALIANZA CON ASOL) -->
+  <footer class="mt-12 bg-gradient-to-r from-[#0284c7] via-[#0ea5e9] to-[#38bdf8] border-t-4 border-[#bae6fd] py-8 text-center text-xs text-white shadow-inner">
+    <div class="max-w-7xl mx-auto px-4 space-y-3">
+      <p class="font-extrabold text-white text-sm sm:text-base tracking-tight">
+        Señas Sin Fronteras — Proyecto Tecnológico Escolar y Comunitario
       </p>
-      <p>Desarrollado con dedicación por <strong>Ceanny Catashunga</strong> y <strong>Bryana Flores</strong>.</p>
-      <p class="text-slate-400">Iquitos, Loreto — Perú • En alianza con las comunidades educativas inclusivas de la
-        Amazonía.</p>
+      <p class="text-sky-50">
+        Desarrollado con dedicación por <strong>Ceanny Catashunga</strong> y <strong>Bryana Flores</strong> • Iquitos, Loreto — Perú
+      </p>
+
+      <div class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-white/95 text-slate-900 shadow-md border border-sky-200 mx-auto">
+        <img src="/apsl-loreto.png" alt="ASOL Iquitos - Loreto" class="w-9 h-9 rounded-xl object-cover border border-sky-200 shrink-0" />
+        <div class="text-left">
+          <span class="block text-[10px] font-black uppercase tracking-wider text-[#0284c7]">Socio y Alianza Estratégica</span>
+          <span class="font-extrabold text-xs text-slate-900">ASOL — Asociación de Personas Sordas de Loreto (Iquitos)</span>
+        </div>
+      </div>
     </div>
   </footer>
 
