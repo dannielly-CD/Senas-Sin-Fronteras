@@ -54,6 +54,11 @@
   <style>
     body {
       background-color: #f0f9ff;
+      background-image: url('/fondo-web.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
       color: #0f172a;
       overflow-x: hidden;
     }
@@ -374,9 +379,17 @@
 
       <!-- Marca y Título -->
       <a href="#" class="flex items-center gap-2.5 shrink-0">
-        <img src="/logo.png" alt="Señas Sin Fronteras" class="h-11 sm:h-12 w-auto object-contain rounded-xl" />
-        <span
-          class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-[#e0f2fe] text-[#0284c7] hidden sm:inline-block">LSP • Iquitos</span>
+        <img src="/logo.png" alt="Señas Sin Fronteras"
+          class="h-12 w-12 object-contain rounded-xl border border-sky-200 bg-white p-0.5 shadow-xs" />
+        <div>
+          <span
+            class="font-display text-lg sm:text-xl font-black text-slate-900 tracking-tight flex items-center gap-1.5">
+            Señas Sin Fronteras
+            <span
+              class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-[#e0f2fe] text-[#0284c7]">LSP</span>
+          </span>
+          <p class="text-[11px] text-slate-500 font-semibold hidden sm:block">Iquitos • Lengua de Señas Peruana & IA</p>
+        </div>
       </a>
 
       <!-- Enlaces de navegación rápida -->
