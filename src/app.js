@@ -146,8 +146,8 @@ export const DATOS_INICIALES_INSTITUCIONES = [
   { id: 'inst-3', nombre: 'CEBE Claverito', tipo: 'Educación Básica Especial', niveles: 'Estimulación Temprana y Primaria', direccion: 'Calle Nanay con Claverito, Punchana, Iquitos', telefono: '(065) 25-1890', horario: 'Lunes a Viernes: 8:00 am - 12:30 pm', descripcion: 'Desarrolla programas de adaptación curricular en LSP y trabajo articulado con familias de la zona norte de Iquitos.', imagen: '/cebe-claverito.jpg', mapUrl: 'https://maps.google.com/?q=CEBE+Claverito+Punchana+Iquitos' },
   { id: 'inst-4', nombre: 'CETPRO Iquitos / Maynas', tipo: 'Educación Técnica y Productiva', niveles: 'Carreras Técnicas de 1 a 2 años con Adaptación Curricular', direccion: 'Calle Sargento Lores N° 450, Iquitos', telefono: '(065) 24-3200', horario: 'Turnos Mañana, Tarde y Noche', descripcion: 'Capacitación para el empleo en computación e informática, confección textil, panadería y pastelería, con intérpretes y soporte para estudiantes sordos.', imagen: '/cetpro-maynas.jpg', mapUrl: 'https://maps.google.com/?q=CETPRO+Iquitos+Sargento+Lores' },
   { id: 'inst-5', nombre: 'OMAPED Maynas — Municipalidad Provincial', tipo: 'Inclusión Laboral y Social', niveles: 'Talleres de LSP y Bolsa de Trabajo Inclusiva', direccion: 'Calle Napo N° 246 (Plaza de Armas), Iquitos', telefono: '(065) 23-1022', horario: 'Lunes a Viernes: 7:00 am - 3:00 pm', descripcion: 'Oficina municipal que ofrece talleres gratuitos de Lengua de Señas Peruana, asesoría en derechos de personas con discapacidad y convenios laborales.', imagen: '/omaped-maynas.jpg', mapUrl: 'https://maps.google.com/?q=Municipalidad+Provincial+de+Maynas+Iquitos' },
-  { id: 'inst-6', nombre: 'Asociación de Personas Sordas de Loreto (APSL)', tipo: 'Organización Comunitaria', niveles: 'Formación Continua, Cultura Sorda y Asesoría', direccion: 'Calle Morona N° 370, Iquitos', telefono: '+51 965 892 104 (WhatsApp)', horario: 'Atención con cita y reuniones sabatinas', descripcion: 'Punto de encuentro de la comunidad sorda loretana donde se transmiten la identidad, cultura y variantes lingüísticas de la LSP amazónica.', mapUrl: 'https://maps.google.com/?q=Calle+Morona+Iquitos' },
-  { id: 'inst-7', nombre: 'PRITE Iquitos (Programa de Intervención Temprana)', tipo: 'Atención Temprana', niveles: 'Atención No Escolarizada (0 a 5 años)', direccion: 'Calle Bermúdez N° 1240, Iquitos', telefono: '(065) 22-4115', horario: 'Lunes a Viernes: 8:00 am - 12:00 pm', descripcion: 'Detección temprana y desarrollo de habilidades comunicativas y visoespaciales para bebés y niños pequeños con pérdida auditiva.', mapUrl: 'https://maps.google.com/?q=PRITE+Iquitos' }
+  { id: 'inst-6', nombre: 'Asociación de Personas Sordas de Loreto (APSL)', tipo: 'Organización Comunitaria', niveles: 'Formación Continua, Cultura Sorda y Asesoría', direccion: 'Calle Morona N° 370, Iquitos', telefono: '+51 965 892 104 (WhatsApp)', horario: 'Atención con cita y reuniones sabatinas', descripcion: 'Punto de encuentro de la comunidad sorda loretana donde se transmiten la identidad, cultura y variantes lingüísticas de la LSP amazónica.', imagen: '/apsl-loreto.png', mapUrl: 'https://maps.google.com/?q=Calle+Morona+Iquitos' },
+  { id: 'inst-7', nombre: 'PRITE Iquitos (Programa de Intervención Temprana)', tipo: 'Atención Temprana', niveles: 'Atención No Escolarizada (0 a 5 años)', direccion: 'Calle Bermúdez N° 1240, Iquitos', telefono: '(065) 22-4115', horario: 'Lunes a Viernes: 8:00 am - 12:00 pm', descripcion: 'Detección temprana y desarrollo de habilidades comunicativas y visoespaciales para bebés y niños pequeños con pérdida auditiva.', imagen: '/prite-iquitos.jpg', mapUrl: 'https://maps.google.com/?q=PRITE+Iquitos' }
 ];
 
 // ============================================================================
@@ -259,7 +259,7 @@ function cargarDatosLocales() {
   }
 
   try {
-    const rawInst = localStorage.getItem('ssf_instituciones_v8');
+    const rawInst = localStorage.getItem('ssf_instituciones_v10');
     listaInstituciones = rawInst ? JSON.parse(rawInst) : [...DATOS_INICIALES_INSTITUCIONES];
   } catch {
     listaInstituciones = [...DATOS_INICIALES_INSTITUCIONES];
@@ -276,7 +276,7 @@ function cargarDatosLocales() {
 export function guardarDatosLocales() {
   try {
     localStorage.setItem('ssf_senas_v3', JSON.stringify(listaSenas));
-    localStorage.setItem('ssf_instituciones_v8', JSON.stringify(listaInstituciones));
+    localStorage.setItem('ssf_instituciones_v10', JSON.stringify(listaInstituciones));
     localStorage.setItem('ssf_juegos_v3', JSON.stringify(listaJuegos));
   } catch (e) {
     console.error('Error guardando en localStorage:', e);
